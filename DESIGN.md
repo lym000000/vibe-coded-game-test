@@ -317,6 +317,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (max 3 sockets, order = fire order). Flask drops heal 30% HP,
   charge drops grant +3 charges. Hit-stop 45ms on every kill;
   screen-shake overlay on flask pickup and boss slam.
-- ⏳ **Next:** orb/bench layer from §10 (Chaos/Exalted/Divine, reforge,
-  gold gamble), 5-link cap.
-- ⏳ **Then:** mobile touch aim + second-skill button, minimised HUD.
+- ✅ **Round 4 — orb/bench + 5-link cap:** sockets raised 3 → 5 in the
+  link bar, level-up picks, and link drawer. Kills drop currency orbs
+  (Chaos / Exalted / Divine). Inventory drawer gains a Bench header:
+  gamble a random item for 40 gold, reforge a bonus for 10 gold,
+  upgrade ilvl + bonus for 15 gold + 1 Divine.
+- ⏳ **Next:** mobile touch aim + on-screen second-skill button.
+- ⏳ **Then:** orb effects on items (Chaos reroll, Exalted add affix,
+  Divine reroll values), minimised HUD.
