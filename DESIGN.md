@@ -608,4 +608,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   boss-tier foe (HP 180, speed 45, dmg 24, 300 XP, ice
   resist), unlocks at wave 60.
 - ✅ **v4.3** — twelve enemy types. Tagged **v4.3**.
+- ✅ **Round 102 — docs refresh:** README enemy list covers
+  all twelve types; title bumped to v4.3.
 - ⏳ **Next:** post-v4.3 polish only if requested.
