@@ -114,5 +114,8 @@ vm.runInContext(`
   // Knight: HP bonus via derived()
   startRun(newChar('duelist', 'Knight Test')); G.char.ascendancy = "knight";
   if (derived(G.char).hp < CLASSES.duelist.hp + 20) throw new Error('knight hp missing');
+  // passive tree: crit node grants damage
+  startRun(newChar('ranger', 'Crit Test')); G.char.nodes.push("crit");
+  if (derived(G.char).dmgMul < 1.10) throw new Error('crit node missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

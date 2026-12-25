@@ -45,6 +45,20 @@ function derived(ch){
   if (ch.ascendancy === "invoker") d.castMul *= 0.90;
   if (ch.ascendancy === "infiltrator" || ch.ascendancy === "wolf") d.dodgeCd *= 0.80;
   if (ch.ascendancy === "sustainable") d.castMul *= 0.90;
+  // passive-tree nodes (simplified: damage / range / cast / dodge / hp proxies)
+  if (["crit","keen","assassin","void","focus","mark","ignite","storm","frost","fire","chaos","nature","hex","wyvern","martial","sword","holy","acolyte","wild","poison"].some(id => has(id))) d.dmgMul *= 1.10;
+  if (["spear","tac"].some(id => has(id))) d.rangeMul *= 1.10;
+  if (["cross","flurry","invoker"].some(id => has(id))) d.castMul *= 0.90;
+  if (["stealth","veil"].some(id => has(id))) d.dodgeCd *= 0.80;
+  if (["flash","shapeshift","fists","radiant","grenade","shield"].some(id => has(id))) d.secDmgMul = 1.15;
+  if (["marauder","juggernaut"].some(id => has(id))) d.hp += 20;
+  if (["grand","shadow2","druid","witch","huntress","tac2"].some(id => has(id))) { d.dmgMul *= 1.10; d.rangeMul *= 1.10; }
+  if (has("totem")) d.totem = true;
+  if (has("rage")) d.burstBonus = 2000;
+  if (has("blood")) d.blood = true;
+  if (has("poison")) d.poison = true;
+  if (has("lunar")) d.lunar = true;
+  if (has("forged")) d.forged = true;
   return d;
 }
 function dailySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
@@ -160,7 +174,7 @@ function useSecondary(){
   if (cls.secRadius){
     // AoE around player (Shockwave Slam / Ice Nova)
     for (const e of G.enemies) if (Math.hypot(e.x-p.x, e.y-p.y) < cls.secRadius && !e.dead){
-      damage(e, cls.secDmg * G.derived.dmgMul);
+      damage(e, cls.secDmg * G.derived.dmgMul * (G.derived.secDmgMul || 1));
       if (cls.name === "Sorceress") e.slowUntil = performance.now() + 2000;
     }
     G.particles.push({ x: p.x, y: p.y, life: 1, r: cls.secRadius*0.6, color: cls.color });
@@ -190,6 +204,9 @@ function onHit(proj, e){
   if (G.char.ascendancy === "acolyte") dmg += 3; // Acolyte of Chayula: chaos damage
   if (G.char.ascendancy === "berserker" && G.hp < G.maxHp / 2) dmg *= 1.3; // Berserker: rage below half HP
   if (G.char.ascendancy === "kill" && e.hp >= e.maxHp) dmg *= 1.25; // In for the Kill: open weakness
+  if (G.derived.poison) dmg += 2; // Poison node
+  if (G.derived.lunar) e.slowUntil = performance.now() + 2000; // Lunar node
+  if (G.derived.forged && G.hp < G.maxHp / 2) dmg *= 1.15; // Forged node
   // knockback away from player (straight shots push more)
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;
@@ -236,6 +253,8 @@ function damage(e, amt){
     e.dead = true; G.kills++; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
     if (G.char.class === "druid") G.charges = Math.min(10, G.charges + 1); // Trinity spirit gem
     if (G.char.class === "witch") splash(e, 10); // Herald of Blood: kills explode
+    if (G.derived.totem) G.charges = Math.min(10, G.charges + 1); // Totem node
+    if (G.derived.blood) G.hp = Math.min(G.maxHp, G.hp + 1); // Blood Pact node
     G.score += 10;
     const xp = Math.round(e.xp * (1 + (G.wave-1)/25) * (G.diffMul?.xpMul || 1));
     G.runXp += xp; gainXp(xp);
@@ -751,7 +770,7 @@ function dodge(){
 }
 function activateBurst(){
   if (!G || G.charges < 10) return;
-  G.charges = 0; G.burstUntil = performance.now() + 8000; beep(880, 0.15);
+  G.charges = 0; G.burstUntil = performance.now() + 8000 + (G.derived.burstBonus || 0); beep(880, 0.15);
   if (G.char.ascendancy === "timefreeze") for (const e of G.enemies) e.slowUntil = performance.now() + 4000; // Time Freeze: BURST freezes enemies
 }
 function pauseGame(){ if (!G || state !== "running") return; state = "paused"; cancelAnimationFrame(raf); $("pauseOverlay").classList.remove("hidden"); }

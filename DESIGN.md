@@ -481,4 +481,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Acolyte chaos, Berserker rage, In for the Kill).
 - ✅ **v1.4** — every ascendancy id and every spirit gem live.
   Tagged **v1.4**.
+- ✅ **Round 42 — passive-tree sweep:** most of the 12-node
+  trees now have live effects via derived() (damage / range /
+  cast / dodge / HP proxies, grand nodes +10% dmg & range),
+  plus on-hit Poison / Lunar / Forged, Totem charge, Blood
+  Pact heal, Rage +2s BURST, and second-skill damage nodes.
 - ⏳ **Next:** post-v1.4 polish only if requested.
