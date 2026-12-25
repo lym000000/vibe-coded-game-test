@@ -191,10 +191,10 @@ const SUPPORTS = {
   addedLightning: { name:"Added Lightning", kind:"support", desc:"+6 lightning damage, shocks" },
 };
 const ENEMIES = {
-  goblin: { name:"Goblin", hp:22, speed:95, dmg:6, xp:12, color:"#ff5c5c", r:13 },
-  slime:  { name:"Slime", hp:70, speed:45, dmg:10, xp:25, color:"#7ac74f", r:18, resist:"fire" },
-  bat:    { name:"Bat", hp:26, speed:140, dmg:7, xp:20, color:"#b98cff", r:11, flying:true },
-  boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:400, color:"#d8e6ff", r:24, boss:true },
+  goblin: { name:"Goblin", hp:22, speed:95, dmg:6, xp:30, color:"#ff5c5c", r:13 },
+  slime:  { name:"Slime", hp:70, speed:45, dmg:10, xp:60, color:"#7ac74f", r:18, resist:"fire" },
+  bat:    { name:"Bat", hp:26, speed:140, dmg:7, xp:45, color:"#b98cff", r:11, flying:true },
+  boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:800, color:"#d8e6ff", r:24, boss:true },
 };
 const RARITY = { normal:{ color:"#9aa7c8", label:"Normal" }, magic:{ color:"#6ab8ff", label:"Magic" }, rare:{ color:"#ffd166", label:"Rare" }, unique:{ color:"#c26bff", label:"Unique" } };
 const SLOTS = ["Weapon","Helm","Chest","Gloves","Boots","Amulet","Ring","Belt"];
