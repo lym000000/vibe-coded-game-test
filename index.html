@@ -857,7 +857,12 @@ function update(dt){
   // particles & pickups
   G.particles = G.particles.filter(pt => (pt.life -= dt*2) > 0);
   for (const pk of G.pickups){
-    if (Math.hypot(pk.x - p.x, pk.y - p.y) < 32){
+    const pd = Math.hypot(p.x - pk.x, p.y - pk.y);
+    if (pd > 32 && pd > 0){ // magnet: drift toward the player so drops are reachable
+      const sp = pk.kind === "item" ? 150 : 190;
+      pk.x += (p.x - pk.x)/pd * sp * dt; pk.y += (p.y - pk.y)/pd * sp * dt;
+    }
+    if (pd < 32){
       pk.taken = true;
       if (pk.kind === "item"){ G.char.inventory.push(pk.item); saveSave(save); }
       else if (pk.kind === "gold") G.char.gold += pk.val;
