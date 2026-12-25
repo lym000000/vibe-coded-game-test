@@ -37,6 +37,14 @@ function derived(ch){
   if (ch.class === "duelist") d.dmgMul *= 1.05; // Weapon Mastery spirit gem
   if (ch.ascendancy === "force") d.manaRegen *= 1.20; // Force of Will: mana shield feeds regen
   if (ch.ascendancy === "jade") d.hp += 20; // Jade Heritage: stacks grant physical reduction
+  if (ch.ascendancy === "tactician") d.rangeMul *= 1.10;
+  if (ch.ascendancy === "knight" || ch.ascendancy === "juggernaut") d.hp += 20;
+  if (ch.ascendancy === "oracle" || ch.ascendancy === "amazon") d.dmgMul *= 1.10;
+  if (ch.ascendancy === "bloodmage" || ch.ascendancy === "sword" || ch.ascendancy === "master") d.dmgMul *= 1.10;
+  if (ch.ascendancy === "lich") d.hp += 20; // Mana shield
+  if (ch.ascendancy === "invoker") d.castMul *= 0.90;
+  if (ch.ascendancy === "infiltrator" || ch.ascendancy === "wolf") d.dodgeCd *= 0.80;
+  if (ch.ascendancy === "sustainable") d.castMul *= 0.90;
   return d;
 }
 function dailySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
@@ -176,6 +184,12 @@ function onHit(proj, e){
   if (G.char.ascendancy === "nowagain" && Math.random() < 0.3) damage(e, dmg * 0.3); // Now and Again: hits repeat at 30%
   if (G.char.ascendancy === "imploding") dmg *= 1.15; // Imploding Impacts: broken armour increases damage
   if (G.char.ascendancy === "galvanic"){ dmg += 4; e.shock = Math.min(10, (e.shock || 0) + 2); } // Galvanic Shards: hits shock
+  if (G.char.ascendancy === "toxicity") e.shock = Math.min(10, (e.shock || 0) + 2); // Overwhelming Toxicity: poison twice
+  if (G.char.ascendancy === "infernalist") e.ignite = Math.max(e.ignite || 0, 4); // Infernalist: hits ignite
+  if (G.char.ascendancy === "martial") dmg *= 1.15; // Martial Artist: melee hits +15%
+  if (G.char.ascendancy === "acolyte") dmg += 3; // Acolyte of Chayula: chaos damage
+  if (G.char.ascendancy === "berserker" && G.hp < G.maxHp / 2) dmg *= 1.3; // Berserker: rage below half HP
+  if (G.char.ascendancy === "kill" && e.hp >= e.maxHp) dmg *= 1.25; // In for the Kill: open weakness
   // knockback away from player (straight shots push more)
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;

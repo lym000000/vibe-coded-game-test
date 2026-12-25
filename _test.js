@@ -111,5 +111,8 @@ vm.runInContext(`
   // Jade Heritage: HP bonus via derived()
   startRun(newChar('warrior', 'Jade Test')); G.char.ascendancy = "jade";
   if (derived(G.char).hp < CLASSES.warrior.hp + 20) throw new Error('jade heritage hp missing');
+  // Knight: HP bonus via derived()
+  startRun(newChar('duelist', 'Knight Test')); G.char.ascendancy = "knight";
+  if (derived(G.char).hp < CLASSES.duelist.hp + 20) throw new Error('knight hp missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

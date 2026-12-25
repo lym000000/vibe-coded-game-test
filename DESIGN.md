@@ -472,4 +472,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 39 — second-path ascendancies wired:** Jade Heritage
   (+20 HP), Imploding Impacts (+15% damage), Galvanic Shards
   (+4 dmg, shock), Time Freeze (BURST slows all enemies 4s).
+- ✅ **Round 40 — ascendancy sweep:** every ascendancy id now
+  has a live effect: derived bonuses (Tactician range, Knight /
+  Juggernaut HP, Oracle / Amazon damage, Blood Mage / Sword /
+  Master at Arms damage, Lich HP, Invoker / Sustainable cast
+  speed, Infiltrator / Wolf dodge) and on-hit effects
+  (Toxicity shock, Infernalist ignite, Martial Artist +15%,
+  Acolyte chaos, Berserker rage, In for the Kill).
 - ⏳ **Next:** post-v1.3 polish only if requested.
