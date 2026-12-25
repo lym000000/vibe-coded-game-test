@@ -576,4 +576,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v3.4** — hub best streak. Tagged **v3.4**.
 - ✅ **Round 84 — panel best streak:** character panel sub
   line shows Best streak ×N too.
-- ⏳ **Next:** post-v3.4 polish only if requested.
+- ✅ **v3.5** — panel best streak. Tagged **v3.5**.
+- ⏳ **Next:** post-v3.5 polish only if requested.
