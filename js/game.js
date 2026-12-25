@@ -319,11 +319,13 @@ function renderInventory(){
   const showTip = (it, e) => { tip.innerHTML = itemTooltip(it); tip.style.display = "block"; const r = e.currentTarget.getBoundingClientRect(), shell = $("panelsOverlay").getBoundingClientRect(); tip.style.left = Math.min(shell.width - 330, r.left - shell.left + 10) + "px"; tip.style.top = Math.max(8, r.top - shell.top - 10) + "px"; };
   list.querySelectorAll("[data-item]").forEach(el => {
     el.onclick = () => { G.selItem = ch.inventory.find(x => x.id === el.dataset.item); renderInventory(); };
+    el.ondblclick = () => { const it = ch.inventory.find(x => x.id === el.dataset.item); if (it && it.req <= ch.level){ ch.equipped[it.slot] = it; ch.inventory = ch.inventory.filter(x => x !== it); saveSave(save); renderInventory(); } };
     el.onmouseenter = e => showTip(ch.inventory.find(x => x.id === el.dataset.item), e);
     el.onmouseleave = () => tip.style.display = "none";
   });
   list.querySelectorAll("[data-slot]").forEach(el => {
     el.onclick = () => { const it = ch.equipped[el.dataset.slot]; if (it){ delete ch.equipped[it.slot]; ch.inventory.push(it); saveSave(save); renderInventory(); } };
+    el.ondblclick = () => { const it = ch.equipped[el.dataset.slot]; if (it){ delete ch.equipped[it.slot]; ch.inventory.push(it); saveSave(save); renderInventory(); } };
     el.onmouseenter = e => { const it = ch.equipped[el.dataset.slot]; if (it) showTip(it, e); };
     el.onmouseleave = () => tip.style.display = "none";
   });
