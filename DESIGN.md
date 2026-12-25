@@ -508,4 +508,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   ignite (orange dot) and shock (⚡) are drawn on enemies.
   A fused Fireball child splashes at radius 90 / 50% damage
   instead of 60 / 40%.
-- ⏳ **Next:** post-v1.7 polish only if requested.
+- ✅ **v1.8** — ailment visibility + fusion payoff. Tagged
+  **v1.8**.
+- ⏳ **Next:** post-v1.8 polish only if requested.
