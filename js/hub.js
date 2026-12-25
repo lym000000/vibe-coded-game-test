@@ -61,7 +61,12 @@ function showCharPanel(i){
       <button class="btn" id="dailyRun">📅 Daily run</button>
       <button class="btn" id="openTree">Passive tree</button>
       <button class="btn danger" id="delChar">Delete</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
+      <b style="font-size:.9rem">Difficulty:</b>
+      ${Object.entries(DIFFICULTIES).map(([k, d]) => `<button class="btn${(currentChar.difficulty||"normal")===k?" primary":""}" style="padding:6px 12px" data-diff="${k}">${d.label}${k==="hard"?" (HP +25% · XP +25%)":k==="merciless"?" (HP +60% · XP +50%)":""}</button>`).join("")}
     </div>`;
+  p.querySelectorAll("[data-diff]").forEach(btn => btn.onclick = () => { currentChar.difficulty = btn.dataset.diff; saveSave(save); showCharPanel(i); });
   $("dailyRun").onclick = () => startRun(currentChar, true);
   $("startRun").onclick = () => startRun(currentChar);
   $("openTree").onclick = () => openTree(currentChar);

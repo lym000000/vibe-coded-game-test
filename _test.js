@@ -3,7 +3,7 @@ const { JSDOM } = require('jsdom');
 const html = fs.readFileSync('index.html', 'utf8');
 const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
 const { window } = dom;
-window.HTMLCanvasElement.prototype.getContext = () => ({ fillRect(){}, beginPath(){}, arc(){}, fill(){}, stroke(){}, moveTo(){}, lineTo(){}, save(){}, restore(){}, translate(){}, rotate(){}, createLinearGradient: () => ({ addColorStop(){} }), createRadialGradient: () => ({ addColorStop(){} }), measureText: () => ({ width: 0 }) });
+window.HTMLCanvasElement.prototype.getContext = () => ({ fillRect(){}, beginPath(){}, arc(){}, fill(){}, stroke(){}, moveTo(){}, lineTo(){}, save(){}, restore(){}, translate(){}, rotate(){}, fillText(){}, createLinearGradient: () => ({ addColorStop(){} }), createRadialGradient: () => ({ addColorStop(){} }), measureText: () => ({ width: 0 }) });
 window.requestAnimationFrame = cb => setTimeout(() => cb(Date.now()), 16);
 window.cancelAnimationFrame = id => clearTimeout(id);
 window.confirm = () => true;
@@ -50,5 +50,11 @@ vm.runInContext(`
   if (!nb.boss || !nb.named || !nb.name) throw new Error('wave 50 boss should be named');
   if (!NAMED_BOSSES.some(x => x.name === nb.name)) throw new Error('named boss not in roster');
   if (nb.r !== 28 || nb.maxHp <= ENEMIES.boss.hp) throw new Error('named boss scaling missing');
+  // difficulty: Hard run spawns tougher enemies
+  save.characters[0].difficulty = "hard"; startRun(save.characters[0]);
+  if (G.diffMul.label !== "Hard") throw new Error('difficulty not applied');
+  G.wave = 1; G.spawnLeft = 1; spawnEnemy();
+  const hardGoblin = G.enemies[G.enemies.length-1];
+  if (hardGoblin.type !== "goblin" || hardGoblin.maxHp <= ENEMIES.goblin.hp) throw new Error('hard HP scaling missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

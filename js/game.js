@@ -39,7 +39,7 @@ function startRun(ch, daily){
   currentChar = ch;
   const cls = CLASSES[ch.class], d = derived(ch);
   G = {
-    char: ch, cls, derived: d,
+    char: ch, cls, derived: d, diffMul: DIFFICULTIES[ch.difficulty] || DIFFICULTIES.normal, difficulty: ch.difficulty || "normal",
     player: { x: W/2, y: H-120, tx: W/2, ty: H-120, dodgeUntil: 0, lastDodge: 0 },
     mouse: { x: W/2, y: 200, down: false },
     enemies: [], projectiles: [], particles: [], pickups: [],
@@ -50,7 +50,7 @@ function startRun(ch, daily){
   };
   hubEl.classList.add("hidden"); createEl.classList.add("hidden"); treeEl.classList.add("hidden");
   gameArea.classList.remove("hidden");
-  $("charHud").textContent = `${ch.name} Ã‚Â· ${cls.name} Lv ${ch.level}`;
+  $("charHud").textContent = `${ch.name} Ã‚Â· ${cls.name} Lv ${ch.level} Ã‚Â· ${G.diffMul.label}`;
   $("overOverlay").classList.add("hidden"); $("pauseOverlay").classList.add("hidden");
   resizeCanvas();
   updateLinkBar(); nextWave(); state = "running"; lastT = performance.now();
@@ -78,8 +78,8 @@ function spawnEnemy(){
   const hpScale = 1 + (n-1)*0.12 + (n >= 50 ? Math.min(1.0, (n-50)*0.02) : 0);
   const mod = G.waveMod;
   G.enemies.push({ type, x: 40 + Math.random()*(W-80), y: 30 + Math.random()*60,
-    hp: base.hp * hpScale, maxHp: base.hp * hpScale, speed: base.speed * (1 + Math.min(0.5, n*0.01)) * (mod === "Fast" ? 1.4 : 1),
-    dmg: base.dmg, xp: base.xp, color: base.color, r: base.r, flying: !!base.flying,
+    hp: base.hp * hpScale * (G.diffMul?.hpMul || 1), maxHp: base.hp * hpScale * (G.diffMul?.hpMul || 1), speed: base.speed * (1 + Math.min(0.5, n*0.01)) * (mod === "Fast" ? 1.4 : 1),
+    dmg: Math.round(base.dmg * (G.diffMul?.dmgMul || 1)), xp: base.xp, color: base.color, r: base.r, flying: !!base.flying,
     resist: mod === "Fire Resist" ? "fire" : mod === "Cold Resist" ? "ice" : mod === "Lightning Resist" ? "lightning" : base.resist,
     armoured: mod === "Armoured", waveMod: mod,
     boss: type === "boss",
@@ -190,7 +190,7 @@ function damage(e, amt){
   if (e.hp <= 0 && !e.dead){
     e.dead = true; G.kills++; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
     G.score += 10;
-    const xp = Math.round(e.xp * (1 + (G.wave-1)/25));
+    const xp = Math.round(e.xp * (1 + (G.wave-1)/25) * (G.diffMul?.xpMul || 1));
     G.runXp += xp; gainXp(xp);
     if (G.char.ascendancy === "earthbreaker" && Math.random() < 0.35) spawnAftershock(e, 1);
     if (G.char.ascendancy === "gale") G.surge = Math.min(10, (G.surge||0) + 1);

@@ -413,5 +413,10 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   bonus cap 1.5 → 1.0. README brought current (12 classes,
   modular js/, stash tabs / loot filter / named bosses). Tagged
   **v1.1**.
-- ⏳ **Next:** endgame polish only if requested (more named bosses,
-  elite variety, difficulty select).
+- ✅ **Round 27 — difficulty select:** per-character
+  Normal / Hard / Merciless chosen in the hub character panel
+  (persisted). Scales spawn HP (×1 / ×1.25 / ×1.6), damage
+  (×1 / ×1.15 / ×1.3), and kill XP (×1 / ×1.25 / ×1.5); shown
+  in the HUD. Named bosses keep their own scaling on top.
+- ⏳ **Next:** elite variety (split elites into named variants).
+- ⏳ **Then:** v1.2 tag.

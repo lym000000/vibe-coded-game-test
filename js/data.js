@@ -226,6 +226,11 @@ const ENEMIES = {
   bat:    { name:"Bat", hp:26, speed:140, dmg:7, xp:45, color:"#b98cff", r:11, flying:true },
   boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:800, color:"#d8e6ff", r:24, boss:true },
 };
+const DIFFICULTIES = {
+  normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },
+  hard: { label: "Hard", hpMul: 1.25, dmgMul: 1.15, xpMul: 1.25 },
+  merciless: { label: "Merciless", hpMul: 1.6, dmgMul: 1.3, xpMul: 1.5 },
+};
 const NAMED_BOSSES = [
   { name: "Kaom, the Crimson", color: "#ff5c5c", resist: "fire", hpMul: 1.4, dmgMul: 1.4 },
   { name: "Verrika, the Storm Herald", color: "#ffd166", resist: "lightning", hpMul: 1.5, dmgMul: 1.3 },
@@ -250,6 +255,7 @@ function normalizeChar(ch){
   ch.lootFilter = ch.lootFilter || { minRarity: "normal", minIlvl: 0 };
   if (!ch.lootFilter.minRarity) ch.lootFilter.minRarity = "normal";
   if (ch.lootFilter.minIlvl == null) ch.lootFilter.minIlvl = 0;
+  if (!DIFFICULTIES[ch.difficulty]) ch.difficulty = "normal";
   return ch;
 }
 function rollItem(ch){
