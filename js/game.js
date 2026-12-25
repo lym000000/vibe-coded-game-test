@@ -99,6 +99,7 @@ function spawnEnemy(){
     const last = G.enemies[G.enemies.length-1];
     last.named = true; last.name = nb.name; last.color = nb.color; last.resist = nb.resist;
     last.hp *= nb.hpMul; last.maxHp *= nb.hpMul; last.dmg = Math.round(last.dmg * nb.dmgMul); last.r = 28;
+    if (n >= 100){ last.ancient = true; last.name = "Ancient " + nb.name; last.hp *= 1.5; last.maxHp *= 1.5; last.dmg = Math.round(last.dmg * 1.2); last.r = 32; }
   }
 }
 function nearestEnemy(x, y, range, exclude){
@@ -636,6 +637,7 @@ function draw(){
     ctx.fillStyle = "#ff3860"; ctx.fillRect(e.x-14, e.y-e.r-9, 28*Math.max(0,e.hp/e.maxHp), 4);
     if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText(e.eliteKind ? e.eliteKind + " ★" : "★", e.x, e.y-e.r-12); }
     if (e.named){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 13px Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(e.name, e.x, e.y - e.r - 14); }
+    if (e.ancient){ ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 6, 0, Math.PI * 2); ctx.stroke(); }
   }
   // projectiles
   for (const pr of G.projectiles){

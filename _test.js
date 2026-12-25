@@ -60,5 +60,9 @@ vm.runInContext(`
   G.wave = 10; G.spawnLeft = 24; let elite = null;
   for (let i = 0; i < 60 && !elite; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.elite) elite = e; }
   if (!elite || !ELITE_MODS.some(m => m.name === elite.eliteKind)) throw new Error('elite variant missing');
+  // ancient tier: wave 100+ boss is Ancient, bigger
+  G.wave = 100; G.spawnLeft = 1; spawnEnemy();
+  const ancient = G.enemies[G.enemies.length-1];
+  if (!ancient.ancient || !ancient.name.startsWith('Ancient ') || ancient.r !== 32) throw new Error('ancient boss missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

@@ -428,4 +428,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v1.2** — difficulty select + elite variety on top of v1.1
   (12 classes, named bosses, loot filter / batch salvage / stash
   tabs). Tagged **v1.2**.
+- ✅ **Round 30 — endgame roster + Ancient tier:** named-boss
+  roster expanded 5 → 8 (Doedson, the Ascendant / Dominus, the
+  King of the Desert / Piety, the Shaper). From wave 100+ the
+  boss is Ancient: name prefixed, ×1.5 HP, ×1.2 dmg, radius 32,
+  gold ring drawn around it.
 - ⏳ **Next:** post-v1.2 polish only if requested.

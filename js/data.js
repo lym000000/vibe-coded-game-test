@@ -243,6 +243,9 @@ const NAMED_BOSSES = [
   { name: "Rigwald, the Hollow", color: "#6ab8ff", resist: "ice", hpMul: 1.5, dmgMul: 1.3 },
   { name: "Shakari, the Cruel", color: "#c26bff", resist: "fire", hpMul: 1.6, dmgMul: 1.4 },
   { name: "Malachai, the Pure", color: "#e8e2d0", resist: "lightning", hpMul: 1.7, dmgMul: 1.5 },
+  { name: "Doedson, the Ascendant", color: "#9fd6ff", resist: "ice", hpMul: 1.8, dmgMul: 1.5 },
+  { name: "Dominus, the King of the Desert", color: "#ffd166", resist: "lightning", hpMul: 1.9, dmgMul: 1.6 },
+  { name: "Piety, the Shaper", color: "#ff6ab8", resist: "fire", hpMul: 2.0, dmgMul: 1.6 },
 ];
 const RARITY = { normal:{ color:"#9aa7c8", label:"Normal" }, magic:{ color:"#6ab8ff", label:"Magic" }, rare:{ color:"#ffd166", label:"Rare" }, unique:{ color:"#c26bff", label:"Unique" } };
 const RARITY_RANK = { normal: 0, magic: 1, rare: 2, unique: 3 };
