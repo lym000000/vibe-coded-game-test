@@ -223,6 +223,9 @@ const SUPPORTS = {
   pierce:    { name:"Pierce", kind:"support", desc:"Children pierce 1 enemy" },
   fork:      { name:"Fork", kind:"support", desc:"Children split into 2 angled projectiles" },
   faster:    { name:"Faster Casting", kind:"support", desc:"Base cast speed +20%" },
+  addedFire: { name:"Added Fire", kind:"support", desc:"+6 fire damage, ignites" },
+  addedCold: { name:"Added Cold", kind:"support", desc:"+6 cold damage, slows" },
+  addedLightning: { name:"Added Lightning", kind:"support", desc:"+6 lightning damage, shocks" },
 };
 const ENEMIES = {
   goblin: { name:"Goblin", hp:22, speed:95, dmg:6, xp:12, color:"#ff5c5c", r:13 },
@@ -394,7 +397,7 @@ function startRun(ch){
 }
 function nextWave(){
   const n = G.wave;
-  G.spawnLeft = Math.min(40, 4 + n*2); G.spawnTimer = 0.4; G.waveActive = true; G.waveDone = false;
+  G.spawnLeft = Math.min(32, 4 + n*2); G.spawnTimer = 0.4; G.waveActive = true; G.waveDone = false;
   if (n % 10 === 0) G.spawnLeft += 1; // boss counts as one spawn
   $("waveHud").textContent = String(n);
 }
@@ -406,7 +409,7 @@ function spawnEnemy(){
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];
-  const hpScale = 1 + (n-1)*0.18;
+  const hpScale = 1 + (n-1)*0.15;
   G.enemies.push({ type, x: 40 + Math.random()*(W-80), y: 30 + Math.random()*60,
     hp: base.hp * hpScale, maxHp: base.hp * hpScale, speed: base.speed * (1 + Math.min(0.5, n*0.01)),
     dmg: base.dmg, xp: base.xp, color: base.color, r: base.r, flying: !!base.flying, resist: base.resist,
@@ -472,6 +475,9 @@ function onHit(proj, e){
   if (proj.skill === "fire" && e.resist !== "fire") e.ignite = 6; else if (proj.skill === "fire" && e.resist === "fire") dmg *= 0.5;
   if (proj.skill === "ice") e.slowUntil = performance.now() + 2000;
   if (proj.skill === "lightning") e.shock = Math.min(10, e.shock + 2);
+  if (G.links.some(l=>l.kind==="support"&&l.id==="addedFire")){ dmg += 6; e.ignite = Math.max(e.ignite||0, 4); }
+  if (G.links.some(l=>l.kind==="support"&&l.id==="addedCold")){ dmg += 6; e.slowUntil = performance.now() + 1500; }
+  if (G.links.some(l=>l.kind==="support"&&l.id==="addedLightning")){ dmg += 6; e.shock = Math.min(10, e.shock + 2); }
   damage(e, dmg);
   if (proj.skill === "fire") splash(e, dmg*0.4);
   // children fire from the hit point, in link order

@@ -332,5 +332,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 7 — Fork + Faster Casting:** two new supports in the pool:
   Fork splits each child into a second angled projectile (0.8× dmg),
   Faster Casting cuts base cast cooldown by 20% while linked.
-- ⏳ **Next:** minimised HUD, balance pass (XP / wave scaling).
-- ⏳ **Then:** Added Fire / Added Cold / Added Lightning supports.
+- ✅ **Round 8 — Added elements + balance:** Added Fire / Cold /
+  Lightning supports give +6 element damage and apply their ailment
+  (ignite / slow / shock) on every hit. Wave HP scaling softened
+  0.18 → 0.15 and spawn cap 40 → 32 for steadier early waves.
+- ⏳ **Next:** minimised HUD (fold link bar into the corner bar).
+- ⏳ **Then:** second ascendancy paths, 4th class (Mercenary).
