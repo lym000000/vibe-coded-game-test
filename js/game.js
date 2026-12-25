@@ -484,14 +484,17 @@ function endRun(){
   $("overOverlay").classList.remove("hidden");
 }
 function draw(){
-  ctx.fillStyle = "#0a1020"; ctx.fillRect(0,0,W,H);
-  // field grid
-  ctx.strokeStyle = "rgba(70,110,200,.12)";
-  for (let x=1;x<W/60;x++){ ctx.beginPath(); ctx.moveTo(x*60,0); ctx.lineTo(x*60,H); ctx.stroke(); }
-  for (let y=1;y<H/60;y++){ ctx.beginPath(); ctx.moveTo(0,y*60); ctx.lineTo(W,y*60); ctx.stroke(); }
-  // strip line
-  ctx.strokeStyle = "#26365f"; ctx.beginPath(); ctx.moveTo(0, STRIP_TOP); ctx.lineTo(W, STRIP_TOP); ctx.stroke();
-  ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(0, STRIP_TOP, W, H-STRIP_TOP);
+  // hideout stone backdrop: vertical gradient + tile seams + vignette
+  const grad = ctx.createLinearGradient(0,0,0,H); grad.addColorStop(0,"#15171d"); grad.addColorStop(0.6,"#0d0f13"); grad.addColorStop(1,"#090a0c");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = "rgba(201,162,39,.07)";
+  for (let x=1;x<W/90;x++){ ctx.beginPath(); ctx.moveTo(x*90,0); ctx.lineTo(x*90,H); ctx.stroke(); }
+  for (let y=1;y<H/90;y++){ ctx.beginPath(); ctx.moveTo(0,y*90); ctx.lineTo(W,y*90); ctx.stroke(); }
+  const vig = ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.3,W/2,H/2,Math.max(W,H)*0.75); vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(0,0,0,.55)");
+  ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+  // strip line — gold trim
+  ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, STRIP_TOP); ctx.lineTo(W, STRIP_TOP); ctx.stroke(); ctx.lineWidth = 1;
+  ctx.fillStyle = "rgba(201,162,39,.05)"; ctx.fillRect(0, STRIP_TOP, W, H-STRIP_TOP);
   // pickups
   for (const pk of G.pickups){
     const col = pk.kind === "item" ? RARITY[pk.item.rarity].color : pk.kind === "flask" ? "#ff3860" : pk.kind === "charge" ? "#ffd166" : "#6ab8ff";
@@ -506,7 +509,11 @@ function draw(){
       ctx.beginPath(); ctx.arc(e.x, e.y, 100, 0, Math.PI*2); ctx.stroke();
       ctx.fillStyle = "rgba(255,209,102,.12)"; ctx.beginPath(); ctx.arc(e.x, e.y, 100, 0, Math.PI*2); ctx.fill();
     }
+    // silhouette: body + horns / eyes
+    ctx.fillStyle = "#1a1c22"; ctx.beginPath(); ctx.arc(e.x, e.y, e.r+3, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = e.color; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, Math.PI*1.1, Math.PI*1.9); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(e.x-4, e.y-3, 2.2, 0, Math.PI*2); ctx.arc(e.x+4, e.y-3, 2.2, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(e.x-14, e.y-e.r-9, 28, 4);
     ctx.fillStyle = "#ff3860"; ctx.fillRect(e.x-14, e.y-e.r-9, 28*Math.max(0,e.hp/e.maxHp), 4);
     if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("â˜…", e.x, e.y-e.r-12); }
@@ -519,11 +526,14 @@ function draw(){
   // particles
   for (const pt of G.particles){ ctx.globalAlpha = Math.max(0, pt.life); ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI*2); ctx.fill(); }
   ctx.globalAlpha = 1;
-  // player
+  // player — hooded silhouette with staff
   const p = G.player;
-  ctx.fillStyle = G.cls.color; ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#0a1020"; ctx.fillRect(p.x-6, p.y-6, 12, 12);
-  ctx.fillStyle = G.cls.color; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(G.cls.name, p.x, p.y+30);
+  ctx.fillStyle = "#111318"; ctx.beginPath(); ctx.arc(p.x, p.y, 19, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = G.cls.color; ctx.beginPath(); ctx.arc(p.x, p.y, 15, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#0d0f12"; ctx.beginPath(); ctx.arc(p.x, p.y-4, 8, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(p.x-3, p.y-5, 1.8, 0, Math.PI*2); ctx.arc(p.x+3, p.y-5, 1.8, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(p.x+14, p.y-16); ctx.lineTo(p.x+18, p.y+10); ctx.stroke();
+  ctx.fillStyle = G.cls.color; ctx.font = "bold 12px Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(G.cls.name, p.x, p.y+30);
   if (performance.now() < p.dodgeUntil){ ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, 22, 0, Math.PI*2); ctx.stroke(); }
   if (G.shakeUntil && performance.now() < G.shakeUntil){ ctx.save(); ctx.translate((Math.random()-0.5)*8, (Math.random()-0.5)*8); ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(-10,-10,W+20,H+20); ctx.restore(); }
   if (G.mouse && G.mouse.down){
@@ -544,9 +554,10 @@ addEventListener("keydown", e => {
   if (k === "p" && state === "paused") resumeGame();
   if (k === " " && G && state === "running") dodge();
   if (k === "b" && G && state === "running") activateBurst();
-  if ((k === "2" || k === "q") && G && state === "running") useSecondary();
-  if (k === "i" && G && state === "running") openInventory();
-  if (k === "l" && G && state === "running") openPanels();
+  if ((k === "2" || k === "q" || k === "w") && G && state === "running") useSecondary();
+  if (k === "r" && G && state === "running") activateBurst();
+  if ((k === "i" || k === "t") && G && state === "running") openPanels();
+  if ((k === "l" || k === "e") && G && state === "running") openPanels();
 });
 addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
 canvas.addEventListener("pointerdown", e => {
