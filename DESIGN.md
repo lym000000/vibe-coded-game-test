@@ -486,4 +486,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   cast / dodge / HP proxies, grand nodes +10% dmg & range),
   plus on-hit Poison / Lunar / Forged, Totem charge, Blood
   Pact heal, Rage +2s BURST, and second-skill damage nodes.
-- ⏳ **Next:** post-v1.4 polish only if requested.
+- ✅ **v1.5** — passive-tree sweep: most nodes live. Tagged
+  **v1.5**.
+- ⏳ **Next:** post-v1.5 polish only if requested.
