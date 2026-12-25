@@ -68,6 +68,11 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
     <h2 style="margin-top:0">Character Hub — 9 slots</h2>
     <p class="sub" style="text-align:left;margin:0 0 12px">Pick an empty slot to create a character (choose class), or a filled slot to load it. Progress saves locally in your browser.</p>
     <div id="slots" class="slots"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button id="exportBtn" class="btn">⬇ Export save</button>
+      <button id="importBtn" class="btn">⬆ Import save</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </div>
     <div id="charPanel" class="hidden" style="margin-top:14px"></div>
   </section>
 
@@ -348,6 +353,17 @@ function renderHub(){
   if (hubSlot >= 0 && save.characters[hubSlot]) showCharPanel(hubSlot);
   else $("charPanel").classList.add("hidden");
 }
+$("exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(save, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "chain-defense-save.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => { try { const parsed = JSON.parse(reader.result); if (Array.isArray(parsed.characters)) { save = parsed; saveSave(save); renderHub(); } } catch {} };
+  reader.readAsText(f);
+});
 function renderSlots(){
   hubEl.classList.remove("hidden"); createEl.classList.add("hidden"); treeEl.classList.add("hidden"); gameArea.classList.add("hidden");
   // best-wave leaderboard
@@ -619,8 +635,9 @@ function gainXp(amount){
     if (ch.level >= 5 && !ch.ascendancy && state === "levelup") setTimeout(showAscendancy, 0);
   }
 }
+function fanfare(){ [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, 0.09), i * 90)); }
 function onLevelUp(){
-  state = "levelup"; cancelAnimationFrame(raf);
+  state = "levelup"; cancelAnimationFrame(raf); fanfare();
   $("levelOverlay").classList.remove("hidden");
   const picks = makePicks();
   const box = $("picks"); box.innerHTML = "";
@@ -783,7 +800,8 @@ function update(dt){
   } else if (G.waveActive && G.spawnLeft === 0 && G.enemies.length === 0){
     G.waveActive = false; G.waveDone = true;
     G.hp = Math.min(G.maxHp, G.hp + G.maxHp*0.15);
-    G.wave++; nextWave();
+    G.wave++; nextWave(); fanfare();
+    if (G.wave % 10 === 0) setTimeout(() => beep(196, 0.2), 200);
   }
   // enemies
   for (const e of G.enemies){

@@ -360,5 +360,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 15 — 7th class + endgame:** Shadow (Flash Step Strike /
   Shadow Nova, Assassin / Infiltrator / Martial Artist, 12-node
   tree). Wave 50+ gains extra HP scaling (+0.02/wave, cap +1.5).
-- ⏳ **Next:** export/import save, sound pack.
-- ⏳ **Then:** 8th class (Druid), daily seed runs.
+- ✅ **Round 16 — save + sound:** hub Export/Import buttons
+  (JSON download / file picker, validated on import). Sound pack:
+  level-up fanfare (3-note), wave-clear fanfare, low boss warning.
+- ⏳ **Next:** 8th class (Druid), daily seed runs.
+- ⏳ **Then:** 9th class (Monk), stats sheet.
