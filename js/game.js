@@ -326,9 +326,39 @@ function renderInventory(){
 function renderLinkPool(){
   const pool = $("skillsPanel");
   const sockets = Array.from({length:5}, (_,i) => `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid ${G.links[i] ? "var(--accent)" : "var(--line)"};background:${G.links[i] ? "#0d3a2e" : "transparent"};margin-right:4px"></span>`).join("");
-  let html = `<h3 style="margin-top:0">âš” SKILLS</h3>
-    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5 Â· STR ${G.char.class==="warrior"?18:8} Â· DEX ${G.char.class==="ranger"?18:8} Â· INT ${G.char.class==="sorceress"||G.char.class==="witch"?18:8}</p>`;
-  html += `<div class="card pick"><b>${G.cls.base}</b> <small>Lv ${G.char.level} Â· DPS ~${Math.round(G.cls.dmg * G.derived.dmgMul * 10)}</small><br><small>${G.cls.secondary} (skill 2)</small><br><span style="margin-top:6px;display:block">${sockets}</span></div>`;
+  const baseAttr = { warrior:{str:18,dex:8,int:8}, ranger:{str:8,dex:18,int:8}, sorceress:{str:8,dex:8,int:18}, mercenary:{str:10,dex:16,int:8}, witch:{str:8,dex:8,int:18}, huntress:{str:8,dex:18,int:8}, shadow:{str:8,dex:16,int:10}, druid:{str:12,dex:8,int:16} }[G.char.class] || {str:10,dex:10,int:10};
+  const attr = { ...baseAttr };
+  if (G.char.nodes.includes("str")) attr.str += 10;
+  if (G.char.nodes.includes("dex")) attr.dex += 10;
+  if (G.char.nodes.includes("int")) attr.int += 10;
+  const armour = G.char.class === "warrior" ? 53 : G.char.class === "mercenary" ? 34 : 18;
+  const evasion = G.char.class === "ranger" || G.char.class === "huntress" ? 28 : 12;
+  const res = { fire: G.char.nodes.includes("fire") ? 35 : 20, cold: G.char.nodes.includes("frost") ? 35 : 20, lightning: G.char.nodes.includes("storm") ? 35 : 20, chaos: 9 };
+  let html = `<h3 style="margin-top:0;text-align:center;letter-spacing:.15em;border-bottom:1px solid var(--line);padding-bottom:8px">CHARACTER</h3>
+    <div style="display:flex;gap:10px;align-items:center;margin:10px 0">
+      <div style="width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 35% 35%,${G.cls.color},#111);display:flex;align-items:center;justify-content:center;font-size:1.2rem">${G.cls.name[0]}</div>
+      <div><b>${escapeHtml(G.char.name)}</b><br><small style="color:var(--muted)">Level ${G.char.level} · ${G.cls.name} · ${G.cls.ascendancy}</small></div>
+      <div style="margin-left:auto;text-align:right;font-size:.8rem">STR <b>${attr.str}</b> · DEX <b>${attr.dex}</b> · INT <b>${attr.int}</b></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;text-align:center">
+      <div class="card" style="padding:8px 4px"><small>LIFE</small><br><b>${G.maxHp}</b></div>
+      <div class="card" style="padding:8px 4px"><small>ENERGY SHIELD</small><br><b>${G.char.class==="sorceress"||G.char.class==="witch"?62:0}</b></div>
+      <div class="card" style="padding:8px 4px"><small>MANA</small><br><b>${G.maxMana}</b></div>
+      <div class="card" style="padding:8px 4px"><small>SPIRIT</small><br><b>100</b></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center">
+      <div class="card" style="padding:8px 4px"><small>ARMOUR</small><br><b>${armour}%</b></div>
+      <div class="card" style="padding:8px 4px"><small>EVASION</small><br><b>${evasion}%</b></div>
+      <div class="card" style="padding:8px 4px"><small>BLOCK</small><br><b>0%</b></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px;text-align:center">
+      <div class="card" style="padding:8px 4px"><small>FIRE</small><br><b>${res.fire}%</b></div>
+      <div class="card" style="padding:8px 4px"><small>COLD</small><br><b>${res.cold}%</b></div>
+      <div class="card" style="padding:8px 4px"><small>LIGHTNING</small><br><b>${res.lightning}%</b></div>
+      <div class="card" style="padding:8px 4px"><small>CHAOS</small><br><b>${res.chaos}%</b></div>
+    </div>
+    <h3 style="margin:10px 0">SKILLS</h3>
+    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5</p>`;html += `<div class="card pick"><b>${G.cls.base}</b> <small>Lv ${G.char.level} Â· DPS ~${Math.round(G.cls.dmg * G.derived.dmgMul * 10)}</small><br><small>${G.cls.secondary} (skill 2)</small><br><span style="margin-top:6px;display:block">${sockets}</span></div>`;
   html += `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">`;
   const all = [...Object.entries(SKILLS).map(([id,s]) => ({id, ...s, kind:"skill"})),
                ...Object.entries(SUPPORTS).map(([id,s]) => ({id, ...s, kind:"support"}))];
