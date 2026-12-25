@@ -354,5 +354,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   shows wave, kills, score, XP, gold, inventory count, character
   level, and a NEW BEST flag. Hub gains a best-wave leaderboard
   sorted across all 9 slots.
-- ⏳ **Next:** balance pass (XP / wave scaling).
-- ⏳ **Then:** 6th class (Huntress).
+- ✅ **Round 14 — 6th class + balance:** Huntress (Wyvern Rend /
+  Frost Wolf, Amazon / Penetrate / In for the Kill, 12-node tree).
+  Roster now 6 classes. Enemy XP wave scaling eased /20 → /25.
+- ⏳ **Next:** 7th class (Shadow), endgame wave 50+ scaling.
+- ⏳ **Then:** export/import save, sound pack.

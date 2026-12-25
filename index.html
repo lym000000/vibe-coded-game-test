@@ -170,6 +170,7 @@ const CLASSES = {
   sorceress:{ name:"Sorceress", base:"Fireball", secondary:"Ice Nova", secCd:2800, secMana:22, secDmg:15, secRadius:150, range:320, dmg:14, cd:680, hp:100, mana:140, speed:360, color:"#ff6ab8", spirit:"Storm Mantle: mana regen on kill", ascendancy:"Stormweaver" },
   mercenary:{ name:"Mercenary", base:"Explosive Shot", secondary:"Shield Wall Slam", secCd:3200, secMana:24, secDmg:20, secRadius:120, range:360, dmg:12, cd:600, hp:120, mana:110, speed:370, color:"#7ac74f", spirit:"Tactician's Wall: +armour, dodge grants charge", ascendancy:"Tactician" },
   witch:    { name:"Witch", base:"Chaos Bolt", secondary:"Hex Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:340, dmg:12, cd:620, hp:95, mana:150, speed:360, color:"#c26bff", spirit:"Hexweaver: cursed enemies take +15% damage", ascendancy:"Infernalist" },
+  huntress: { name:"Huntress", base:"Wyvern Rend", secondary:"Frost Wolf", secCd:3100, secMana:23, secDmg:19, secRadius:130, range:350, dmg:12, cd:600, hp:110, mana:120, speed:380, color:"#9fd6ff", spirit:"Predator: crits grant charge, +10% move", ascendancy:"Amazon" },
 };
 const ASCENDANCY = {
   warrior: [
@@ -205,6 +206,11 @@ const ASCENDANCY = {
     {id:"infernalist", name:"Infernalist", desc:"Hits ignite, +10% fire damage."},
     {id:"bloodmage", name:"Blood Mage", desc:"Skills cost life, +15% damage."},
     {id:"lich", name:"Lich", desc:"Mana shield, +20% damage when below half mana."},
+  ],
+  huntress: [
+    {id:"amazon", name:"Amazon", desc:"Excess hit chance becomes crit chance."},
+    {id:"penetrate", name:"Penetrate", desc:"Added physical damage from accuracy."},
+    {id:"kill", name:"In for the Kill", desc:"+25% damage vs enemies with an open weakness."},
   ],
 };
 const TREES = {
@@ -247,6 +253,14 @@ const TREES = {
     {id:"blood", name:"Blood", desc:"Kills heal 1 HP"}, {id:"fire", name:"Inferno", desc:"Ignite +20% dmg"},
     {id:"shadow", name:"Shadow", desc:"Dodge cooldown -20%"}, {id:"curse", name:"Curse", desc:"Hits curse enemies"},
     {id:"void", name:"Void", desc:"+10% dmg, +10% crit"}, {id:"witch", name:"Grand Witch", desc:"+10% dmg, +10% range"},
+  ],
+  huntress: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"amazon", name:"Amazon", desc:"Excess hit becomes crit"},
+    {id:"spear", name:"Spear", desc:"+15% range"}, {id:"frost", name:"Frost Wolf", desc:"Second skill +15% dmg"},
+    {id:"predator", name:"Predator", desc:"Crits grant a charge"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"wind", name:"Wind", desc:"Dodge cooldown -20%"}, {id:"wyvern", name:"Wyvern", desc:"Rend +20% dmg"},
+    {id:"keen", name:"Keen", desc:"+10% crit"}, {id:"huntress", name:"Grand Huntress", desc:"+10% dmg, +10% range"},
   ],
 };
 const SKILLS = {
@@ -560,7 +574,7 @@ function damage(e, amt){
   if (e.hp <= 0 && !e.dead){
     e.dead = true; G.kills++; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
     G.score += 10;
-    const xp = Math.round(e.xp * (1 + (G.wave-1)/20));
+    const xp = Math.round(e.xp * (1 + (G.wave-1)/25));
     G.runXp += xp; gainXp(xp);
     if (G.char.ascendancy === "earthbreaker" && Math.random() < 0.35) spawnAftershock(e, 1);
     if (G.char.ascendancy === "gale") G.surge = Math.min(10, (G.surge||0) + 1);
