@@ -445,4 +445,10 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   of the time (value 5 + 2 per 5 waves, scaled by difficulty),
   magnetised like other pickups and saved on collect. Feeds
   the gamble / reforge economy beyond salvage.
+- ✅ **Round 34 — spirit gems wired:** Shadow dodge grants a
+  3s stealth window (next hit ×1.5), Huntress dodge cooldown
+  −20% via derived(), Druid kills grant an extra charge, Witch
+  kills explode for 10 dmg in radius (Herald of Blood). Also
+  fixed first-dodge lockout: `lastDodge` initialised to −10000
+  instead of 0, which blocked dodging for the first 900ms.
 - ⏳ **Next:** post-v1.2 polish only if requested.

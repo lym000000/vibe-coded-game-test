@@ -78,5 +78,17 @@ vm.runInContext(`
   G.pickups = [];
   for (let i = 0; i < 60; i++) damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
   if (!G.pickups.some(p => p.kind === "gold" && p.val > 0)) throw new Error('gold drop missing');
+  // spirit gems: shadow stealth, huntress dodge cd, druid charge, witch explode
+  startRun(newChar('shadow', 'Shadow Test')); dodge();
+  if (!(G.player.stealthUntil > performance.now())) throw new Error('ghost dance stealth missing');
+  startRun(newChar('huntress', 'Huntress Test'));
+  if (G.derived.dodgeCd > 0.8) throw new Error('rhoa mount dodge cd missing');
+  startRun(newChar('druid', 'Druid Test')); G.charges = 0;
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (G.charges < 2) throw new Error('trinity charge missing');
+  startRun(newChar('witch', 'Witch Test'));
+  G.enemies = [{ type: "goblin", x: 100, y: 100, hp: 5, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }];
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (!G.enemies[0].dead) throw new Error('herald of blood explosion missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

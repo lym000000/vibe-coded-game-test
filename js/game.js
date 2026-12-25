@@ -31,6 +31,7 @@ function derived(ch){
   if (has("eye")) d.dmgMul *= 1.05;
   if (has("oracle")) d.dmgMul *= 1.10;
   if (has("end")) d.endurance = true;
+  if (ch.class === "huntress") d.dodgeCd *= 0.80; // Rhoa Mount spirit gem
   return d;
 }
 function dailySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
@@ -40,7 +41,7 @@ function startRun(ch, daily){
   const cls = CLASSES[ch.class], d = derived(ch);
   G = {
     char: ch, cls, derived: d, diffMul: DIFFICULTIES[ch.difficulty] || DIFFICULTIES.normal, difficulty: ch.difficulty || "normal",
-    player: { x: W/2, y: H-120, tx: W/2, ty: H-120, dodgeUntil: 0, lastDodge: 0 },
+    player: { x: W/2, y: H-120, tx: W/2, ty: H-120, dodgeUntil: 0, lastDodge: -10000 },
     mouse: { x: W/2, y: 200, down: false },
     enemies: [], projectiles: [], particles: [], pickups: [],
     wave: 1, spawnLeft: 0, spawnTimer: 0, waveActive: false, waveDone: false,
@@ -160,6 +161,7 @@ function useSecondary(){
 function onHit(proj, e){
   // damage + ailment
   let dmg = proj.dmg * (G.char.ascendancy === "proximity" ? 1 + Math.min(0.2, Math.hypot(proj.x - G.player.x, proj.y - G.player.y)/2000) : 1);
+  if (G.char.class === "shadow" && performance.now() < (G.player.stealthUntil || 0)){ dmg *= 1.5; G.player.stealthUntil = 0; }
   // knockback away from player (straight shots push more)
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;
@@ -204,6 +206,8 @@ function damage(e, amt){
   e.hp -= amt; if (e.shock > 0) e.hp -= e.shock * 0.3;
   if (e.hp <= 0 && !e.dead){
     e.dead = true; G.kills++; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
+    if (G.char.class === "druid") G.charges = Math.min(10, G.charges + 1); // Trinity spirit gem
+    if (G.char.class === "witch") splash(e, 10); // Herald of Blood: kills explode
     G.score += 10;
     const xp = Math.round(e.xp * (1 + (G.wave-1)/25) * (G.diffMul?.xpMul || 1));
     G.runXp += xp; gainXp(xp);
@@ -713,6 +717,7 @@ function dodge(){
   p.lastDodge = now; p.dodgeUntil = now + 600;
   if (G.char.class === "ranger") G.particles.push({ x: p.x, y: p.y, life: 1, r: 20, color: "#ffd166" }); // Projected Mirage
   if (G.char.class === "mercenary") G.charges = Math.min(10, G.charges + 1);
+  if (G.char.class === "shadow") p.stealthUntil = now + 3000; // Ghost Dance: next hit crits
   p.tx = Math.max(24, Math.min(W-24, p.x + (keys.has("arrowleft")||keys.has("a") ? -180 : keys.has("arrowright")||keys.has("d") ? 180 : 120)));
   beep(660, 0.06);
 }
