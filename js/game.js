@@ -213,6 +213,8 @@ function onHit(proj, e){
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;
   if (proj.skill === "fire" && e.resist !== "fire") e.ignite = 6; else if (proj.skill === "fire" && e.resist === "fire") dmg *= 0.5;
+  if (proj.skill === "lightning" && e.resist === "lightning") dmg *= 0.5;
+  if (proj.skill === "ice" && e.resist === "ice") dmg *= 0.5;
   if (proj.skill === "ice") e.slowUntil = performance.now() + 2000;
   if (proj.skill === "lightning") e.shock = Math.min(10, e.shock + 2);
   if (G.links.some(l=>l.kind==="support"&&l.id==="addedFire")){ dmg += 6; e.ignite = Math.max(e.ignite||0, 4); }
@@ -316,12 +318,15 @@ function makePicks(){
   for (const [id, s] of Object.entries(SUPPORTS)) if (!G.links.some(l=>l.kind==="support"&&l.id===id) && G.links.length < 5) pool.push({ title: s.name + " Support", desc: s.desc, apply: () => G.links.push({ kind:"support", id }) });
   pool.push({ title: "Mana Flow", desc: "+25% mana regen this run" });
   pool.push({ title: "Warrior's Vigor", desc: "+15 max HP this run" });
-  const fusedEligible = !G.fused && (G.cls.name==="Ranger" || G.cls.name==="Sorceress") && G.links.some(l=>l.kind==="skill"&&l.id==="fire") && G.links.some(l=>l.kind==="support"&&l.id==="chain");
+  const fusedEligible = !G.fused && (G.cls.name==="Ranger" || G.cls.name==="Sorceress" || G.cls.name==="Warrior") && G.links.some(l=>l.kind==="skill"&&l.id==="fire") && G.links.some(l=>l.kind==="support"&&l.id==="chain");
   if (fusedEligible) pool.push({ title: "Ã¢Ëœâ€¦ FUSION: Fireworks", desc: "Fireball child explodes and chains lightning. Replaces Fireball link.", fusion:true });
-  const picks = [], used = new Set();
+  const picks = [];
+  if (fusedEligible){
+    const fi = pool.findIndex(p => p.fusion);
+    if (fi >= 0) picks.push(pool.splice(fi, 1)[0]); // fusion always offered first when eligible
+  }
   while (picks.length < 3 && pool.length){
-    const i = Math.floor(Math.random()*pool.length); const p = pool.splice(i,1)[0];
-    if (p.fusion) picks.unshift(p); else picks.push(p);
+    const i = Math.floor(Math.random()*pool.length); picks.push(pool.splice(i,1)[0]);
   }
   while (picks.length < 3) picks.push({ title: "Heal", desc: "Restore 30 HP" });
   return picks.slice(0,3);

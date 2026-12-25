@@ -125,5 +125,13 @@ vm.runInContext(`
   G.wave = 20; G.spawnLeft = 24; let golem = null;
   for (let i = 0; i < 60 && !golem; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "golem") golem = e; }
   if (!golem || !golem.armoured) throw new Error('golem spawn missing');
+  // resist symmetry + fusion for Warrior
+  startRun(newChar('warrior', 'Resist Test'));
+  const resistEnemy = { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "wraith", resist: "lightning" };
+  onHit({ dmg: 10, skill: "lightning", vx: 0, x: 100, y: 100 }, resistEnemy);
+  if (resistEnemy.hp > 95) throw new Error('lightning resist halving missing');
+  G.links = [{ kind: "skill", id: "fire" }, { kind: "support", id: "chain" }]; G.fused = false;
+  const picks = makePicks();
+  if (!picks[0] || !picks[0].fusion) throw new Error('warrior fusion not offered');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

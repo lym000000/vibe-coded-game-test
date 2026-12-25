@@ -496,4 +496,10 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   distinct roll band; inherently armoured (−30% damage taken).
 - ✅ **v1.6** — five enemy types (Wraith wave 15, Golem wave 20).
   Tagged **v1.6**.
+- ✅ **Round 47 — combat polish:** resist symmetry (lightning
+  and ice now halve damage against matching resists, like
+  fire); Wraith gains lightning resist, Golem ice resist.
+  Fusion is now offered to Warrior too, and always appears
+  first when eligible instead of only sometimes in the random
+  3 picks.
 - ⏳ **Next:** post-v1.6 polish only if requested.
