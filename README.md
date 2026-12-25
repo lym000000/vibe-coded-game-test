@@ -1,4 +1,4 @@
-# Chain Defense — Fan Spin-off (v3.8)
+# Chain Defense — Fan Spin-off (v4.1)
 
 A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
@@ -29,7 +29,8 @@ A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) p
   every 5th non-boss wave.
 - Enemies: Goblin, Slime, Bat, Wraith (wave 15), Golem (wave 20),
   Hydra (wave 25), Spectre (wave 30), Revenant (wave 35),
-  Abyssal (wave 40), Voidlord (wave 45). Difficulty: Normal / Hard /
+  Abyssal (wave 40), Voidlord (wave 45), Titan (wave 50).
+  Difficulty: Normal / Hard /
   Merciless per character. Kill streaks grant score, charges,
   damage, and heals at ×5 / ×10 / ×20 / ×25 / ×50 / ×100 / ×200.
 - **Panels:** `I` inventory (loot filter, batch salvage, stash tabs,
