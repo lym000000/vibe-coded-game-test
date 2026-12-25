@@ -524,4 +524,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 55 — kill streak:** consecutive kills without
   taking a hit build a streak, shown as “×N STREAK” in gold
   at the top from 5 up.
+- ✅ **Round 56 — streak payoff:** at ×10 streak, each kill
+  grants an extra charge, speeding BURST charge-up during
+  long unhit runs.
 - ⏳ **Next:** post-v2.0 polish only if requested.

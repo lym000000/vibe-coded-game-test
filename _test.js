@@ -145,5 +145,9 @@ vm.runInContext(`
   G.streak = 0;
   damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
   if (G.streak !== 1) throw new Error('streak missing');
+  // ×10 streak grants an extra charge
+  G.streak = 9; G.charges = 0;
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (G.charges < 2) throw new Error('streak charge missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

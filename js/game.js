@@ -258,6 +258,7 @@ function damage(e, amt){
     if (G.char.class === "druid") G.charges = Math.min(10, G.charges + 1); // Trinity spirit gem
     if (G.char.class === "witch") splash(e, 10); // Herald of Blood: kills explode
     if (G.derived.totem) G.charges = Math.min(10, G.charges + 1); // Totem node
+    if ((G.streak || 0) >= 10) G.charges = Math.min(10, G.charges + 1); // ×10 streak: extra charge per kill
     if (G.derived.blood) G.hp = Math.min(G.maxHp, G.hp + 1); // Blood Pact node
     G.score += 10;
     const xp = Math.round(e.xp * (1 + (G.wave-1)/25) * (G.diffMul?.xpMul || 1));
