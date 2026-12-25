@@ -168,6 +168,9 @@ function onHit(proj, e){
   if (G.char.class === "warrior" && G.charges > 0) dmg *= 1.05; // Combat Frenzy spirit gem
   if (G.char.class === "marauder" && G.hp < G.maxHp / 2) dmg *= 1.15; // Blood Rage spirit gem
   if (G.char.class === "monk") G.charges = Math.min(10, G.charges + 1); // Martial Flow spirit gem
+  if (G.char.ascendancy === "tempest" && Math.random() < 0.3) dmg *= 1.5; // Tempest Caller: storm crit
+  if (G.char.ascendancy === "gale") dmg *= 1 + Math.min(0.2, (G.surge || 0) * 0.02); // Constant Gale: surge damage
+  if (G.char.ascendancy === "anvil") dmg *= 1.1; // Anvil's Weight: break armour for extra damage
   // knockback away from player (straight shots push more)
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;

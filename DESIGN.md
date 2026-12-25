@@ -459,4 +459,10 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   a real in-combat effect, not just panel text.
 - ✅ **v1.3** — all 12 spirit gems live, mini-bosses, wave
   milestones, gold drops. Tagged **v1.3**.
+- ✅ **Round 37 — ascendancy passives wired:** Tempest Caller
+  (30% chance ×1.5 storm crit), Constant Gale (surge stacks
+  add up to +20% hit damage), Anvil's Weight (+10% damage,
+  armour-break). Joins Earthbreaker / Ancestral / Mountain
+  Splitter / Endless Munitions / Projectile Proximity /
+  Gathering Wind.
 - ⏳ **Next:** post-v1.3 polish only if requested.

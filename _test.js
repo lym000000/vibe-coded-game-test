@@ -100,5 +100,10 @@ vm.runInContext(`
   const lowHpEnemy = { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" };
   onHit({ dmg: 10, skill: "base", vx: 0, x: 100, y: 100 }, lowHpEnemy);
   if (lowHpEnemy.hp > 89) throw new Error('blood rage low-hp bonus missing');
+  // ascendancy: Constant Gale surge scales hit damage
+  startRun(newChar('sorceress', 'Gale Test')); G.char.ascendancy = "gale"; G.surge = 5;
+  const galeEnemy = { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" };
+  onHit({ dmg: 10, skill: "base", vx: 0, x: 100, y: 100 }, galeEnemy);
+  if (galeEnemy.hp > 89) throw new Error('constant gale surge missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
