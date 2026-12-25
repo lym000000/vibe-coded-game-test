@@ -70,5 +70,9 @@ vm.runInContext(`
   if (G.wave !== 10) throw new Error('wave should advance on clear');
   if (!G.pickups.some(p => p.kind === "flask") || !G.pickups.some(p => p.kind === "orb")) throw new Error('wave-clear pickup reward missing');
   if (!document.querySelector('#waveHud').textContent.includes('BOSS')) throw new Error('boss-wave HUD flag missing');
+  // mini-boss: first spawn on a wave-5 (non-boss) wave
+  G.wave = 5; G.spawnLeft = 24; G.miniBossDone = false; spawnEnemy();
+  const mb = G.enemies[G.enemies.length-1];
+  if (!mb.miniBoss || mb.r <= ENEMIES[mb.type].r) throw new Error('mini-boss missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

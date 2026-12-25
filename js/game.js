@@ -59,7 +59,7 @@ function startRun(ch, daily){
 }
 function nextWave(){
   const n = G.wave;
-  G.spawnLeft = Math.min(32, 4 + n*2); G.spawnTimer = 0.4; G.waveActive = true; G.waveDone = false;
+  G.spawnLeft = Math.min(32, 4 + n*2); G.spawnTimer = 0.4; G.waveActive = true; G.waveDone = false; G.miniBossDone = false;
   if (n % 10 === 0) G.spawnLeft += 1; // boss counts as one spawn
   if (n % 5 === 0){
     let s = (G.seed || 1) + n * 7919; s = (s * 1103515245 + 12345) >>> 0;
@@ -93,6 +93,11 @@ function spawnEnemy(){
     else if (em.resist) last.resist = em.resist;
     if (em.armoured) last.armoured = true;
     if (em.name === "Brute") last.r += 4;
+  }
+  if (n % 5 === 0 && n % 10 !== 0 && !G.miniBossDone){
+    const last = G.enemies[G.enemies.length-1];
+    last.miniBoss = true; last.hp *= 2.0; last.maxHp *= 2.0; last.dmg = Math.round(last.dmg * 1.3); last.r += 4;
+    G.miniBossDone = true;
   }
   if (type === "boss" && n >= 50){
     const nb = NAMED_BOSSES[Math.floor(n / 10) % NAMED_BOSSES.length];
@@ -207,7 +212,7 @@ function damage(e, amt){
     G.particles.push({ x: e.x, y: e.y, life: 1, r: 12, color: e.color });
     beep(300 + Math.random()*200, 0.06);
     G.hitStopUntil = performance.now() + 45;
-    if (e.type === "boss" || e.elite || Math.random() < 0.35){
+    if (e.type === "boss" || e.elite || e.miniBoss || Math.random() < 0.35){
       const it = rollItem(G.char);
       if (e.named) it.rarity = "unique";
       else if (e.type === "boss" && it.rarity === "normal") it.rarity = "rare";
@@ -528,7 +533,7 @@ function update(dt){
         e.slamCd = 3.5; e.telegraph = false;
         for (const o of G.enemies) if (o !== e && Math.hypot(o.x-e.x, o.y-e.y) < 100) damage(o, 25);
         if (Math.hypot(p.x-e.x, p.y-e.y) < 130 && performance.now() >= p.dodgeUntil) G.hp -= 18;
-        G.particles.push({ x: e.x, y: e.y, life: 1, r: 60, color: "#d8e6ff" });
+        G.particles.push({ x: e.x, y: e.y, life: 1, r: 60, color: e.color });
       }
     }
     if (d < e.r + 16){
@@ -641,6 +646,7 @@ function draw(){
     if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText(e.eliteKind ? e.eliteKind + " ★" : "★", e.x, e.y-e.r-12); }
     if (e.named){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 13px Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(e.name, e.x, e.y - e.r - 14); }
     if (e.ancient){ ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 6, 0, Math.PI * 2); ctx.stroke(); }
+    if (e.miniBoss){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText("MINI-BOSS", e.x, e.y - e.r - 12); }
   }
   // projectiles
   for (const pr of G.projectiles){

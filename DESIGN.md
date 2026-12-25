@@ -437,4 +437,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   10th) and ANCIENT waves (100+). Clearing a wave drops a flask
   + an orb pickup near the player, on top of the existing 15%
   HP restore and fanfare.
+- ✅ **Round 32 — mini-bosses:** every 5th wave that is not a boss
+  wave gets one mini-boss (first spawn): ×2.0 HP, ×1.3 dmg,
+  +4 radius, guaranteed item drop, “MINI-BOSS” label. Boss slam
+  particle now uses the boss's own colour.
 - ⏳ **Next:** post-v1.2 polish only if requested.
