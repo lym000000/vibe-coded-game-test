@@ -15,6 +15,7 @@ const CLASSES = {
   huntress: { name:"Huntress", base:"Wyvern Rend", secondary:"Frost Wolf", secCd:3100, secMana:23, secDmg:19, secRadius:130, range:350, dmg:12, cd:600, hp:110, mana:120, speed:380, color:"#9fd6ff", spirit:"Predator: crits grant charge, +10% move", ascendancy:"Amazon" },
   shadow:   { name:"Shadow", base:"Flash Step Strike", secondary:"Shadow Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:330, dmg:13, cd:580, hp:95, mana:130, speed:400, color:"#b388ff", spirit:"Shadow Veil: dodge grants stealth burst", ascendancy:"Assassin" },
   druid:    { name:"Druid", base:"Lunar Assault", secondary:"Wild Pack", secCd:3000, secMana:23, secDmg:17, secRadius:130, range:330, dmg:12, cd:600, hp:110, mana:130, speed:370, color:"#5fd68a", spirit:"Nature's Wrath: shapeshift, +10% cold damage", ascendancy:"Oracle" },
+  monk:     { name:"Monk", base:"Flurry Strike", secondary:"Fists of Heaven", secCd:2900, secMana:22, secDmg:18, secRadius:130, range:330, dmg:13, cd:560, hp:105, mana:120, speed:390, color:"#ffb84d", spirit:"Martial Flow: melee hits grant charge", ascendancy:"Martial Artist" },
 };
 const ASCENDANCY = {
   warrior: [
@@ -65,6 +66,11 @@ const ASCENDANCY = {
     {id:"oracle", name:"Oracle", desc:"Reveal weaknesses: +25% dmg vs full-HP enemies."},
     {id:"shaman", name:"Shaman", desc:"Totems grant +1 charge on kill."},
     {id:"wolf", name:"Lunar Wolf", desc:"Wolf form: +15% speed, +10% cold."},
+  ],
+  monk: [
+    {id:"martial", name:"Martial Artist", desc:"Melee hits +15% damage, +1 charge."},
+    {id:"invoker", name:"Invoker", desc:"Skills cost less mana, +10% cast speed."},
+    {id:"acolyte", name:"Acolyte of Chayula", desc:"Chaos damage, +15% chaos."},
   ],
 };
 const TREES = {
@@ -132,6 +138,14 @@ const TREES = {
     {id:"totem", name:"Totem", desc:"+1 charge on kill"}, {id:"lunar", name:"Lunar", desc:"Hits freeze enemies"},
     {id:"wild", name:"Wild", desc:"+10% crit"}, {id:"druid", name:"Grand Druid", desc:"+10% dmg, +10% range"},
   ],
+  monk: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"flurry", name:"Flurry", desc:"Cast speed +10%"},
+    {id:"martial", name:"Martial", desc:"Melee hits +15% dmg"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"wind", name:"Wind", desc:"Dodge cooldown -20%"}, {id:"invoker", name:"Invoker", desc:"Skills cost -20% mana"},
+    {id:"chaos", name:"Chaos", desc:"+15% chaos damage"}, {id:"fists", name:"Fists", desc:"Second skill +15% dmg"},
+    {id:"acolyte", name:"Acolyte", desc:"+10% crit"}, {id:"grand", name:"Grand Monk", desc:"+10% dmg, +10% range"},
+  ],
 };
 const SPIRIT_GEMS = {
   warrior: { name:"Combat Frenzy", desc:"On kill: +1 Frenzy charge, +5% dmg while frenzy" },
@@ -142,6 +156,7 @@ const SPIRIT_GEMS = {
   huntress: { name:"Rhoa Mount", desc:"+10% speed, dodge cooldown -20%" },
   shadow: { name:"Ghost Dance", desc:"Dodge grants stealth: next hit crits" },
   druid: { name:"Trinity", desc:"+10% cold damage, +1 charge on kill" },
+  monk: { name:"Martial Flow", desc:"Melee hits grant a charge" },
 };
 const SKILLS = {
   lightning: { name:"Lightning Spear", kind:"skill", desc:"Child: chains lightning, shocks", dmg:10, color:"#ffd166" },

@@ -372,5 +372,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   War Banner, Herald of Blood, Trinity…); one class spirit gem each
   with a real passive (dodge mirage, mana absorb, charge on dodge…).
   Shown on the Skills panel base row.
-- ⏳ **Next:** 9th class (Monk), stats sheet.
-- ⏳ **Then:** 10th class (Templar), full roster complete.
+- ✅ **Round 19 — 9th class (reference-first):** Monk — Flurry Strike /
+  Fists of Heaven, Martial Artist / Invoker / Acolyte of Chayula
+  (PoE2DB), 12-node tree, Martial Flow spirit gem. Roster now 9.
+- ⏳ **Next:** 10th class (Templar), full roster complete.
+- ⏳ **Then:** final balance + release polish.
