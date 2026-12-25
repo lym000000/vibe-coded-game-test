@@ -554,4 +554,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v2.8** — seven enemy types. Tagged **v2.8**.
 - ✅ **Round 72 — streak capstone II:** at ×100 streak, +100
   score.
-- ⏳ **Next:** post-v2.8 polish only if requested.
+- ✅ **v2.9** — ×100 streak score. Tagged **v2.9**.
+- ⏳ **Next:** post-v2.9 polish only if requested.
