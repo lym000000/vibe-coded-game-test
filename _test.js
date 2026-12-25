@@ -172,5 +172,9 @@ vm.runInContext(`
   G.wave = 25; G.spawnLeft = 24; let hydra = null;
   for (let i = 0; i < 60 && !hydra; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "hydra") hydra = e; }
   if (!hydra) throw new Error('hydra spawn missing');
+  // spectre unlocks at wave 30, flying
+  G.wave = 30; G.spawnLeft = 24; let spectre = null;
+  for (let i = 0; i < 120 && !spectre; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "spectre") spectre = e; }
+  if (!spectre || !spectre.flying) throw new Error('spectre spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

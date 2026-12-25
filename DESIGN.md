@@ -548,4 +548,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 68 — streak damage:** at ×20 streak, hits deal
   +10% damage.
 - ✅ **v2.7** — ×20 streak damage. Tagged **v2.7**.
+- ✅ **Round 70 — 7th enemy type:** Spectre — fast high-XP
+  flyer (speed 80, 130 XP, ice resist), unlocks at wave 30
+  in a distinct roll band.
 - ⏳ **Next:** post-v2.7 polish only if requested.
