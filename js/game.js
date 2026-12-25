@@ -75,7 +75,7 @@ function spawnEnemy(){
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];
-  const hpScale = 1 + (n-1)*0.15 + (n >= 50 ? Math.min(1.5, (n-50)*0.02) : 0);
+  const hpScale = 1 + (n-1)*0.12 + (n >= 50 ? Math.min(1.0, (n-50)*0.02) : 0);
   const mod = G.waveMod;
   G.enemies.push({ type, x: 40 + Math.random()*(W-80), y: 30 + Math.random()*60,
     hp: base.hp * hpScale, maxHp: base.hp * hpScale, speed: base.speed * (1 + Math.min(0.5, n*0.01)) * (mod === "Fast" ? 1.4 : 1),

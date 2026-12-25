@@ -407,4 +407,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   radius, and a guaranteed Unique drop. Boss name drawn over the
   enemy. Also fixed `e.boss` never being set, which made the
   telegraphed slam dead code.
-- ⏳ **Next:** v1.1 tag + balance pass.
+- ✅ **Round 26 — balance + v1.1:** XP table re-verified verbatim
+  against PoE2DB (Lv 30 = 4,742,836). HP scaling softened
+  +0.15 → +0.12/wave (wave 20: 3.85× → 3.28× base HP), endgame
+  bonus cap 1.5 → 1.0. README brought current (12 classes,
+  modular js/, stash tabs / loot filter / named bosses). Tagged
+  **v1.1**.
+- ⏳ **Next:** endgame polish only if requested (more named bosses,
+  elite variety, difficulty select).

@@ -1,6 +1,6 @@
 # Chain Defense — Fan Spin-off (Prototype)
 
-A zero-dependency HTML5 canvas game in a single file: [`index.html`](index.html).
+A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
 > **Disclaimer.** This repo is an unofficial, fan-made, vibe-coded,
 > non-commercial hobby project — an experiment in game development
@@ -15,14 +15,20 @@ A zero-dependency HTML5 canvas game in a single file: [`index.html`](index.html)
 
 ## Play
 
-- **Hub:** 9 character slots (localStorage) → create (Warrior / Ranger /
-  Sorceress) or load an existing character.
+- **Hub:** 9 character slots (localStorage) → create (12 classes:
+  Warrior, Ranger, Sorceress, Mercenary, Witch, Huntress, Shadow,
+  Druid, Monk, Templar, Duelist, Marauder) or load an existing
+  character.
 - **Move:** WASD / arrows (bottom strip) · **Dodge-roll:** `Space`
 - **Aim-fire:** hold left mouse button (release = auto-cast nearest)
 - **Second skill:** `2` / `Q` / right-click · **BURST:** `B` (10 charges)
 - **Pause:** `P`
 - Progress: character level (PoE2 XP table, cap 30), passive tree,
-  ascendancy at Lv 5. Runs are infinite waves; boss every 10th wave.
+  ascendancy at Lv 5. Runs are infinite waves; boss every 10th wave,
+  named bosses from wave 50+.
+- **Panels:** `I` inventory (loot filter, batch salvage, stash tabs,
+  bench) · `L` links / skills & character stats.
+- **Test:** `npm install jsdom && node _test.js` (headless smoke test).
 
 ## Run locally
 
