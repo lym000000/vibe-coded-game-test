@@ -1,0 +1,182 @@
+"use strict";
+
+"use strict";
+// ---------- data ----------
+const SAVE_KEY = "chain-defense-save-v1";
+// PoE2DB Experience: cumulative XP to reach level (cap 100). MVP cap 30.
+const XP_TABLE = [0,0,525,1760,3781,7184,12186,19324,29377,43181,61693,85990,117506,157384,207736,269997,346462,439268,551295,685171,843709,1030734,1249629,1504995,1800847,2142652,2535122,2984677,3496798,4080655,4742836];
+const LEVEL_CAP = 30;
+const CLASSES = {
+  warrior: { name:"Warrior", base:"Sunder", secondary:"Shockwave Slam", secCd:3000, secMana:25, secDmg:24, secRadius:130, range:150, dmg:20, cd:900, hp:160, mana:80, speed:340, color:"#ff9a3c", spirit:"Bulwark: +armour, regen when unhit 3s", ascendancy:"Titan" },
+  ranger:  { name:"Ranger",  base:"Lightning Arrow", secondary:"Voltaic Mark", secCd:2500, secMana:20, secDmg:32, secRadius:0, range:430, dmg:11, cd:520, hp:100, mana:120, speed:380, color:"#ffd166", spirit:"Swift Hunt: +chain range", ascendancy:"Deadeye" },
+  sorceress:{ name:"Sorceress", base:"Fireball", secondary:"Ice Nova", secCd:2800, secMana:22, secDmg:15, secRadius:150, range:320, dmg:14, cd:680, hp:100, mana:140, speed:360, color:"#ff6ab8", spirit:"Storm Mantle: mana regen on kill", ascendancy:"Stormweaver" },
+  mercenary:{ name:"Mercenary", base:"Explosive Shot", secondary:"Shield Wall Slam", secCd:3200, secMana:24, secDmg:20, secRadius:120, range:360, dmg:12, cd:600, hp:120, mana:110, speed:370, color:"#7ac74f", spirit:"Tactician's Wall: +armour, dodge grants charge", ascendancy:"Tactician" },
+  witch:    { name:"Witch", base:"Chaos Bolt", secondary:"Hex Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:340, dmg:12, cd:620, hp:95, mana:150, speed:360, color:"#c26bff", spirit:"Hexweaver: cursed enemies take +15% damage", ascendancy:"Infernalist" },
+  huntress: { name:"Huntress", base:"Wyvern Rend", secondary:"Frost Wolf", secCd:3100, secMana:23, secDmg:19, secRadius:130, range:350, dmg:12, cd:600, hp:110, mana:120, speed:380, color:"#9fd6ff", spirit:"Predator: crits grant charge, +10% move", ascendancy:"Amazon" },
+  shadow:   { name:"Shadow", base:"Flash Step Strike", secondary:"Shadow Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:330, dmg:13, cd:580, hp:95, mana:130, speed:400, color:"#b388ff", spirit:"Shadow Veil: dodge grants stealth burst", ascendancy:"Assassin" },
+  druid:    { name:"Druid", base:"Lunar Assault", secondary:"Wild Pack", secCd:3000, secMana:23, secDmg:17, secRadius:130, range:330, dmg:12, cd:600, hp:110, mana:130, speed:370, color:"#5fd68a", spirit:"Nature's Wrath: shapeshift, +10% cold damage", ascendancy:"Oracle" },
+};
+const ASCENDANCY = {
+  warrior: [
+    {id:"earthbreaker", name:"Earthbreaker", desc:"35% chance a slam used yourself causes an Aftershock (extra shockwave)."},
+    {id:"ancestral", name:"Ancestral Empowerment", desc:"Every 2nd cast is boosted ×1.5."},
+    {id:"mountain", name:"Mountain Splitter", desc:"Every 3rd cast fires 3 extra aftershocks ahead and to each side."},
+    {id:"imploding", name:"Imploding Impacts (Warbringer)", desc:"Broken armour increases all damage taken."},
+    {id:"jade", name:"Jade Heritage (Warbringer)", desc:"Gain Jade stacks: +physical reduction."},
+    {id:"anvil", name:"Anvil's Weight (Warbringer)", desc:"Break armour equal to 10% of hit damage."},
+  ],
+  ranger: [
+    {id:"munitions", name:"Endless Munitions", desc:"Skills fire an additional projectile."},
+    {id:"proximity", name:"Projectile Proximity", desc:"Projectile damage grows 0%→20% with travel distance."},
+    {id:"gathering", name:"Gathering Wind", desc:"Each chain jump grants a Power charge."},
+    {id:"relentless", name:"Relentless Pursuit (Pathfinder)", desc:"Speed unaffected by slows."},
+    {id:"toxicity", name:"Overwhelming Toxicity (Pathfinder)", desc:"Targets can be poisoned twice."},
+    {id:"sustainable", name:"Sustainable Practices (Pathfinder)", desc:"60% of evasion grants elemental damage."},
+  ],
+  sorceress: [
+    {id:"gale", name:"Constant Gale", desc:"Hits build Arcane Surge stacks (+damage, decays slowly)."},
+    {id:"force", name:"Force of Will", desc:"20% of damage taken from Mana before Life."},
+    {id:"tempest", name:"Tempest Caller", desc:"Elemental Storm triggers on critical hits with spells."},
+    {id:"phased", name:"Phased Form (Chronomancer)", desc:"Take 30% less damage after being hit."},
+    {id:"nowagain", name:"Now and Again (Chronomancer)", desc:"Hits repeat once at 30%."},
+    {id:"timefreeze", name:"Time Freeze (Chronomancer)", desc:"Freeze nearby enemies on BURST."},
+  ],
+  mercenary: [
+    {id:"tactician", name:"Tactician", desc:"Shield Wall blocks 20% damage, +1 charge on dodge."},
+    {id:"galvanic", name:"Galvanic Shards", desc:"Hits shock, +10% lightning damage."},
+    {id:"grenadier", name:"Grenadier", desc:"Second skill explodes twice."},
+  ],
+  witch: [
+    {id:"infernalist", name:"Infernalist", desc:"Hits ignite, +10% fire damage."},
+    {id:"bloodmage", name:"Blood Mage", desc:"Skills cost life, +15% damage."},
+    {id:"lich", name:"Lich", desc:"Mana shield, +20% damage when below half mana."},
+  ],
+  huntress: [
+    {id:"amazon", name:"Amazon", desc:"Excess hit chance becomes crit chance."},
+    {id:"penetrate", name:"Penetrate", desc:"Added physical damage from accuracy."},
+    {id:"kill", name:"In for the Kill", desc:"+25% damage vs enemies with an open weakness."},
+  ],
+  shadow: [
+    {id:"assassin", name:"Assassin", desc:"Crits grant Power charges."},
+    {id:"infiltrator", name:"Infiltrator", desc:"Dodge grants stealth: next hit crits."},
+    {id:"monk", name:"Martial Artist", desc:"Melee hits +15% damage."},
+  ],
+  druid: [
+    {id:"oracle", name:"Oracle", desc:"Reveal weaknesses: +25% dmg vs full-HP enemies."},
+    {id:"shaman", name:"Shaman", desc:"Totems grant +1 charge on kill."},
+    {id:"wolf", name:"Lunar Wolf", desc:"Wolf form: +15% speed, +10% cold."},
+  ],
+};
+const TREES = {
+  warrior: [
+    {id:"vit", name:"Vitality", desc:"+20 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"slam", name:"Slam Radius", desc:"+15% range"}, {id:"end", name:"Endurance", desc:"+2 charges on kill"},
+    {id:"arm", name:"Armour", desc:"-10% damage taken"}, {id:"str", name:"Strength", desc:"+10 Str (reqs)"},
+    {id:"rage", name:"Rage", desc:"BURST lasts +2s"}, {id:"guard", name:"Guard", desc:"Dodge cooldown -20%"},
+    {id:"shock", name:"Shockwave", desc:"Aftershocks +20% dmg"}, {id:"blood", name:"Blood Pact", desc:"Kills heal 1 HP"},
+    {id:"forged", name:"Forged", desc:"+15% damage when below half HP"}, {id:"titan", name:"Titan Heart", desc:"+40 HP, +5% dmg"},
+  ],
+  ranger: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"chain", name:"Chain Range", desc:"+15% range"}, {id:"crit", name:"Deadeye Crit", desc:"+10% crit chance"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"swift", name:"Swift", desc:"Cast speed +10%"},
+    {id:"pierce", name:"Pierce", desc:"Projectiles pierce +1"}, {id:"mark", name:"Mark", desc:"Chain hits crit +10%"},
+    {id:"wind", name:"Wind", desc:"Dodge cooldown -20%"}, {id:"hunt", name:"Hunt", desc:"+15% dmg vs full-HP enemies"},
+    {id:"focus", name:"Focus", desc:"+20% dmg to nearest enemy"}, {id:"eye", name:"Sharp Eye", desc:"+25% crit, +5% dmg"},
+  ],
+  sorceress: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"mana", name:"Mana Flow", desc:"+20% mana regen"}, {id:"ignite", name:"Ignite", desc:"Fire applies stronger DoT"},
+    {id:"int", name:"Intelligence", desc:"+10 Int (reqs)"}, {id:"storm", name:"Storm", desc:"+15% lightning damage"},
+    {id:"surge", name:"Arcane Surge", desc:"Surge stacks +1"}, {id:"guard", name:"Mana Shield", desc:"Damage from Mana first"},
+    {id:"tempest", name:"Tempest", desc:"Children +15% chance to fire twice"}, {id:"frost", name:"Frost", desc:"Ice slows 20% more"},
+    {id:"comet", name:"Comet", desc:"+20% splash damage"}, {id:"oracle", name:"Oracle", desc:"+10% dmg, +10% crit"},
+  ],
+  mercenary: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"tac", name:"Tactician", desc:"+15% range"}, {id:"wall", name:"Wall", desc:"Dodge cooldown -20%"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"galvanic", name:"Galvanic", desc:"+15% lightning damage"},
+    {id:"grenade", name:"Grenadier", desc:"Second skill +10% dmg"}, {id:"cross", name:"Crossbow", desc:"Cast speed +10%"},
+    {id:"ammo", name:"Ammo", desc:"Projectiles +1 pierce"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"fire", name:"Fire", desc:"Explosions +20% dmg"}, {id:"tac2", name:"Master Tactician", desc:"+10% dmg, +10% range"},
+  ],
+  witch: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"int", name:"Intelligence", desc:"+10 Int (reqs)"}, {id:"hex", name:"Hex", desc:"+15% dmg vs cursed enemies"},
+    {id:"chaos", name:"Chaos", desc:"+15% chaos damage"}, {id:"mana", name:"Mana Flow", desc:"+20% mana regen"},
+    {id:"blood", name:"Blood", desc:"Kills heal 1 HP"}, {id:"fire", name:"Inferno", desc:"Ignite +20% dmg"},
+    {id:"shadow", name:"Shadow", desc:"Dodge cooldown -20%"}, {id:"curse", name:"Curse", desc:"Hits curse enemies"},
+    {id:"void", name:"Void", desc:"+10% dmg, +10% crit"}, {id:"witch", name:"Grand Witch", desc:"+10% dmg, +10% range"},
+  ],
+  huntress: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"amazon", name:"Amazon", desc:"Excess hit becomes crit"},
+    {id:"spear", name:"Spear", desc:"+15% range"}, {id:"frost", name:"Frost Wolf", desc:"Second skill +15% dmg"},
+    {id:"predator", name:"Predator", desc:"Crits grant a charge"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"wind", name:"Wind", desc:"Dodge cooldown -20%"}, {id:"wyvern", name:"Wyvern", desc:"Rend +20% dmg"},
+    {id:"keen", name:"Keen", desc:"+10% crit"}, {id:"huntress", name:"Grand Huntress", desc:"+10% dmg, +10% range"},
+  ],
+  shadow: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"crit", name:"Critical", desc:"+10% crit chance"},
+    {id:"shadow", name:"Shadow", desc:"Dodge cooldown -20%"}, {id:"stealth", name:"Stealth", desc:"First hit +25% dmg"},
+    {id:"flash", name:"Flash Step", desc:"Second skill +15% dmg"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"poison", name:"Poison", desc:"Hits poison enemies"}, {id:"veil", name:"Veil", desc:"+10% dodge speed"},
+    {id:"assassin", name:"Assassin", desc:"+10% crit, +10% dmg"}, {id:"shadow2", name:"Grand Shadow", desc:"+10% dmg, +10% range"},
+  ],
+  druid: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"int", name:"Intelligence", desc:"+10 Int (reqs)"}, {id:"str", name:"Strength", desc:"+10 Str (reqs)"},
+    {id:"nature", name:"Nature", desc:"+15% cold damage"}, {id:"shapeshift", name:"Shapeshift", desc:"Second skill +15% dmg"},
+    {id:"wolf", name:"Wolf", desc:"Dodge cooldown -20%"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"totem", name:"Totem", desc:"+1 charge on kill"}, {id:"lunar", name:"Lunar", desc:"Hits freeze enemies"},
+    {id:"wild", name:"Wild", desc:"+10% crit"}, {id:"druid", name:"Grand Druid", desc:"+10% dmg, +10% range"},
+  ],
+};
+const SKILLS = {
+  lightning: { name:"Lightning Spear", kind:"skill", desc:"Child: chains lightning, shocks", dmg:10, color:"#ffd166" },
+  ice:       { name:"Ice Nova", kind:"skill", desc:"Child: ring, freezes / slows", dmg:9, color:"#6ab8ff" },
+  fire:      { name:"Fireball", kind:"skill", desc:"Child: splash, ignites", dmg:11, color:"#ff6a3c" },
+};
+const SUPPORTS = {
+  chain:     { name:"Chain", kind:"support", desc:"Children chain to a second target" },
+  multishot: { name:"Multishot", kind:"support", desc:"Children split into 2" },
+  pierce:    { name:"Pierce", kind:"support", desc:"Children pierce 1 enemy" },
+  fork:      { name:"Fork", kind:"support", desc:"Children split into 2 angled projectiles" },
+  faster:    { name:"Faster Casting", kind:"support", desc:"Base cast speed +20%" },
+  addedFire: { name:"Added Fire", kind:"support", desc:"+6 fire damage, ignites" },
+  addedCold: { name:"Added Cold", kind:"support", desc:"+6 cold damage, slows" },
+  addedLightning: { name:"Added Lightning", kind:"support", desc:"+6 lightning damage, shocks" },
+};
+const ENEMIES = {
+  goblin: { name:"Goblin", hp:22, speed:95, dmg:6, xp:12, color:"#ff5c5c", r:13 },
+  slime:  { name:"Slime", hp:70, speed:45, dmg:10, xp:25, color:"#7ac74f", r:18, resist:"fire" },
+  bat:    { name:"Bat", hp:26, speed:140, dmg:7, xp:20, color:"#b98cff", r:11, flying:true },
+  boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:400, color:"#d8e6ff", r:24, boss:true },
+};
+const RARITY = { normal:{ color:"#9aa7c8", label:"Normal" }, magic:{ color:"#6ab8ff", label:"Magic" }, rare:{ color:"#ffd166", label:"Rare" }, unique:{ color:"#c26bff", label:"Unique" } };
+const SLOTS = ["Weapon","Helm","Chest","Gloves","Boots","Amulet","Ring","Belt"];
+function normalizeChar(ch){
+  ch.inventory = ch.inventory || []; ch.equipped = ch.equipped || {};
+  ch.gold = ch.gold || 0; ch.orbs = ch.orbs || { chaos:0, exalted:0, divine:0 };
+  return ch;
+}
+function rollItem(ch){
+  const slot = SLOTS[Math.floor(Math.random()*SLOTS.length)];
+  const r = Math.random();
+  const rarity = r < 0.55 ? "normal" : r < 0.82 ? "magic" : r < 0.96 ? "rare" : "unique";
+  const ilvl = Math.max(1, Math.min(ch.level, Math.max(1, G ? Math.floor(G.wave/2) : 1) + Math.floor(Math.random()*3)));
+  let bonus = {};
+  if (slot === "Weapon") bonus.dmgPct = 5 + Math.floor(Math.random()*11);
+  else if (slot === "Helm" || slot === "Chest") bonus.hp = 10 + Math.floor(Math.random()*21);
+  else if (slot === "Amulet") bonus.mana = 10 + Math.floor(Math.random()*16);
+  else bonus.dmgPct = 3 + Math.floor(Math.random()*8);
+  return { id: Date.now()+"-"+Math.random().toString(36).slice(2,6), slot, rarity, ilvl,
+    req: Math.max(1, ilvl - 1), bonus,
+    name: `${RARITY[rarity].label} ${slot} of ${["Power","Stone","Storm","Ember","Frost","Shadow"][Math.floor(Math.random()*6)]}` };
+}
+function itemText(it){
+  const b = it.bonus;
+  return `${it.name} · ilvl ${it.ilvl} · Req ${it.req}` + (b.hp ? ` · +${b.hp} HP` : "") + (b.dmgPct ? ` · +${b.dmgPct}% dmg` : "") + (b.mana ? ` · +${b.mana} Mana` : "");
+}
+
