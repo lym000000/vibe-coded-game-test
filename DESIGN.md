@@ -566,4 +566,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 78 — 8th enemy type:** Revenant — high-XP
   bruiser (HP 70, speed 70, dmg 15, 150 XP, lightning
   resist), unlocks at wave 35.
-- ⏳ **Next:** post-v3.1 polish only if requested.
+- ✅ **v3.2** — eight enemy types. Tagged **v3.2**.
+- ⏳ **Next:** post-v3.2 polish only if requested.
