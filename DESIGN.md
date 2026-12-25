@@ -494,4 +494,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 45 — 5th enemy type:** Golem — slow armoured tank
   (HP 140, speed 35, dmg 16, 110 XP), unlocks at wave 20 in a
   distinct roll band; inherently armoured (−30% damage taken).
-- ⏳ **Next:** post-v1.5 polish only if requested.
+- ✅ **v1.6** — five enemy types (Wraith wave 15, Golem wave 20).
+  Tagged **v1.6**.
+- ⏳ **Next:** post-v1.6 polish only if requested.
