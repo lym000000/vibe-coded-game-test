@@ -27,8 +27,10 @@ body:has(#gameArea:not(.hidden)) .wrap{gap:0}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
 .slot{min-height:118px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;justify-content:center;text-align:left;cursor:pointer}
 .slot.empty{border-style:dashed;color:var(--muted);background:transparent}
-.slot .cls{font-weight:800;letter-spacing:.06em}
-.slot .meta{color:var(--muted);font-size:.85rem}
+.slot .cls{font-weight:800;letter-spacing:.06em;color:var(--gold);font-size:1.05rem;text-shadow:0 1px 0 #000}
+.slot b{font-size:1.1rem;color:var(--text)}
+.slot .meta{color:#c9c2ae;font-size:.92rem}
+.slot.empty .meta{color:#9a917f}
 .classrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .classcard{width:230px;text-align:left}
 .classcard b{color:var(--accent)}
