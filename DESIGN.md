@@ -547,4 +547,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v2.6** — ×50 streak capstone. Tagged **v2.6**.
 - ✅ **Round 68 — streak damage:** at ×20 streak, hits deal
   +10% damage.
-- ⏳ **Next:** post-v2.6 polish only if requested.
+- ✅ **v2.7** — ×20 streak damage. Tagged **v2.7**.
+- ⏳ **Next:** post-v2.7 polish only if requested.
