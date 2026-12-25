@@ -562,4 +562,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   capstone). Tagged **v3.0**.
 - ✅ **Round 76 — docs refresh:** README now lists v3.0, the
   full enemy roster, difficulty, and streak milestones.
-- ⏳ **Next:** post-v3.0 polish only if requested.
+- ✅ **v3.1** — docs refresh. Tagged **v3.1**.
+- ⏳ **Next:** post-v3.1 polish only if requested.
