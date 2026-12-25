@@ -263,6 +263,7 @@ function damage(e, amt){
     if (G.derived.totem) G.charges = Math.min(10, G.charges + 1); // Totem node
     if ((G.streak || 0) >= 10) G.charges = Math.min(10, G.charges + 1); // ×10 streak: extra charge per kill
     if (G.streak === 25) G.hp = Math.min(G.maxHp, G.hp + G.maxHp * 0.1); // ×25 streak: heal 10% max HP
+    if (G.streak === 50){ G.hp = G.maxHp; G.charges = 10; } // ×50 streak: full heal, BURST ready
     if (G.derived.blood) G.hp = Math.min(G.maxHp, G.hp + 1); // Blood Pact node
     G.score += 10;
     const xp = Math.round(e.xp * (1 + (G.wave-1)/25) * (G.diffMul?.xpMul || 1));

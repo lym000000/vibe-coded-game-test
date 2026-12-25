@@ -542,4 +542,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 64 — streak scoring:** kills at a ×5+ streak
   score 15 instead of 10.
 - ✅ **v2.5** — streak scoring. Tagged **v2.5**.
+- ✅ **Round 66 — streak capstone:** at ×50 streak, full heal
+  and charges refilled to 10 (BURST ready).
 - ⏳ **Next:** post-v2.5 polish only if requested.
