@@ -56,5 +56,9 @@ vm.runInContext(`
   G.wave = 1; G.spawnLeft = 1; spawnEnemy();
   const hardGoblin = G.enemies[G.enemies.length-1];
   if (hardGoblin.type !== "goblin" || hardGoblin.maxHp <= ENEMIES.goblin.hp) throw new Error('hard HP scaling missing');
+  // elite variety: wave 10+ spawns carry a named ELITE_MOD variant
+  G.wave = 10; G.spawnLeft = 24; let elite = null;
+  for (let i = 0; i < 60 && !elite; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.elite) elite = e; }
+  if (!elite || !ELITE_MODS.some(m => m.name === elite.eliteKind)) throw new Error('elite variant missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

@@ -84,7 +84,16 @@ function spawnEnemy(){
     armoured: mod === "Armoured", waveMod: mod,
     boss: type === "boss",
     elite: n>=10 && Math.random()<0.15 && type!=="boss", ignite: 0, slowUntil: 0, shock: 0, wobble: Math.random()*6.28 });
-  if (G.enemies[G.enemies.length-1].elite) { G.enemies[G.enemies.length-1].hp *= 2.2; G.enemies[G.enemies.length-1].maxHp *= 2.2; }
+  if (G.enemies[G.enemies.length-1].elite){
+    const em = ELITE_MODS[Math.floor(Math.random() * ELITE_MODS.length)];
+    const last = G.enemies[G.enemies.length-1];
+    last.eliteKind = em.name; last.hp *= em.hpMul; last.maxHp *= em.hpMul;
+    last.dmg = Math.round(last.dmg * em.dmgMul); last.speed *= em.speedMul;
+    if (em.name === "Elemental") last.resist = ["fire", "ice", "lightning"][Math.floor(Math.random() * 3)];
+    else if (em.resist) last.resist = em.resist;
+    if (em.armoured) last.armoured = true;
+    if (em.name === "Brute") last.r += 4;
+  }
   if (type === "boss" && n >= 50){
     const nb = NAMED_BOSSES[Math.floor(n / 10) % NAMED_BOSSES.length];
     const last = G.enemies[G.enemies.length-1];
@@ -197,10 +206,11 @@ function damage(e, amt){
     G.particles.push({ x: e.x, y: e.y, life: 1, r: 12, color: e.color });
     beep(300 + Math.random()*200, 0.06);
     G.hitStopUntil = performance.now() + 45;
-    if (e.type === "boss" || Math.random() < 0.35){
+    if (e.type === "boss" || e.elite || Math.random() < 0.35){
       const it = rollItem(G.char);
       if (e.named) it.rarity = "unique";
       else if (e.type === "boss" && it.rarity === "normal") it.rarity = "rare";
+      else if (e.elite && it.rarity === "normal") it.rarity = "magic";
       if (!passesLootFilter(G.char, it, e.type === "boss")){
         // below the loot filter: auto-salvage on drop instead of cluttering the field
         G.char.gold = (G.char.gold || 0) + (SALVAGE_GOLD[it.rarity] || 4); saveSave(save);
@@ -624,7 +634,7 @@ function draw(){
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(e.x-4, e.y-3, 2.2, 0, Math.PI*2); ctx.arc(e.x+4, e.y-3, 2.2, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(e.x-14, e.y-e.r-9, 28, 4);
     ctx.fillStyle = "#ff3860"; ctx.fillRect(e.x-14, e.y-e.r-9, 28*Math.max(0,e.hp/e.maxHp), 4);
-    if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("Ã¢Ëœâ€¦", e.x, e.y-e.r-12); }
+    if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText(e.eliteKind ? e.eliteKind + " ★" : "★", e.x, e.y-e.r-12); }
     if (e.named){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 13px Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(e.name, e.x, e.y - e.r - 14); }
   }
   // projectiles

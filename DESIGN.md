@@ -418,5 +418,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (persisted). Scales spawn HP (×1 / ×1.25 / ×1.6), damage
   (×1 / ×1.15 / ×1.3), and kill XP (×1 / ×1.25 / ×1.5); shown
   in the HUD. Named bosses keep their own scaling on top.
-- ⏳ **Next:** elite variety (split elites into named variants).
-- ⏳ **Then:** v1.2 tag.
+- ✅ **Round 28 — elite variety:** elites (wave 10+, 15%) are now
+  one of four named variants — Swift (+40% speed), Armoured
+  (−30% dmg taken, −10% speed), Elemental (random fire/ice/
+  lightning resist), Brute (+4 radius, +40% dmg) — each with its
+  own HP multiplier replacing the flat ×2.2. Elite kills always
+  drop an item, floored to Magic. Variant name drawn over the
+  enemy with a ★.
+- ⏳ **Next:** v1.2 tag.

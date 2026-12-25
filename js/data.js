@@ -231,6 +231,12 @@ const DIFFICULTIES = {
   hard: { label: "Hard", hpMul: 1.25, dmgMul: 1.15, xpMul: 1.25 },
   merciless: { label: "Merciless", hpMul: 1.6, dmgMul: 1.3, xpMul: 1.5 },
 };
+const ELITE_MODS = [
+  { name: "Swift", hpMul: 1.8, dmgMul: 1.2, speedMul: 1.4, resist: null, armoured: false },
+  { name: "Armoured", hpMul: 2.4, dmgMul: 1.1, speedMul: 0.9, resist: null, armoured: true },
+  { name: "Elemental", hpMul: 2.2, dmgMul: 1.2, speedMul: 1.0, resist: "fire", armoured: false },
+  { name: "Brute", hpMul: 2.6, dmgMul: 1.4, speedMul: 0.9, resist: null, armoured: false },
+];
 const NAMED_BOSSES = [
   { name: "Kaom, the Crimson", color: "#ff5c5c", resist: "fire", hpMul: 1.4, dmgMul: 1.4 },
   { name: "Verrika, the Storm Herald", color: "#ffd166", resist: "lightning", hpMul: 1.5, dmgMul: 1.3 },
