@@ -47,7 +47,11 @@ canvas{display:block;width:100%;height:100%;border-radius:0;background:#0a1020;t
 .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(5,8,22,.82);backdrop-filter:blur(3px);border-radius:16px;padding:18px;z-index:5}
 .overlay h2{margin:0;font-size:clamp(1.3rem,5vw,2rem);letter-spacing:.08em}
 .shell{position:relative;flex:1;width:100%;height:100%;overflow:hidden}
-.compactHud{position:absolute;top:10px;left:10px;right:10px;z-index:4;background:rgba(12,19,41,.92)}
+.compactHud{position:absolute;top:8px;left:8px;right:8px;z-index:4;background:rgba(12,19,41,.92);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 10px;font-size:.82rem}
+.compactHud .bar{width:72px;flex:none}
+.compactHud #linkBar{flex-wrap:nowrap;gap:4px}
+.compactHud .gemslot{min-width:0;padding:3px 7px;font-size:.72rem}
+.compactHud #burstBtn{padding:5px 12px}
 #gameArea .btn-row{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:8px 10px;background:linear-gradient(transparent,rgba(7,10,22,.95) 30%)}
 #touchControls{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);z-index:4}
 #gameArea .keys{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:.8rem}

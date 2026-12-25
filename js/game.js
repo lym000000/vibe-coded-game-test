@@ -266,7 +266,7 @@ function updateLinkBar(){
     const d = l.kind === "skill" ? SKILLS[l.id] : SUPPORTS[l.id];
     html += `<div class="gemslot">${d.name}${l.kind==="support" ? " (support)" : ""}</div>`;
   }
-  for (let i = G.links.length; i < 5; i++) html += `<div class="gemslot empty">Empty socket</div>`;
+  // empty sockets intentionally omitted — only filled links + count shown
   html += `<span style="color:var(--muted);font-size:.85rem">Links: ${G.links.length}/5 Â· Score ${G.score} Â· Kills ${G.kills}</span>`;
   bar.innerHTML = html;
 }
@@ -532,7 +532,7 @@ function draw(){
   }
   if (G.burstUntil > performance.now()){ ctx.fillStyle = "rgba(255,209,102,.15)"; ctx.fillRect(0,0,W,H); }
   ctx.fillStyle = "#93a7cf"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " Â· âš¡" + G.waveMod : ""} Â· ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} Â· HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, 20);
+  ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " Â· âš¡" + G.waveMod : ""} Â· ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} Â· HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, H-100);
 }
 // input
 const keys = new Set();
