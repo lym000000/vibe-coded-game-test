@@ -182,29 +182,114 @@ only reaches enemies that have walked close, so a bad roll is a lost HP.
 Dodging also offsets where children spawn, because children fire from the
 hit point, not from the player.
 
-## 7. Enemies & stages (MVP)
+## 7. Free-roam field (confirmed from SCD screenshots)
+
+Re-checked against the Play Store screenshots (288×512, Stage 18 Wave
+12/20, Stage 30 Wave 16/20, “TAP TO MOVE”, “SPELLS THAT CAST SPELLS”):
+
+- **No lanes.** The field is open: enemies spawn across the top and
+  converge in loose swarms, not on paths. The wizard sits on a horizontal
+  line at the bottom and is moved by tapping left/right (“tap to move”);
+  auto-cast targets the nearest enemy in range, so positioning is about
+  *where the chain starts*, not which lane you hold.
+- **Open-field steering:** enemies steer toward the wizard (slight
+  wobble/separation so they cluster instead of stacking), and ground
+  effects (shockwaves, novas) hit whoever is standing in the patch.
+- **Bottom strip:** the wizard stays in the bottom ~20% of the field —
+  free horizontal roam, plus a short vertical step into the field for
+  the dodge-roll. Enemies that reach the line deal damage and are
+  pushed back / despawn; HP 0 ends the run.
+- The SCD “stage = 20 waves” counter is kept as the run display
+  (WAVE x/∞ in our infinite version), and the bottom HUD keeps the
+  chain-slot grid + BURST button.
+
+## 8. Infinite-wave survival roguelite (run structure)
+
+No stage gates, no fixed 60 stages. One run = endless waves:
+
+- **Wave:** spawn budget grows each wave (count, HP, speed, new types
+  unlock at waves 5/10/15…). Wave cleared when all spawned enemies die.
+- **Wave 10, 20, 30…:** elite (bigger, modifier: fast / armoured /
+  resistant) then a boss every 10th wave (telegraphed slam, spawns
+  minions). Between waves: 3s breather, partial HP restore, loot pickup.
+- **In-run growth only:** gem links, fusion, BURST. Death resets links
+  and BURST — but **not** character level, passive tree, or gear (§9).
+- **Score:** waves survived, kills, chains triggered — stored per
+  character as best-wave / best-time.
+
+## 9. Character slots, levels & the passive tree
+
+The hub is a **9-slot character select** (PoE-style), saved in
+`localStorage`:
+
+1. **Choose an empty slot → create:** name (optional) → class
+   (Warrior / Ranger / Sorceress) → start game.
+2. **Choose a filled slot → load:** hub shows class, level, ascendancy,
+   best wave, gear summary; buttons: Start Run, Passive Tree, Gear,
+   Delete (with confirm).
+3. **Each character is independent:** own level, XP bar, passive points,
+   ascendancy, gear, gold, and currency orbs. Slots never share.
+
+### Level & XP (simulated from PoE2DB)
+
+PoE2DB `Experience` table is cumulative XP to reach a level, cap **100**:
+Lv 2 = 525, Lv 3 = 1,760, Lv 4 = 3,781, Lv 5 = 7,184, Lv 10 = 61,693,
+Lv 20 = 843,709, Lv 50 = 54,607,467, Lv 100 = 4,250,334,444.
+
+- **Use the table verbatim, cap at 30 for MVP** (50 later). A run that
+  lasts ~10 waves should earn roughly 1–2 levels — tune enemy XP so
+  goblin ≈ 12 XP, slime ≈ 25, bat ≈ 20, elite ≈ 120, boss ≈ 400,
+  scaled ×(1 + wave/20) so late waves keep the bar moving.
+- **Level-up = 1 passive point**, spent in the tree from the hub
+  (between runs — not mid-wave). Ascendancy unlocks once at **char
+  Lv 5** (pick 1 of 3 nodes, §2), respec-able once between runs.
+- **Passive tree (simplified PoE):** 3 class branches, ~12 nodes each
+  for MVP, shown as a radial/linear list, not a full 921-keyword tree:
+  e.g. Warrior: +HP, +armour, slam radius; Ranger: +chain range,
+  +crit, +move; Sorceress: +mana regen, +ignite, +cast speed.
+  Nodes gate on attribute totals from gear (§10).
+- **In-run level is separate:** the in-run card picks (§3) are a
+  roguelite build that dies with the run; character level/tree/gear
+  persist. This is the core roguelite vs ARPG split.
+
+## 10. PoE2 item ecosystem — later development (post-MVP)
+
+Mimic the PoE2 economy, simplified to fit the hub UI. Sources:
+PoE2DB Items (700 base types), Modifiers (Pre/Suf, level, weight),
+Keywords (Magic = 1 Prefix + 1 Suffix, Rare = 3 Prefixes + 3 Suffixes;
+attributes Str/Dex/Int), Gem (300 skill / 200 support gems).
+
+| Layer | Simplified rule |
+|---|---|
+| Slots | Weapon, Helm, Chest, Gloves, Boots, Amulet, Ring ×2, Belt — 9 slots. Each slot has attribute flavour: Str (Warrior), Dex (Ranger), Int (Sorceress). |
+| Rarity | Normal (no mods) / Magic (1 prefix + 1 suffix) / Rare (3 + 3) / Unique (fixed mods, rare drop). |
+| ilvl | `ilvl ≈ min(char level, wave/2 + char level)` — drops scale with where you fight. |
+| Requirements | Level req = ilvl-ish; Str/Dex/Int req per slot flavour, checked against tree + gear totals. |
+| Implicits | Weapon: grants a child skill (e.g. staff → Fireball); armour: +resist / +armour base. One implicit, shown in gold. |
+| Prefixes / Suffixes | Typed pools: life/armour prefix, damage/resist suffix, attribute prefix. Values scale with ilvl; no duplicate affix type. |
+| Currency orbs | **Chaos Orb:** re-roll one random affix. **Exalted Orb:** add one affix (if space). **Divine Orb:** re-roll all affix values. Drop from rares/bosses; stack in hub. |
+| Reforge bench | Spend gold + orb: reforge a prefix or suffix (re-roll value, keep type) or upgrade ilvl +1 (costs gold + Divine). |
+| Sell for gold | Any item → gold (value by rarity/ilvl/affixes). Gold is the hub currency. |
+| Gamble | Spend gold → random item at ilvl = char level, rarity weighted (mostly Magic, Rare on lucky rolls). |
+| Loot flow | Drops fly to the wizard; auto-pickup on touch (no inventory tetris in MVP+1). Hub inventory list: equip / unequip / sell / reforge. |
+
+## 11. MVP scope (what "done" means)
 
 | Enemy | Behaviour | Weakness / resist | PoE2-flavoured tell |
 |---|---|---|---|
 | Goblin | Fast, low HP | Neutral | — |
 | Slime | Slow, high HP, resists fire | Lightning | Sundered armour on slow hits |
 | Bat | Fast, ignores ground/shockwave effects | Ice (freeze locks it) | Flies over floor patches |
-| Boss: Armored Knight (Stage 3) | High HP, telegraphed slam; spawns goblins | Pierce / splash over single hits | Slam → shockwave, dodge or be chunked |
-
-Stages: 1 = goblins only (tutorial, first link), 2 = slimes + bats,
-3 = boss. Between stages: pick 1 passive node, base gem levels up
-(+damage / −cooldown), HP partially restored. Player HP: enemies that
-reach the bottom deal damage; HP 0 ends the run (3-star goal = full HP,
-as in SCD).
-
-## 8. MVP scope (what "done" means)
+| Boss (every 10th wave) | High HP, telegraphed slam; spawns goblins | Pierce / splash over single hits | Slam → shockwave, dodge or be chunked |
 
 - Single `index.html`, canvas, no dependencies — replaces the Snake test.
-- Class select → single vertical lane → auto-cast + dodge + BURST.
-- Visible link bar, 3 child skills, 3 supports, 1 fusion, ascendancy at Lv 5.
-- 3 stages, 3 enemy types + 1 boss, mana/charges, XP/level-up cards.
+- Hub: 9 character slots (localStorage) → class select → free-roam
+  bottom-strip field, auto-cast + dodge + BURST, infinite waves.
+- Visible link bar, 3 child skills, 3 supports, 1 fusion.
+- Character Lv 1–30 (PoE2DB XP table), passive points in a simplified
+  tree, ascendancy at char Lv 5.
 - GitHub Pages, same repo (`lym000000.github.io/vibe-coded-game-test`).
 
-Explicitly out of MVP: Mercenary/Witch/Huntress/Druid/Duelist/Shadow,
-5-link setups, weapon-swap second base, full passive tree, gear/gems,
-endless mode, ads (SCD's main complaint), multiplayer, sound packs.
+Explicitly out of MVP: 5-link setups, weapon-swap second base,
+full passive tree, item ecosystem (§10 — next phase), second
+ascendancy paths, ads (SCD's main complaint), multiplayer.
