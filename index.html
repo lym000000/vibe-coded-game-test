@@ -51,6 +51,7 @@ canvas{display:block;width:100%;height:auto;border-radius:16px;border:1px solid 
 .keys{color:var(--muted);font-size:.88rem;text-align:center}
 kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;font-size:.85em}
 .tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;width:100%}
+@media(pointer:coarse){#touchControls{display:flex!important}#touchControls .btn{padding:14px 20px;font-size:1.1rem}}
 @media(max-width:720px){.slots{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -139,6 +140,13 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
       <button id="linkBtn" class="btn">🔗 Links (L)</button>
       <button id="quitBtn" class="btn">← Quit to hub</button>
       <button id="soundBtn" class="btn" aria-pressed="true">🔊 Sound: On</button>
+    </div>
+    <div id="touchControls" style="display:none;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="tLeft">◀</button>
+      <button class="btn" id="tRight">▶</button>
+      <button class="btn" id="tDodge">↪ Dodge</button>
+      <button class="btn primary" id="tSkill2">⚡ Skill 2</button>
+      <button class="btn primary" id="tBurst">💥 Burst</button>
     </div>
     <p class="keys"><kbd>← →</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑ ↓</kbd> / <kbd>W</kbd><kbd>S</kbd> step in strip · <kbd>Space</kbd> dodge-roll · <kbd>B</kbd> BURST · hold <kbd>LMB</kbd> aim-fire · <kbd>2</kbd> / <kbd>Q</kbd> / right-click second skill · <kbd>I</kbd> inventory · <kbd>L</kbd> links · <kbd>P</kbd> pause</p>
   </div>
@@ -863,6 +871,11 @@ $("closeInv").onclick = closeInventory;
 $("linkBtn").onclick = openLinks;
 $("closeLink").onclick = closeLinks;
 $("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
+function touchHold(el, key){ el.addEventListener("pointerdown", e => { e.preventDefault(); keys.add(key); }); el.addEventListener("pointerup", () => keys.delete(key)); el.addEventListener("pointerleave", () => keys.delete(key)); }
+touchHold($("tLeft"), "arrowleft"); touchHold($("tRight"), "arrowright");
+$("tDodge").addEventListener("click", () => { if (G && state === "running") dodge(); });
+$("tSkill2").addEventListener("click", () => { if (G && state === "running") useSecondary(); });
+$("tBurst").addEventListener("click", () => { if (G && state === "running") activateBurst(); });
 renderHub();
 </script>
 </body>

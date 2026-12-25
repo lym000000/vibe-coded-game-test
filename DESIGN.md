@@ -322,6 +322,10 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (Chaos / Exalted / Divine). Inventory drawer gains a Bench header:
   gamble a random item for 40 gold, reforge a bonus for 10 gold,
   upgrade ilvl + bonus for 15 gold + 1 Divine.
-- ⏳ **Next:** mobile touch aim + on-screen second-skill button.
-- ⏳ **Then:** orb effects on items (Chaos reroll, Exalted add affix,
-  Divine reroll values), minimised HUD.
+- ✅ **Round 5 — touch controls:** coarse-pointer media query shows a
+  touch bar (◀ ▶ hold-to-move, Dodge, Skill 2, Burst). Canvas
+  pointerdown/move already aims + moves on touch; buttons use
+  pointerdown/up hold semantics for movement.
+- ⏳ **Next:** orb effects on items (Chaos reroll, Exalted add affix,
+  Divine reroll values).
+- ⏳ **Then:** minimised HUD, balance pass (XP / wave scaling).
