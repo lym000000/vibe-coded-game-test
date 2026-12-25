@@ -227,6 +227,7 @@ const ENEMIES = {
   boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:800, color:"#d8e6ff", r:24, boss:true },
   wraith: { name:"Wraith", hp:40, speed:160, dmg:12, xp:75, color:"#7dd6ff", r:12, flying:true, resist:"lightning" },
   golem:  { name:"Golem", hp:140, speed:35, dmg:16, xp:110, color:"#9a917f", r:20, armoured:true, resist:"ice" },
+  hydra:  { name:"Hydra", hp:90, speed:60, dmg:14, xp:120, color:"#ff3860", r:17, resist:"fire" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

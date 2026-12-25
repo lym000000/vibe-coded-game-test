@@ -532,4 +532,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 58 — best streak:** streak highs are persisted per
   character (`bestStreak`) and shown on the run-over summary.
 - ✅ **v2.2** — best streak persisted. Tagged **v2.2**.
+- ✅ **Round 60 — 6th enemy type:** Hydra — big bruiser
+  (HP 90, speed 60, dmg 14, 120 XP, fire resist), unlocks
+  at wave 25 in a distinct roll band.
 - ⏳ **Next:** post-v2.2 polish only if requested.

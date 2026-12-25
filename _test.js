@@ -151,5 +151,9 @@ vm.runInContext(`
   if (G.charges < 2) throw new Error('streak charge missing');
   // best streak persists on the character
   if (G.char.bestStreak !== 10) throw new Error('best streak missing');
+  // hydra unlocks at wave 25, fire resist
+  G.wave = 25; G.spawnLeft = 24; let hydra = null;
+  for (let i = 0; i < 60 && !hydra; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "hydra") hydra = e; }
+  if (!hydra) throw new Error('hydra spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
