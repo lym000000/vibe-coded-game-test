@@ -126,14 +126,21 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
         <div id="invList" style="display:flex;flex-direction:column;gap:8px"></div>
         <button id="closeInv" class="btn primary" style="align-self:center">Close</button>
       </div>
+      <div id="linkOverlay" class="overlay hidden" style="align-items:stretch;overflow:auto">
+        <h2 style="text-align:center">🔗 Gem Links</h2>
+        <p style="text-align:center;color:var(--muted)">Click to add/remove. Max 3 links. Children fire from the hit point, in order.</p>
+        <div id="linkPool" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button id="closeLink" class="btn primary" style="align-self:center">Close</button>
+      </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
       <button id="pauseBtn" class="btn">⏸ Pause</button>
       <button id="invBtn" class="btn">🎒 Inventory (I)</button>
+      <button id="linkBtn" class="btn">🔗 Links (L)</button>
       <button id="quitBtn" class="btn">← Quit to hub</button>
       <button id="soundBtn" class="btn" aria-pressed="true">🔊 Sound: On</button>
     </div>
-    <p class="keys"><kbd>← →</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑ ↓</kbd> / <kbd>W</kbd><kbd>S</kbd> step in strip · <kbd>Space</kbd> dodge-roll · <kbd>B</kbd> BURST · hold <kbd>LMB</kbd> aim-fire · <kbd>2</kbd> / <kbd>Q</kbd> / right-click second skill · <kbd>I</kbd> inventory · <kbd>P</kbd> pause</p>
+    <p class="keys"><kbd>← →</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑ ↓</kbd> / <kbd>W</kbd><kbd>S</kbd> step in strip · <kbd>Space</kbd> dodge-roll · <kbd>B</kbd> BURST · hold <kbd>LMB</kbd> aim-fire · <kbd>2</kbd> / <kbd>Q</kbd> / right-click second skill · <kbd>I</kbd> inventory · <kbd>L</kbd> links · <kbd>P</kbd> pause</p>
   </div>
 
   <p class="foot">Prototype built as a single <code>index.html</code> — no build step, no dependencies, no assets.<br>
@@ -488,11 +495,14 @@ function damage(e, amt){
     if (G.char.ascendancy === "gale") G.surge = Math.min(10, (G.surge||0) + 1);
     G.particles.push({ x: e.x, y: e.y, life: 1, r: 12, color: e.color });
     beep(300 + Math.random()*200, 0.06);
+    G.hitStopUntil = performance.now() + 45;
     if (e.type === "boss" || Math.random() < 0.35){
       const it = rollItem(G.char);
       if (e.type === "boss" && it.rarity === "normal") it.rarity = "rare";
       G.pickups.push({ x: e.x, y: e.y, kind: "item", item: it });
     }
+    if (Math.random() < 0.20) G.pickups.push({ x: e.x + 14, y: e.y, kind: "flask" });
+    if (Math.random() < 0.15) G.pickups.push({ x: e.x - 14, y: e.y, kind: "charge" });
   }
 }
 function gainXp(amount){
@@ -598,9 +608,25 @@ function renderInventory(){
 }
 function openInventory(){ if (!G || state !== "running") return; state = "inv"; cancelAnimationFrame(raf); renderInventory(); $("invOverlay").classList.remove("hidden"); }
 function closeInventory(){ if (state !== "inv") return; $("invOverlay").classList.add("hidden"); state = "running"; lastT = performance.now(); raf = requestAnimationFrame(loop); }
+function renderLinkPool(){
+  const pool = $("linkPool"); pool.innerHTML = "";
+  const all = [...Object.entries(SKILLS).map(([id,s]) => ({id, ...s, kind:"skill"})),
+               ...Object.entries(SUPPORTS).map(([id,s]) => ({id, ...s, kind:"support"}))];
+  for (const g of all){
+    const linked = G.links.some(l => l.kind === g.kind && l.id === g.id);
+    const d = document.createElement("div"); d.className = "card pick";
+    d.innerHTML = `<b>${g.name}</b><small>${g.desc}</small><br><small>${linked ? "✓ Linked" : G.links.length >= 3 ? "Sockets full (3/3)" : "Click to link"}</small>`;
+    if (!linked && G.links.length < 3) d.onclick = () => { G.links.push({kind:g.kind, id:g.id}); updateLinkBar(); renderLinkPool(); };
+    if (linked) d.onclick = () => { G.links = G.links.filter(l => !(l.kind===g.kind && l.id===g.id)); updateLinkBar(); renderLinkPool(); };
+    pool.appendChild(d);
+  }
+}
+function openLinks(){ if (!G || state !== "running") return; state = "links"; cancelAnimationFrame(raf); renderLinkPool(); $("linkOverlay").classList.remove("hidden"); }
+function closeLinks(){ if (state !== "links") return; $("linkOverlay").classList.add("hidden"); state = "running"; lastT = performance.now(); raf = requestAnimationFrame(loop); }
 function loop(t){
   if (!G || state !== "running") return;
   const dt = Math.min(0.05, (t - lastT)/1000); lastT = t;
+  if (G.hitStopUntil && performance.now() < G.hitStopUntil){ draw(); raf = requestAnimationFrame(loop); return; }
   update(dt); draw();
   if (state === "running") raf = requestAnimationFrame(loop);
 }
@@ -692,6 +718,8 @@ function update(dt){
       pk.taken = true;
       if (pk.kind === "item"){ G.char.inventory.push(pk.item); saveSave(save); }
       else if (pk.kind === "gold") G.char.gold += pk.val;
+      else if (pk.kind === "flask"){ G.hp = Math.min(G.maxHp, G.hp + G.maxHp*0.3); G.shakeUntil = performance.now() + 120; }
+      else if (pk.kind === "charge"){ G.charges = Math.min(10, G.charges + 3); }
       else G.mana = Math.min(G.maxMana, G.mana + 15);
     }
   }
@@ -724,7 +752,7 @@ function draw(){
   ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(0, STRIP_TOP, W, H-STRIP_TOP);
   // pickups
   for (const pk of G.pickups){
-    const col = pk.kind === "item" ? RARITY[pk.item.rarity].color : "#ffd166";
+    const col = pk.kind === "item" ? RARITY[pk.item.rarity].color : pk.kind === "flask" ? "#ff3860" : pk.kind === "charge" ? "#ffd166" : "#6ab8ff";
     ctx.save(); ctx.translate(pk.x, pk.y); ctx.rotate(Math.PI/4);
     ctx.fillStyle = col; ctx.fillRect(-7,-7,14,14); ctx.restore();
     if (pk.kind === "item"){ ctx.fillStyle = col; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(RARITY[pk.item.rarity].label[0], pk.x, pk.y+4); }
@@ -755,6 +783,7 @@ function draw(){
   ctx.fillStyle = "#0a1020"; ctx.fillRect(p.x-6, p.y-6, 12, 12);
   ctx.fillStyle = G.cls.color; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(G.cls.name, p.x, p.y+30);
   if (performance.now() < p.dodgeUntil){ ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, 22, 0, Math.PI*2); ctx.stroke(); }
+  if (G.shakeUntil && performance.now() < G.shakeUntil){ ctx.save(); ctx.translate((Math.random()-0.5)*8, (Math.random()-0.5)*8); ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(-10,-10,W+20,H+20); ctx.restore(); }
   if (G.mouse && G.mouse.down){
     ctx.strokeStyle = G.cls.color; ctx.beginPath(); ctx.arc(G.mouse.x, G.mouse.y, 10, 0, Math.PI*2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(p.x, p.y-14); ctx.lineTo(G.mouse.x, G.mouse.y); ctx.stroke();
@@ -775,6 +804,7 @@ addEventListener("keydown", e => {
   if (k === "b" && G && state === "running") activateBurst();
   if ((k === "2" || k === "q") && G && state === "running") useSecondary();
   if (k === "i" && G && state === "running") openInventory();
+  if (k === "l" && G && state === "running") openLinks();
 });
 addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
 canvas.addEventListener("pointerdown", e => {
@@ -814,6 +844,8 @@ $("hubBtn").onclick = () => { cancelAnimationFrame(raf); renderHub(); };
 $("burstBtn").onclick = activateBurst;
 $("invBtn").onclick = openInventory;
 $("closeInv").onclick = closeInventory;
+$("linkBtn").onclick = openLinks;
+$("closeLink").onclick = closeLinks;
 $("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
 renderHub();
 </script>

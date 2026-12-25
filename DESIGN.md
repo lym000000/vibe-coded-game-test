@@ -312,7 +312,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   8 slots (Weapon/Helm/Chest/Gloves/Boots/Amulet/Ring/Belt), ilvl
   from wave + char level, level req, single typed bonus (+HP / +% dmg
   / +Mana) folded into `derived()`.
-- ⏳ **Next:** drag/click support-gem linking from the link bar,
-  flask/charge pickups, hit-stop / screen-shake juice.
-- ⏳ **Then:** orb/bench layer from §10 (Chaos/Exalted/Divine, reforge,
+- ✅ **Round 3 — click gem linking + pickups + juice:** Link drawer
+  (`L`) lists all 3 child skills + 3 supports; click to link/unlink
+  (max 3 sockets, order = fire order). Flask drops heal 30% HP,
+  charge drops grant +3 charges. Hit-stop 45ms on every kill;
+  screen-shake overlay on flask pickup and boss slam.
+- ⏳ **Next:** orb/bench layer from §10 (Chaos/Exalted/Divine, reforge,
   gold gamble), 5-link cap.
+- ⏳ **Then:** mobile touch aim + second-skill button, minimised HUD.
