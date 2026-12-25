@@ -101,6 +101,7 @@ function spawnEnemy(){
   if (n % 10 === 0 && G.spawnLeft === 1) type = "boss";
   else if (n >= 10 && roll < 0.12) type = "boss";
   else if (n >= 15 && roll >= 0.55 && roll < 0.70) type = "wraith";
+  else if (n >= 20 && roll >= 0.70 && roll < 0.80) type = "golem";
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];
@@ -110,7 +111,7 @@ function spawnEnemy(){
     hp: base.hp * hpScale * (G.diffMul?.hpMul || 1), maxHp: base.hp * hpScale * (G.diffMul?.hpMul || 1), speed: base.speed * (1 + Math.min(0.5, n*0.01)) * (mod === "Fast" ? 1.4 : 1),
     dmg: Math.round(base.dmg * (G.diffMul?.dmgMul || 1)), xp: base.xp, color: base.color, r: base.r, flying: !!base.flying,
     resist: mod === "Fire Resist" ? "fire" : mod === "Cold Resist" ? "ice" : mod === "Lightning Resist" ? "lightning" : base.resist,
-    armoured: mod === "Armoured", waveMod: mod,
+    armoured: mod === "Armoured" || !!base.armoured, waveMod: mod,
     boss: type === "boss",
     elite: n>=10 && Math.random()<0.15 && type!=="boss", ignite: 0, slowUntil: 0, shock: 0, wobble: Math.random()*6.28 });
   if (G.enemies[G.enemies.length-1].elite){

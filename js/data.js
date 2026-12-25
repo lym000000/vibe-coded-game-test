@@ -226,6 +226,7 @@ const ENEMIES = {
   bat:    { name:"Bat", hp:26, speed:140, dmg:7, xp:45, color:"#b98cff", r:11, flying:true },
   boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:800, color:"#d8e6ff", r:24, boss:true },
   wraith: { name:"Wraith", hp:40, speed:160, dmg:12, xp:75, color:"#7dd6ff", r:12, flying:true },
+  golem:  { name:"Golem", hp:140, speed:35, dmg:16, xp:110, color:"#9a917f", r:20, armoured:true },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

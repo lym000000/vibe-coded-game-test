@@ -491,4 +491,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 44 — 4th enemy type:** Wraith — fast flyer
   (speed 160, dmg 12, 75 XP), unlocks at wave 15 in a distinct
   roll band so bat/slime rates don't change.
+- ✅ **Round 45 — 5th enemy type:** Golem — slow armoured tank
+  (HP 140, speed 35, dmg 16, 110 XP), unlocks at wave 20 in a
+  distinct roll band; inherently armoured (−30% damage taken).
 - ⏳ **Next:** post-v1.5 polish only if requested.

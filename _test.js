@@ -121,5 +121,9 @@ vm.runInContext(`
   G.wave = 15; G.spawnLeft = 24; let wraith = null;
   for (let i = 0; i < 60 && !wraith; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "wraith") wraith = e; }
   if (!wraith || !wraith.flying) throw new Error('wraith spawn missing');
+  // golem unlocks at wave 20, armoured
+  G.wave = 20; G.spawnLeft = 24; let golem = null;
+  for (let i = 0; i < 60 && !golem; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "golem") golem = e; }
+  if (!golem || !golem.armoured) throw new Error('golem spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
