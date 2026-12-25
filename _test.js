@@ -108,5 +108,8 @@ vm.runInContext(`
   // Force of Will: mana regen bonus via derived()
   startRun(newChar('sorceress', 'Force Test')); G.char.ascendancy = "force";
   if (derived(G.char).manaRegen < 1.2) throw new Error('force of will regen missing');
+  // Jade Heritage: HP bonus via derived()
+  startRun(newChar('warrior', 'Jade Test')); G.char.ascendancy = "jade";
+  if (derived(G.char).hp < CLASSES.warrior.hp + 20) throw new Error('jade heritage hp missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

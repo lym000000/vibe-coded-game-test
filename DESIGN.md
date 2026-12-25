@@ -469,4 +469,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (mana regen +20% via derived()), Phased Form (contact
   damage −30%), Now and Again (30% chance a hit repeats at
   30% damage), Relentless Pursuit (slows don't apply).
+- ✅ **Round 39 — second-path ascendancies wired:** Jade Heritage
+  (+20 HP), Imploding Impacts (+15% damage), Galvanic Shards
+  (+4 dmg, shock), Time Freeze (BURST slows all enemies 4s).
 - ⏳ **Next:** post-v1.3 polish only if requested.

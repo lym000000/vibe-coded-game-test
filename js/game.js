@@ -36,6 +36,7 @@ function derived(ch){
   if (ch.class === "templar") d.dmgMul *= 1.15; // Holy Wrath spirit gem
   if (ch.class === "duelist") d.dmgMul *= 1.05; // Weapon Mastery spirit gem
   if (ch.ascendancy === "force") d.manaRegen *= 1.20; // Force of Will: mana shield feeds regen
+  if (ch.ascendancy === "jade") d.hp += 20; // Jade Heritage: stacks grant physical reduction
   return d;
 }
 function dailySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
@@ -173,6 +174,8 @@ function onHit(proj, e){
   if (G.char.ascendancy === "gale") dmg *= 1 + Math.min(0.2, (G.surge || 0) * 0.02); // Constant Gale: surge damage
   if (G.char.ascendancy === "anvil") dmg *= 1.1; // Anvil's Weight: break armour for extra damage
   if (G.char.ascendancy === "nowagain" && Math.random() < 0.3) damage(e, dmg * 0.3); // Now and Again: hits repeat at 30%
+  if (G.char.ascendancy === "imploding") dmg *= 1.15; // Imploding Impacts: broken armour increases damage
+  if (G.char.ascendancy === "galvanic"){ dmg += 4; e.shock = Math.min(10, (e.shock || 0) + 2); } // Galvanic Shards: hits shock
   // knockback away from player (straight shots push more)
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;
@@ -735,6 +738,7 @@ function dodge(){
 function activateBurst(){
   if (!G || G.charges < 10) return;
   G.charges = 0; G.burstUntil = performance.now() + 8000; beep(880, 0.15);
+  if (G.char.ascendancy === "timefreeze") for (const e of G.enemies) e.slowUntil = performance.now() + 4000; // Time Freeze: BURST freezes enemies
 }
 function pauseGame(){ if (!G || state !== "running") return; state = "paused"; cancelAnimationFrame(raf); $("pauseOverlay").classList.remove("hidden"); }
 function resumeGame(){ if (state !== "paused") return; state = "running"; $("pauseOverlay").classList.add("hidden"); lastT = performance.now(); raf = requestAnimationFrame(loop); }
