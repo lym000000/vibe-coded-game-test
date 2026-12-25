@@ -451,4 +451,10 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   kills explode for 10 dmg in radius (Herald of Blood). Also
   fixed first-dodge lockout: `lastDodge` initialised to −10000
   instead of 0, which blocked dodging for the first 900ms.
+- ✅ **Round 35 — all spirit gems live:** Warrior Combat Frenzy
+  (+5% dmg while charged), Mercenary War Banner / Templar Holy
+  Wrath / Duelist Weapon Mastery as derived() damage bonuses,
+  Monk Martial Flow (+1 charge on hit), Marauder Blood Rage
+  (+15% dmg below half HP). Every class's spirit gem now has
+  a real in-combat effect, not just panel text.
 - ⏳ **Next:** post-v1.2 polish only if requested.

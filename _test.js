@@ -90,5 +90,15 @@ vm.runInContext(`
   G.enemies = [{ type: "goblin", x: 100, y: 100, hp: 5, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }];
   damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
   if (!G.enemies[0].dead) throw new Error('herald of blood explosion missing');
+  // remaining spirit gems: derived bonuses + on-hit passives
+  startRun(newChar('mercenary', 'Merc Test'));
+  if (G.derived.dmgMul < 1.10) throw new Error('war banner dmg missing');
+  startRun(newChar('monk', 'Monk Test')); G.charges = 0;
+  onHit({ dmg: 10, skill: "base", vx: 0, x: 100, y: 100 }, { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" });
+  if (G.charges < 1) throw new Error('martial flow charge missing');
+  startRun(newChar('marauder', 'Marauder Test')); G.hp = Math.floor(G.maxHp / 2) - 1;
+  const lowHpEnemy = { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" };
+  onHit({ dmg: 10, skill: "base", vx: 0, x: 100, y: 100 }, lowHpEnemy);
+  if (lowHpEnemy.hp > 89) throw new Error('blood rage low-hp bonus missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

@@ -32,6 +32,9 @@ function derived(ch){
   if (has("oracle")) d.dmgMul *= 1.10;
   if (has("end")) d.endurance = true;
   if (ch.class === "huntress") d.dodgeCd *= 0.80; // Rhoa Mount spirit gem
+  if (ch.class === "mercenary") d.dmgMul *= 1.10; // War Banner spirit gem
+  if (ch.class === "templar") d.dmgMul *= 1.15; // Holy Wrath spirit gem
+  if (ch.class === "duelist") d.dmgMul *= 1.05; // Weapon Mastery spirit gem
   return d;
 }
 function dailySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
@@ -162,6 +165,9 @@ function onHit(proj, e){
   // damage + ailment
   let dmg = proj.dmg * (G.char.ascendancy === "proximity" ? 1 + Math.min(0.2, Math.hypot(proj.x - G.player.x, proj.y - G.player.y)/2000) : 1);
   if (G.char.class === "shadow" && performance.now() < (G.player.stealthUntil || 0)){ dmg *= 1.5; G.player.stealthUntil = 0; }
+  if (G.char.class === "warrior" && G.charges > 0) dmg *= 1.05; // Combat Frenzy spirit gem
+  if (G.char.class === "marauder" && G.hp < G.maxHp / 2) dmg *= 1.15; // Blood Rage spirit gem
+  if (G.char.class === "monk") G.charges = Math.min(10, G.charges + 1); // Martial Flow spirit gem
   // knockback away from player (straight shots push more)
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;
