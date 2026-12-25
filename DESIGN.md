@@ -607,4 +607,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 100 — 12th enemy type:** Cosmic — endgame
   boss-tier foe (HP 180, speed 45, dmg 24, 300 XP, ice
   resist), unlocks at wave 60.
-- ⏳ **Next:** post-v4.2 polish only if requested.
+- ✅ **v4.3** — twelve enemy types. Tagged **v4.3**.
+- ⏳ **Next:** post-v4.3 polish only if requested.
