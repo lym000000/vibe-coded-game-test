@@ -536,4 +536,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (HP 90, speed 60, dmg 14, 120 XP, fire resist), unlocks
   at wave 25 in a distinct roll band.
 - ✅ **v2.3** — six enemy types. Tagged **v2.3**.
+- ✅ **Round 62 — streak milestone:** hitting a ×25 streak
+  heals 10% of max HP.
 - ⏳ **Next:** post-v2.3 polish only if requested.

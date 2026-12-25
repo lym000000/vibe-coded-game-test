@@ -151,6 +151,10 @@ vm.runInContext(`
   if (G.charges < 2) throw new Error('streak charge missing');
   // best streak persists on the character
   if (G.char.bestStreak !== 10) throw new Error('best streak missing');
+  // ×25 streak heals 10% max HP
+  G.streak = 24; G.hp = Math.floor(G.maxHp * 0.5);
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (G.hp <= Math.floor(G.maxHp * 0.5)) throw new Error('streak heal missing');
   // hydra unlocks at wave 25, fire resist
   G.wave = 25; G.spawnLeft = 24; let hydra = null;
   for (let i = 0; i < 60 && !hydra; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "hydra") hydra = e; }
