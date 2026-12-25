@@ -232,6 +232,7 @@ const ENEMIES = {
   revenant:{ name:"Revenant", hp:70, speed:70, dmg:15, xp:150, color:"#c26bff", r:15, resist:"lightning" },
   abyssal: { name:"Abyssal", hp:120, speed:55, dmg:18, xp:180, color:"#ff3860", r:18, resist:"lightning" },
   voidlord:{ name:"Voidlord", hp:150, speed:50, dmg:20, xp:200, color:"#e8e2d0", r:19, resist:"fire" },
+  titan:    { name:"Titan", hp:200, speed:40, dmg:22, xp:250, color:"#ffd166", r:22, armoured:true, resist:"lightning" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

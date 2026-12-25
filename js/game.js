@@ -106,7 +106,8 @@ function spawnEnemy(){
   else if (n >= 30 && roll >= 0.90 && roll < 0.95) type = "spectre";
   else if (n >= 35 && roll >= 0.95 && roll < 0.97) type = "revenant";
   else if (n >= 40 && roll >= 0.97 && roll < 0.985) type = "abyssal";
-  else if (n >= 45 && roll >= 0.985) type = "voidlord";
+  else if (n >= 45 && roll >= 0.985 && roll < 0.99) type = "voidlord";
+  else if (n >= 50 && roll >= 0.99) type = "titan";
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];

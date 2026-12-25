@@ -596,4 +596,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v4.0** — streak system complete (×5 score, ×10 charge,
   ×20 damage, ×25 heal, ×50 capstone, ×100 score, ×150 score,
   ×200 capstone, ×300 capstone). Tagged **v4.0**.
+- ✅ **Round 96 — 11th enemy type:** Titan — endgame wall
+  (HP 200, speed 40, dmg 22, 250 XP, armoured, lightning
+  resist), unlocks at wave 50.
 - ⏳ **Next:** post-v4.0 polish only if requested.

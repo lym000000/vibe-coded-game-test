@@ -212,7 +212,11 @@ vm.runInContext(`
   if (!rows[0].includes('Second Exile')) throw new Error('leaderboard tie-break missing');
   // voidlord unlocks at wave 45
   G.wave = 45; G.spawnLeft = 24; let voidlord = null;
-  for (let i = 0; i < 200 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
+  for (let i = 0; i < 400 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
   if (!voidlord) throw new Error('voidlord spawn missing');
+  // titan unlocks at wave 50, armoured
+  G.wave = 50; G.spawnLeft = 24; let titan = null;
+  for (let i = 0; i < 200 && !titan; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "titan") titan = e; }
+  if (!titan || !titan.armoured) throw new Error('titan spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
