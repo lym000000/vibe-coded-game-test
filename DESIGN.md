@@ -581,4 +581,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   wave, then best streak; rows show Best streak ×N.
 - ✅ **v3.6** — leaderboard tie-break by best streak. Tagged
   **v3.6**.
+- ✅ **Round 88 — streak capstone IV:** at ×150 streak,
+  +150 score.
 - ⏳ **Next:** post-v3.6 polish only if requested.
