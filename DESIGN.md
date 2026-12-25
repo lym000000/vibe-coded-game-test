@@ -557,4 +557,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v2.9** — ×100 streak score. Tagged **v2.9**.
 - ✅ **Round 74 — streak capstone III:** at ×200 streak,
   full heal, charges refilled to 10, +200 score.
-- ⏳ **Next:** post-v2.9 polish only if requested.
+- ✅ **v3.0** — streak system complete (×5 score, ×10 charge,
+  ×20 damage, ×25 heal, ×50 capstone, ×100 score, ×200
+  capstone). Tagged **v3.0**.
+- ⏳ **Next:** post-v3.0 polish only if requested.
