@@ -583,4 +583,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   **v3.6**.
 - ✅ **Round 88 — streak capstone IV:** at ×150 streak,
   +150 score.
-- ⏳ **Next:** post-v3.6 polish only if requested.
+- ✅ **v3.7** — ×150 streak score. Tagged **v3.7**.
+- ⏳ **Next:** post-v3.7 polish only if requested.
