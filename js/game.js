@@ -254,7 +254,7 @@ function damage(e, amt){
   if (e.armoured) amt *= 0.7;
   e.hp -= amt; if (e.shock > 0) e.hp -= e.shock * 0.3;
   if (e.hp <= 0 && !e.dead){
-    e.dead = true; G.kills++; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
+    e.dead = true; G.kills++; G.streak = (G.streak || 0) + 1; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
     if (G.char.class === "druid") G.charges = Math.min(10, G.charges + 1); // Trinity spirit gem
     if (G.char.class === "witch") splash(e, 10); // Herald of Blood: kills explode
     if (G.derived.totem) G.charges = Math.min(10, G.charges + 1); // Totem node
@@ -600,6 +600,7 @@ function update(dt){
         if (G.char.class === "sorceress" && G.mana >= e.dmg * 0.2){ G.mana -= e.dmg * 0.2; }
         else G.hp -= G.char.ascendancy === "phased" ? e.dmg * 0.7 : e.dmg; // Phased Form: 30% less after being hit
         e.y = Math.max(30, e.y - 30);
+        G.streak = 0; // taking a hit breaks the streak
         if (G.hp <= 0) endRun();
       }
     }
@@ -734,6 +735,7 @@ function draw(){
   }
   if (G.burstUntil > performance.now()){ ctx.fillStyle = "rgba(255,209,102,.15)"; ctx.fillRect(0,0,W,H); }
   if (G.hp < G.maxHp * 0.3){ ctx.fillStyle = "rgba(255,56,96,.12)"; ctx.fillRect(0,0,W,H); ctx.fillStyle = "#ff3860"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("⚠ LOW HP", W/2, 32); }
+  if ((G.streak || 0) >= 5){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`×${G.streak} STREAK`, W/2, 52); }
   ctx.fillStyle = "#93a7cf"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
   ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " Ã‚Â· Ã¢Å¡Â¡" + G.waveMod : ""} Ã‚Â· ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} Ã‚Â· HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, H-100);
 }

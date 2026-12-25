@@ -521,4 +521,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   and ascendancy live, five enemy types, named/Ancient bosses,
   loot filter + batch salvage + stash tabs, difficulty select,
   low-HP and BURST-ready indicators. Tagged **v2.0**.
+- ✅ **Round 55 — kill streak:** consecutive kills without
+  taking a hit build a streak, shown as “×N STREAK” in gold
+  at the top from 5 up.
 - ⏳ **Next:** post-v2.0 polish only if requested.

@@ -141,5 +141,9 @@ vm.runInContext(`
   // low-HP warning renders without error
   G.hp = Math.floor(G.maxHp * 0.2); draw();
   G.charges = 10; draw();
+  // kill streak increments on kills
+  G.streak = 0;
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (G.streak !== 1) throw new Error('streak missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
