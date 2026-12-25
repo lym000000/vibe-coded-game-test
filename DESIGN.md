@@ -357,5 +357,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 14 — 6th class + balance:** Huntress (Wyvern Rend /
   Frost Wolf, Amazon / Penetrate / In for the Kill, 12-node tree).
   Roster now 6 classes. Enemy XP wave scaling eased /20 → /25.
-- ⏳ **Next:** 7th class (Shadow), endgame wave 50+ scaling.
-- ⏳ **Then:** export/import save, sound pack.
+- ✅ **Round 15 — 7th class + endgame:** Shadow (Flash Step Strike /
+  Shadow Nova, Assassin / Infiltrator / Martial Artist, 12-node
+  tree). Wave 50+ gains extra HP scaling (+0.02/wave, cap +1.5).
+- ⏳ **Next:** export/import save, sound pack.
+- ⏳ **Then:** 8th class (Druid), daily seed runs.

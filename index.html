@@ -171,6 +171,7 @@ const CLASSES = {
   mercenary:{ name:"Mercenary", base:"Explosive Shot", secondary:"Shield Wall Slam", secCd:3200, secMana:24, secDmg:20, secRadius:120, range:360, dmg:12, cd:600, hp:120, mana:110, speed:370, color:"#7ac74f", spirit:"Tactician's Wall: +armour, dodge grants charge", ascendancy:"Tactician" },
   witch:    { name:"Witch", base:"Chaos Bolt", secondary:"Hex Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:340, dmg:12, cd:620, hp:95, mana:150, speed:360, color:"#c26bff", spirit:"Hexweaver: cursed enemies take +15% damage", ascendancy:"Infernalist" },
   huntress: { name:"Huntress", base:"Wyvern Rend", secondary:"Frost Wolf", secCd:3100, secMana:23, secDmg:19, secRadius:130, range:350, dmg:12, cd:600, hp:110, mana:120, speed:380, color:"#9fd6ff", spirit:"Predator: crits grant charge, +10% move", ascendancy:"Amazon" },
+  shadow:   { name:"Shadow", base:"Flash Step Strike", secondary:"Shadow Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:330, dmg:13, cd:580, hp:95, mana:130, speed:400, color:"#b388ff", spirit:"Shadow Veil: dodge grants stealth burst", ascendancy:"Assassin" },
 };
 const ASCENDANCY = {
   warrior: [
@@ -211,6 +212,11 @@ const ASCENDANCY = {
     {id:"amazon", name:"Amazon", desc:"Excess hit chance becomes crit chance."},
     {id:"penetrate", name:"Penetrate", desc:"Added physical damage from accuracy."},
     {id:"kill", name:"In for the Kill", desc:"+25% damage vs enemies with an open weakness."},
+  ],
+  shadow: [
+    {id:"assassin", name:"Assassin", desc:"Crits grant Power charges."},
+    {id:"infiltrator", name:"Infiltrator", desc:"Dodge grants stealth: next hit crits."},
+    {id:"monk", name:"Martial Artist", desc:"Melee hits +15% damage."},
   ],
 };
 const TREES = {
@@ -261,6 +267,14 @@ const TREES = {
     {id:"predator", name:"Predator", desc:"Crits grant a charge"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
     {id:"wind", name:"Wind", desc:"Dodge cooldown -20%"}, {id:"wyvern", name:"Wyvern", desc:"Rend +20% dmg"},
     {id:"keen", name:"Keen", desc:"+10% crit"}, {id:"huntress", name:"Grand Huntress", desc:"+10% dmg, +10% range"},
+  ],
+  shadow: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"crit", name:"Critical", desc:"+10% crit chance"},
+    {id:"shadow", name:"Shadow", desc:"Dodge cooldown -20%"}, {id:"stealth", name:"Stealth", desc:"First hit +25% dmg"},
+    {id:"flash", name:"Flash Step", desc:"Second skill +15% dmg"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"poison", name:"Poison", desc:"Hits poison enemies"}, {id:"veil", name:"Veil", desc:"+10% dodge speed"},
+    {id:"assassin", name:"Assassin", desc:"+10% crit, +10% dmg"}, {id:"shadow2", name:"Grand Shadow", desc:"+10% dmg, +10% range"},
   ],
 };
 const SKILLS = {
@@ -468,7 +482,7 @@ function spawnEnemy(){
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];
-  const hpScale = 1 + (n-1)*0.15;
+  const hpScale = 1 + (n-1)*0.15 + (n >= 50 ? Math.min(1.5, (n-50)*0.02) : 0);
   const mod = G.waveMod;
   G.enemies.push({ type, x: 40 + Math.random()*(W-80), y: 30 + Math.random()*60,
     hp: base.hp * hpScale, maxHp: base.hp * hpScale, speed: base.speed * (1 + Math.min(0.5, n*0.01)) * (mod === "Fast" ? 1.4 : 1),
