@@ -1,4 +1,4 @@
-# Chain Defense — Fan Spin-off (Prototype)
+# Chain Defense — Fan Spin-off (v3.0)
 
 A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
@@ -25,7 +25,12 @@ A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) p
 - **Pause:** `P`
 - Progress: character level (PoE2 XP table, cap 30), passive tree,
   ascendancy at Lv 5. Runs are infinite waves; boss every 10th wave,
-  named bosses from wave 50+.
+  named bosses from wave 50+ (Ancient from wave 100+), mini-boss
+  every 5th non-boss wave.
+- Enemies: Goblin, Slime, Bat, Wraith (wave 15), Golem (wave 20),
+  Hydra (wave 25), Spectre (wave 30). Difficulty: Normal / Hard /
+  Merciless per character. Kill streaks grant score, charges,
+  damage, and heals at ×5 / ×10 / ×20 / ×25 / ×50 / ×100 / ×200.
 - **Panels:** `I` inventory (loot filter, batch salvage, stash tabs,
   bench) · `L` links / skills & character stats.
 - **Test:** `npm install jsdom && node _test.js` (headless smoke test).

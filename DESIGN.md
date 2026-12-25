@@ -560,4 +560,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v3.0** — streak system complete (×5 score, ×10 charge,
   ×20 damage, ×25 heal, ×50 capstone, ×100 score, ×200
   capstone). Tagged **v3.0**.
+- ✅ **Round 76 — docs refresh:** README now lists v3.0, the
+  full enemy roster, difficulty, and streak milestones.
 - ⏳ **Next:** post-v3.0 polish only if requested.
