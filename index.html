@@ -127,10 +127,12 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
       <div id="pauseOverlay" class="overlay hidden">
         <h2>PAUSED</h2><button id="resumeBtn" class="btn primary">Resume</button>
       </div>
-      <div id="invOverlay" class="overlay hidden" style="align-items:stretch;overflow:auto">
-        <h2 style="text-align:center">🎒 Inventory</h2>
+      <div id="invOverlay" class="overlay hidden" style="align-items:stretch;overflow-y:auto;max-height:100%">
+        <div style="position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:rgba(5,8,22,.95);padding:10px 4px;z-index:2">
+          <h2 style="margin:0">🎒 Inventory</h2>
+          <button id="closeInv" class="btn primary">✕ Close</button>
+        </div>
         <div id="invList" style="display:flex;flex-direction:column;gap:8px"></div>
-        <button id="closeInv" class="btn primary" style="align-self:center">Close</button>
       </div>
       <div id="linkOverlay" class="overlay hidden" style="align-items:stretch;overflow:auto">
         <h2 style="text-align:center">🔗 Gem Links</h2>
@@ -730,8 +732,10 @@ function renderInventory(){
     list.appendChild(h);
     for (const it of equipped){
       const d = document.createElement("div"); d.className = "card pick";
-      d.innerHTML = `<b style="color:${RARITY[it.rarity].color}">${escapeHtml(it.name)}</b><small>${itemText(it)}</small>`;
-      list.appendChild(d);
+      d.innerHTML = `<b style="color:${RARITY[it.rarity].color}">${escapeHtml(it.name)}</b><small>${itemText(it)} · equipped in ${it.slot}</small>`;
+      const un = document.createElement("button"); un.className = "btn"; un.style.padding = "6px 12px"; un.style.marginTop = "6px"; un.textContent = "Unequip";
+      un.onclick = () => { delete ch.equipped[it.slot]; ch.inventory.push(it); saveSave(save); renderInventory(); };
+      d.appendChild(un); list.appendChild(d);
     }
   }
   if (!ch.inventory.length){
