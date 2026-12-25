@@ -74,5 +74,9 @@ vm.runInContext(`
   G.wave = 5; G.spawnLeft = 24; G.miniBossDone = false; spawnEnemy();
   const mb = G.enemies[G.enemies.length-1];
   if (!mb.miniBoss || mb.r <= ENEMIES[mb.type].r) throw new Error('mini-boss missing');
+  // gold drops: 60 kills should yield at least one gold pickup
+  G.pickups = [];
+  for (let i = 0; i < 60; i++) damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (!G.pickups.some(p => p.kind === "gold" && p.val > 0)) throw new Error('gold drop missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

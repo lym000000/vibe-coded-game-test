@@ -441,4 +441,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   wave gets one mini-boss (first spawn): ×2.0 HP, ×1.3 dmg,
   +4 radius, guaranteed item drop, “MINI-BOSS” label. Boss slam
   particle now uses the boss's own colour.
+- ✅ **Round 33 — gold drops:** kills drop a gold diamond 10%
+  of the time (value 5 + 2 per 5 waves, scaled by difficulty),
+  magnetised like other pickups and saved on collect. Feeds
+  the gamble / reforge economy beyond salvage.
 - ⏳ **Next:** post-v1.2 polish only if requested.

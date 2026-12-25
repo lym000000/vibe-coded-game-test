@@ -228,6 +228,7 @@ function damage(e, amt){
     if (Math.random() < 0.20) G.pickups.push({ x: e.x + 14, y: e.y, kind: "flask" });
     if (Math.random() < 0.15) G.pickups.push({ x: e.x - 14, y: e.y, kind: "charge" });
     if (Math.random() < 0.12) G.pickups.push({ x: e.x, y: e.y - 14, kind: "orb", orb: Math.random() < 0.6 ? "chaos" : Math.random() < 0.7 ? "exalted" : "divine" });
+    if (Math.random() < 0.10) G.pickups.push({ x: e.x, y: e.y + 14, kind: "gold", val: Math.round((5 + Math.floor(G.wave / 5) * 2) * (G.diffMul?.xpMul || 1)) });
   }
 }
 function gainXp(amount){
@@ -581,7 +582,7 @@ function update(dt){
     if (pd < 32){
       pk.taken = true;
       if (pk.kind === "item"){ G.char.inventory.push(pk.item); saveSave(save); }
-      else if (pk.kind === "gold") G.char.gold += pk.val;
+      else if (pk.kind === "gold"){ G.char.gold = (G.char.gold || 0) + pk.val; saveSave(save); }
       else if (pk.kind === "flask"){ G.hp = Math.min(G.maxHp, G.hp + G.maxHp*0.3); G.shakeUntil = performance.now() + 120; }
       else if (pk.kind === "charge"){ G.charges = Math.min(10, G.charges + 3); }
       else if (pk.kind === "orb"){ G.char.orbs[pk.orb] = (G.char.orbs[pk.orb]||0) + 1; saveSave(save); }
@@ -624,7 +625,7 @@ function draw(){
   ctx.fillStyle = "rgba(201,162,39,.05)"; ctx.fillRect(0, STRIP_TOP, W, H-STRIP_TOP);
   // pickups
   for (const pk of G.pickups){
-    const col = pk.kind === "item" ? RARITY[pk.item.rarity].color : pk.kind === "flask" ? "#ff3860" : pk.kind === "charge" ? "#ffd166" : "#6ab8ff";
+    const col = pk.kind === "item" ? RARITY[pk.item.rarity].color : pk.kind === "flask" ? "#ff3860" : pk.kind === "gold" ? "#ffd166" : pk.kind === "charge" ? "#ffd166" : "#6ab8ff";
     ctx.save(); ctx.translate(pk.x, pk.y); ctx.rotate(Math.PI/4);
     ctx.fillStyle = col; ctx.fillRect(-7,-7,14,14); ctx.restore();
     if (pk.kind === "item"){ ctx.fillStyle = col; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(RARITY[pk.item.rarity].label[0], pk.x, pk.y+4); }
