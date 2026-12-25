@@ -552,4 +552,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   flyer (speed 80, 130 XP, ice resist), unlocks at wave 30
   in a distinct roll band.
 - ✅ **v2.8** — seven enemy types. Tagged **v2.8**.
+- ✅ **Round 72 — streak capstone II:** at ×100 streak, +100
+  score.
 - ⏳ **Next:** post-v2.8 polish only if requested.
