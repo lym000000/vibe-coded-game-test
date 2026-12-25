@@ -527,4 +527,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 56 — streak payoff:** at ×10 streak, each kill
   grants an extra charge, speeding BURST charge-up during
   long unhit runs.
-- ⏳ **Next:** post-v2.0 polish only if requested.
+- ✅ **v2.1** — kill streak + ×10 charge payoff. Tagged
+  **v2.1**.
+- ⏳ **Next:** post-v2.1 polish only if requested.
