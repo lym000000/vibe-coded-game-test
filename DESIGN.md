@@ -588,4 +588,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   wall (HP 150, speed 50, dmg 20, 200 XP, fire resist),
   unlocks at wave 45.
 - ✅ **v3.8** — ten enemy types. Tagged **v3.8**.
+- ✅ **Round 92 — docs refresh:** README enemy list now covers
+  all ten types with unlock waves; title bumped to v3.8.
 - ⏳ **Next:** post-v3.8 polish only if requested.
