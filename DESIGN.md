@@ -535,4 +535,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 60 — 6th enemy type:** Hydra — big bruiser
   (HP 90, speed 60, dmg 14, 120 XP, fire resist), unlocks
   at wave 25 in a distinct roll band.
-- ⏳ **Next:** post-v2.2 polish only if requested.
+- ✅ **v2.3** — six enemy types. Tagged **v2.3**.
+- ⏳ **Next:** post-v2.3 polish only if requested.
