@@ -573,4 +573,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v3.3** — nine enemy types. Tagged **v3.3**.
 - ✅ **Round 82 — hub best streak:** slot meta now shows
   Best streak ×N alongside best wave.
-- ⏳ **Next:** post-v3.3 polish only if requested.
+- ✅ **v3.4** — hub best streak. Tagged **v3.4**.
+- ⏳ **Next:** post-v3.4 polish only if requested.
