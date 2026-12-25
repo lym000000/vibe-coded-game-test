@@ -18,6 +18,7 @@ const CLASSES = {
   monk:     { name:"Monk", base:"Flurry Strike", secondary:"Fists of Heaven", secCd:2900, secMana:22, secDmg:18, secRadius:130, range:330, dmg:13, cd:560, hp:105, mana:120, speed:390, color:"#ffb84d", spirit:"Martial Flow: melee hits grant charge", ascendancy:"Martial Artist" },
   templar:  { name:"Templar", base:"Holy Bolt", secondary:"Radiant Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:340, dmg:12, cd:600, hp:115, mana:125, speed:370, color:"#ffd166", spirit:"Holy Wrath: +15% light damage", ascendancy:"Invoker" },
   duelist:  { name:"Duelist", base:"Sword Slash", secondary:"Shield Slam", secCd:2900, secMana:22, secDmg:20, secRadius:120, range:320, dmg:13, cd:580, hp:120, mana:110, speed:380, color:"#ff8c42", spirit:"Weapon Mastery: +10% block, +5% dmg", ascendancy:"Master at Arms" },
+  marauder: { name:"Marauder", base:"Heavy Slam", secondary:"Seismic Slam", secCd:3000, secMana:25, secDmg:24, secRadius:130, range:150, dmg:20, cd:900, hp:170, mana:80, speed:330, color:"#e74c3c", spirit:"Blood Pact: hits leech life, +15% dmg below half HP", ascendancy:"Berserker" },
 };
 const ASCENDANCY = {
   warrior: [
@@ -83,6 +84,11 @@ const ASCENDANCY = {
     {id:"master", name:"Master at Arms", desc:"+15% block chance, 10% increased Spirit."},
     {id:"knight", name:"Knight", desc:"+20 HP, +10% armour."},
     {id:"sword", name:"Sword Mastery", desc:"+10% crit, +10% dmg."},
+  ],
+  marauder: [
+    {id:"berserker", name:"Berserker", desc:"+30% damage, -20 max HP, hits leech life."},
+    {id:"juggernaut", name:"Juggernaut", desc:"+40 HP, +10% armour, -10% damage taken."},
+    {id:"warchief", name:"Warchief", desc:"+20% slam damage, allies gain +1 charge on kill."},
   ],
 };
 const TREES = {
@@ -174,6 +180,14 @@ const TREES = {
     {id:"shield", name:"Shield", desc:"Second skill +15% dmg"}, {id:"crit", name:"Critical", desc:"+10% crit"},
     {id:"master", name:"Master at Arms", desc:"+10% dmg, +10% block"}, {id:"grand", name:"Grand Duelist", desc:"+10% dmg, +10% range"},
   ],
+  marauder: [
+    {id:"vit", name:"Vitality", desc:"+20 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"str", name:"Strength", desc:"+10 Str (reqs)"}, {id:"blood", name:"Blood Pact", desc:"Kills heal 2 HP"},
+    {id:"slam", name:"Slam", desc:"+15% slam damage"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"wind", name:"Wind", desc:"Dodge cooldown -20%"}, {id:"berserker", name:"Berserker", desc:"+15% dmg below half HP"},
+    {id:"rage", name:"Rage", desc:"BURST lasts +2s"}, {id:"seismic", name:"Seismic", desc:"Second skill +15% dmg"},
+    {id:"juggernaut", name:"Juggernaut", desc:"+20 HP, +10% armour"}, {id:"grand", name:"Grand Marauder", desc:"+10% dmg, +10% range"},
+  ],
 };
 const SPIRIT_GEMS = {
   warrior: { name:"Combat Frenzy", desc:"On kill: +1 Frenzy charge, +5% dmg while frenzy" },
@@ -187,6 +201,7 @@ const SPIRIT_GEMS = {
   monk: { name:"Martial Flow", desc:"Melee hits grant a charge" },
   templar: { name:"Holy Wrath", desc:"+15% light damage" },
   duelist: { name:"Weapon Mastery", desc:"+10% block, +5% damage" },
+  marauder: { name:"Blood Rage", desc:"+15% damage below half HP, +1 charge on kill" },
 };
 const SKILLS = {
   lightning: { name:"Lightning Spear", kind:"skill", desc:"Child: chains lightning, shocks", dmg:10, color:"#ffd166" },

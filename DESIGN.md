@@ -392,5 +392,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   row above the stash: Normal / Magic / Rare / All ≤ Rare /
   All incl. Unique (confirm), all using the shared
   `SALVAGE_GOLD` table (4/8/15/30). Single salvage reuses it too.
-- ⏳ **Next:** 12th class (Marauder), stash tabs.
+- ✅ **Round 23 — 12th class:** Marauder — Heavy Slam / Seismic Slam,
+  Berserker / Juggernaut / Warchief (canonical heavy/brute set;
+  PoE2DB lists Marauder as a class alongside Warrior's Titan nodes),
+  12-node tree, Blood Rage spirit gem. Roster now 12.
+- ⏳ **Next:** stash tabs.
 - ⏳ **Then:** endgame maps (wave 50+ named bosses).
