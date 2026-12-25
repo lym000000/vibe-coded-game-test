@@ -339,5 +339,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 9 — minimised HUD:** link bar folded into the single
   compact corner bar (wave/HP/Mana/XP + skill icons + BURST + link
   chips). One chrome row above the field, ≥80% play area clear.
-- ⏳ **Next:** second ascendancy paths, 4th class (Mercenary).
-- ⏳ **Then:** elite wave modifiers (fast/armoured/resist packs).
+- ✅ **Round 10 — 4th class + second paths:** Mercenary (Explosive
+  Shot / Shield Wall Slam, Tactician ascendancy, 12-node tree).
+  Existing classes gain second paths: Warbringer, Pathfinder,
+  Chronomancer (3 extra nodes each, shown alongside primary).
+- ⏳ **Next:** elite wave modifiers (fast/armoured/resist packs).
+- ⏳ **Then:** 5th class (Witch), balance pass.

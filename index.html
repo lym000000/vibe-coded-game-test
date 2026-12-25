@@ -168,22 +168,37 @@ const CLASSES = {
   warrior: { name:"Warrior", base:"Sunder", secondary:"Shockwave Slam", secCd:3000, secMana:25, secDmg:24, secRadius:130, range:150, dmg:20, cd:900, hp:160, mana:80, speed:340, color:"#ff9a3c", spirit:"Bulwark: +armour, regen when unhit 3s", ascendancy:"Titan" },
   ranger:  { name:"Ranger",  base:"Lightning Arrow", secondary:"Voltaic Mark", secCd:2500, secMana:20, secDmg:32, secRadius:0, range:430, dmg:11, cd:520, hp:100, mana:120, speed:380, color:"#ffd166", spirit:"Swift Hunt: +chain range", ascendancy:"Deadeye" },
   sorceress:{ name:"Sorceress", base:"Fireball", secondary:"Ice Nova", secCd:2800, secMana:22, secDmg:15, secRadius:150, range:320, dmg:14, cd:680, hp:100, mana:140, speed:360, color:"#ff6ab8", spirit:"Storm Mantle: mana regen on kill", ascendancy:"Stormweaver" },
+  mercenary:{ name:"Mercenary", base:"Explosive Shot", secondary:"Shield Wall Slam", secCd:3200, secMana:24, secDmg:20, secRadius:120, range:360, dmg:12, cd:600, hp:120, mana:110, speed:370, color:"#7ac74f", spirit:"Tactician's Wall: +armour, dodge grants charge", ascendancy:"Tactician" },
 };
 const ASCENDANCY = {
   warrior: [
     {id:"earthbreaker", name:"Earthbreaker", desc:"35% chance a slam used yourself causes an Aftershock (extra shockwave)."},
     {id:"ancestral", name:"Ancestral Empowerment", desc:"Every 2nd cast is boosted ×1.5."},
     {id:"mountain", name:"Mountain Splitter", desc:"Every 3rd cast fires 3 extra aftershocks ahead and to each side."},
+    {id:"imploding", name:"Imploding Impacts (Warbringer)", desc:"Broken armour increases all damage taken."},
+    {id:"jade", name:"Jade Heritage (Warbringer)", desc:"Gain Jade stacks: +physical reduction."},
+    {id:"anvil", name:"Anvil's Weight (Warbringer)", desc:"Break armour equal to 10% of hit damage."},
   ],
   ranger: [
     {id:"munitions", name:"Endless Munitions", desc:"Skills fire an additional projectile."},
     {id:"proximity", name:"Projectile Proximity", desc:"Projectile damage grows 0%→20% with travel distance."},
     {id:"gathering", name:"Gathering Wind", desc:"Each chain jump grants a Power charge."},
+    {id:"relentless", name:"Relentless Pursuit (Pathfinder)", desc:"Speed unaffected by slows."},
+    {id:"toxicity", name:"Overwhelming Toxicity (Pathfinder)", desc:"Targets can be poisoned twice."},
+    {id:"sustainable", name:"Sustainable Practices (Pathfinder)", desc:"60% of evasion grants elemental damage."},
   ],
   sorceress: [
     {id:"gale", name:"Constant Gale", desc:"Hits build Arcane Surge stacks (+damage, decays slowly)."},
     {id:"force", name:"Force of Will", desc:"20% of damage taken from Mana before Life."},
     {id:"tempest", name:"Tempest Caller", desc:"Elemental Storm triggers on critical hits with spells."},
+    {id:"phased", name:"Phased Form (Chronomancer)", desc:"Take 30% less damage after being hit."},
+    {id:"nowagain", name:"Now and Again (Chronomancer)", desc:"Hits repeat once at 30%."},
+    {id:"timefreeze", name:"Time Freeze (Chronomancer)", desc:"Freeze nearby enemies on BURST."},
+  ],
+  mercenary: [
+    {id:"tactician", name:"Tactician", desc:"Shield Wall blocks 20% damage, +1 charge on dodge."},
+    {id:"galvanic", name:"Galvanic Shards", desc:"Hits shock, +10% lightning damage."},
+    {id:"grenadier", name:"Grenadier", desc:"Second skill explodes twice."},
   ],
 };
 const TREES = {
@@ -210,6 +225,14 @@ const TREES = {
     {id:"surge", name:"Arcane Surge", desc:"Surge stacks +1"}, {id:"guard", name:"Mana Shield", desc:"Damage from Mana first"},
     {id:"tempest", name:"Tempest", desc:"Children +15% chance to fire twice"}, {id:"frost", name:"Frost", desc:"Ice slows 20% more"},
     {id:"comet", name:"Comet", desc:"+20% splash damage"}, {id:"oracle", name:"Oracle", desc:"+10% dmg, +10% crit"},
+  ],
+  mercenary: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"tac", name:"Tactician", desc:"+15% range"}, {id:"wall", name:"Wall", desc:"Dodge cooldown -20%"},
+    {id:"dex", name:"Dexterity", desc:"+10 Dex (reqs)"}, {id:"galvanic", name:"Galvanic", desc:"+15% lightning damage"},
+    {id:"grenade", name:"Grenadier", desc:"Second skill +10% dmg"}, {id:"cross", name:"Crossbow", desc:"Cast speed +10%"},
+    {id:"ammo", name:"Ammo", desc:"Projectiles +1 pierce"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"fire", name:"Fire", desc:"Explosions +20% dmg"}, {id:"tac2", name:"Master Tactician", desc:"+10% dmg, +10% range"},
   ],
 };
 const SKILLS = {
