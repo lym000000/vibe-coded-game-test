@@ -375,5 +375,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 19 — 9th class (reference-first):** Monk — Flurry Strike /
   Fists of Heaven, Martial Artist / Invoker / Acolyte of Chayula
   (PoE2DB), 12-node tree, Martial Flow spirit gem. Roster now 9.
-- ⏳ **Next:** 10th class (Templar), full roster complete.
-- ⏳ **Then:** final balance + release polish.
+- ✅ **Round 20 — 10th class (reference-first):** Templar — Holy Bolt /
+  Radiant Nova, Invoker / Acolyte of Chayula / Marauder (PoE2DB),
+  12-node tree, Holy Wrath spirit gem. Full 10-class roster done.
+- ⏳ **Next:** final balance + release polish.
+- ⏳ **Then:** v1.0 tag.
