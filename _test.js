@@ -138,5 +138,7 @@ vm.runInContext(`
   G.enemies = [{ x: 160, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" }];
   onHit({ dmg: 10, skill: "fire", vx: 0, x: 100, y: 100 }, { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" });
   if (G.enemies[0].hp > 95) throw new Error('fused splash missing');
+  // low-HP warning renders without error
+  G.hp = Math.floor(G.maxHp * 0.2); draw();
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

@@ -510,4 +510,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   instead of 60 / 40%.
 - ✅ **v1.8** — ailment visibility + fusion payoff. Tagged
   **v1.8**.
+- ✅ **Round 51 — low-HP warning:** below 30% HP, a red
+  translucent overlay and “⚠ LOW HP” text at the top of the
+  field.
 - ⏳ **Next:** post-v1.8 polish only if requested.

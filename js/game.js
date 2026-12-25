@@ -732,6 +732,7 @@ function draw(){
     ctx.beginPath(); ctx.moveTo(p.x, p.y-14); ctx.lineTo(G.mouse.x, G.mouse.y); ctx.stroke();
   }
   if (G.burstUntil > performance.now()){ ctx.fillStyle = "rgba(255,209,102,.15)"; ctx.fillRect(0,0,W,H); }
+  if (G.hp < G.maxHp * 0.3){ ctx.fillStyle = "rgba(255,56,96,.12)"; ctx.fillRect(0,0,W,H); ctx.fillStyle = "#ff3860"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("⚠ LOW HP", W/2, 32); }
   ctx.fillStyle = "#93a7cf"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
   ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " Ã‚Â· Ã¢Å¡Â¡" + G.waveMod : ""} Ã‚Â· ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} Ã‚Â· HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, H-100);
 }
