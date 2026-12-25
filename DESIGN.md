@@ -329,5 +329,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 6 — orb effects:** per-item orb row in the inventory
   drawer: Chaos rerolls bonus values, Exalted adds a second affix
   (+HP / +Mana / +% dmg), Divine rerolls all values (0.9–1.3×).
+- ✅ **Round 7 — Fork + Faster Casting:** two new supports in the pool:
+  Fork splits each child into a second angled projectile (0.8× dmg),
+  Faster Casting cuts base cast cooldown by 20% while linked.
 - ⏳ **Next:** minimised HUD, balance pass (XP / wave scaling).
-- ⏳ **Then:** Fork support (split children), Faster Casting support.
+- ⏳ **Then:** Added Fire / Added Cold / Added Lightning supports.

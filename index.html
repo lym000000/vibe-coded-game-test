@@ -221,6 +221,8 @@ const SUPPORTS = {
   chain:     { name:"Chain", kind:"support", desc:"Children chain to a second target" },
   multishot: { name:"Multishot", kind:"support", desc:"Children split into 2" },
   pierce:    { name:"Pierce", kind:"support", desc:"Children pierce 1 enemy" },
+  fork:      { name:"Fork", kind:"support", desc:"Children split into 2 angled projectiles" },
+  faster:    { name:"Faster Casting", kind:"support", desc:"Base cast speed +20%" },
 };
 const ENEMIES = {
   goblin: { name:"Goblin", hp:22, speed:95, dmg:6, xp:12, color:"#ff5c5c", r:13 },
@@ -483,9 +485,15 @@ function fireChild(skillId, fromEnemy){
   if (!t) return;
   const mult = G.links.some(l=>l.kind==="support"&&l.id==="multishot") ? 2 : 1;
   const hasChain = G.links.some(l=>l.kind==="support"&&l.id==="chain");
+  const forked = G.links.some(l=>l.kind==="support"&&l.id==="fork");
   for (let i=0;i<mult;i++){
     G.projectiles.push({ x: fromEnemy.x, y: fromEnemy.y, target: t, skill: skillId, dmg: SKILLS[skillId].dmg * G.derived.dmgMul,
-      speed: 620, pierce: G.links.some(l=>l.kind==="support"&&l.id==="pierce")?1:0, hitSet:new Set(), fromHit:true, chain: hasChain });
+      speed: 620, pierce: G.links.some(l=>l.kind==="support"&&l.id==="pierce")?1:0, hitSet:new Set(), fromHit:true, chain: hasChain, fork: forked });
+    if (forked){
+      const t2 = nearestEnemy(fromEnemy.x, fromEnemy.y, 320, [fromEnemy, t]);
+      if (t2) G.projectiles.push({ x: fromEnemy.x, y: fromEnemy.y, target: t2, skill: skillId, dmg: SKILLS[skillId].dmg * G.derived.dmgMul * 0.8,
+        speed: 620, pierce: 0, hitSet:new Set(), fromHit:true, chain: hasChain, fork: true });
+    }
   }
   if (G.char.ascendancy === "gathering") G.charges = Math.min(10, G.charges + 1);
 }
@@ -684,7 +692,7 @@ function update(dt){
   if (G.secTimer > 0) G.secTimer -= dt;
   // cast
   G.castTimer -= dt*1000;
-  if (G.castTimer <= 0){ cast(); G.castTimer = G.cls.cd * (G.derived.castMul||1) * (performance.now() < G.burstUntil ? 0.6 : 1); }
+  if (G.castTimer <= 0){ cast(); G.castTimer = G.cls.cd * (G.derived.castMul||1) * (G.links.some(l=>l.kind==="support"&&l.id==="faster") ? 0.8 : 1) * (performance.now() < G.burstUntil ? 0.6 : 1); }
   // spawn
   if (G.waveActive && G.spawnLeft > 0){
     G.spawnTimer -= dt;
