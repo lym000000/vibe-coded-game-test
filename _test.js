@@ -188,5 +188,9 @@ vm.runInContext(`
   G.wave = 35; G.spawnLeft = 24; let revenant = null;
   for (let i = 0; i < 120 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; }
   if (!revenant) throw new Error('revenant spawn missing');
+  // abyssal unlocks at wave 40
+  G.wave = 40; G.spawnLeft = 24; let abyssal = null;
+  for (let i = 0; i < 200 && !abyssal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "abyssal") abyssal = e; }
+  if (!abyssal) throw new Error('abyssal spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
