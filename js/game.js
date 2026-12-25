@@ -207,6 +207,7 @@ function onHit(proj, e){
   if (G.char.ascendancy === "acolyte") dmg += 3; // Acolyte of Chayula: chaos damage
   if (G.char.ascendancy === "berserker" && G.hp < G.maxHp / 2) dmg *= 1.3; // Berserker: rage below half HP
   if (G.char.ascendancy === "kill" && e.hp >= e.maxHp) dmg *= 1.25; // In for the Kill: open weakness
+  if ((G.streak || 0) >= 20) dmg *= 1.1; // ×20 streak: +10% damage
   if (G.derived.poison) dmg += 2; // Poison node
   if (G.derived.lunar) e.slowUntil = performance.now() + 2000; // Lunar node
   if (G.derived.forged && G.hp < G.maxHp / 2) dmg *= 1.15; // Forged node

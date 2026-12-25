@@ -545,4 +545,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 66 — streak capstone:** at ×50 streak, full heal
   and charges refilled to 10 (BURST ready).
 - ✅ **v2.6** — ×50 streak capstone. Tagged **v2.6**.
+- ✅ **Round 68 — streak damage:** at ×20 streak, hits deal
+  +10% damage.
 - ⏳ **Next:** post-v2.6 polish only if requested.
