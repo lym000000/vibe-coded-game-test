@@ -591,4 +591,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 92 — docs refresh:** README enemy list now covers
   all ten types with unlock waves; title bumped to v3.8.
 - ✅ **v3.9** — docs refresh (ten enemy types). Tagged **v3.9**.
+- ✅ **Round 94 — streak capstone V:** at ×300 streak,
+  full heal, charges refilled to 10, +300 score.
 - ⏳ **Next:** post-v3.9 polish only if requested.
