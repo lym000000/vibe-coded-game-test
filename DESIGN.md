@@ -551,4 +551,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 70 — 7th enemy type:** Spectre — fast high-XP
   flyer (speed 80, 130 XP, ice resist), unlocks at wave 30
   in a distinct roll band.
-- ⏳ **Next:** post-v2.7 polish only if requested.
+- ✅ **v2.8** — seven enemy types. Tagged **v2.8**.
+- ⏳ **Next:** post-v2.8 polish only if requested.
