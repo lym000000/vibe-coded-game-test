@@ -147,6 +147,8 @@ function onHit(proj, e){
   if (G.links.some(l=>l.kind==="support"&&l.id==="addedFire")){ dmg += 6; e.ignite = Math.max(e.ignite||0, 4); }
   if (G.links.some(l=>l.kind==="support"&&l.id==="addedCold")){ dmg += 6; e.slowUntil = performance.now() + 1500; }
   if (G.links.some(l=>l.kind==="support"&&l.id==="addedLightning")){ dmg += 6; e.shock = Math.min(10, e.shock + 2); }
+  if (G.links.some(l=>l.kind==="support"&&l.id==="tectonic")){ G.particles.push({ x: e.x, y: e.y, life: 1, r: 18, color: "#ff9a3c" }); dmg += 4; }
+  if (G.links.some(l=>l.kind==="support"&&l.id==="profusion")) G.charges = Math.min(10, G.charges + 1);
   damage(e, dmg);
   if (proj.skill === "fire") splash(e, dmg*0.4);
   // children fire from the hit point, in link order

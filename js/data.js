@@ -144,6 +144,8 @@ const SUPPORTS = {
   pierce:    { name:"Pierce", kind:"support", desc:"Children pierce 1 enemy" },
   fork:      { name:"Fork", kind:"support", desc:"Children split into 2 angled projectiles" },
   faster:    { name:"Faster Casting", kind:"support", desc:"Base cast speed +20%" },
+  tectonic:  { name:"Tectonic Ground", kind:"support", desc:"Hits leave a lingering ground patch (+dmg)" },
+  profusion: { name:"Charge Profusion", kind:"support", desc:"+1 charge on hit" },
   addedFire: { name:"Added Fire", kind:"support", desc:"+6 fire damage, ignites" },
   addedCold: { name:"Added Cold", kind:"support", desc:"+6 cold damage, slows" },
   addedLightning: { name:"Added Lightning", kind:"support", desc:"+6 lightning damage, shocks" },
