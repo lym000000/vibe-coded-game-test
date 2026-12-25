@@ -363,5 +363,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 16 — save + sound:** hub Export/Import buttons
   (JSON download / file picker, validated on import). Sound pack:
   level-up fanfare (3-note), wave-clear fanfare, low boss warning.
-- ⏳ **Next:** 8th class (Druid), daily seed runs.
-- ⏳ **Then:** 9th class (Monk), stats sheet.
+- ✅ **Round 17 — 8th class + daily seed:** Druid (Lunar Assault /
+  Frost Wolf second, Oracle / Shaman / Wolf, 12-node tree). Daily
+  Run button seeds wave modifiers from today's date (same modifiers
+  for everyone, same day).
+- ⏳ **Next:** 9th class (Monk), stats sheet.
+- ⏳ **Then:** 10th class (Templar), full roster complete.

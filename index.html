@@ -177,6 +177,7 @@ const CLASSES = {
   witch:    { name:"Witch", base:"Chaos Bolt", secondary:"Hex Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:340, dmg:12, cd:620, hp:95, mana:150, speed:360, color:"#c26bff", spirit:"Hexweaver: cursed enemies take +15% damage", ascendancy:"Infernalist" },
   huntress: { name:"Huntress", base:"Wyvern Rend", secondary:"Frost Wolf", secCd:3100, secMana:23, secDmg:19, secRadius:130, range:350, dmg:12, cd:600, hp:110, mana:120, speed:380, color:"#9fd6ff", spirit:"Predator: crits grant charge, +10% move", ascendancy:"Amazon" },
   shadow:   { name:"Shadow", base:"Flash Step Strike", secondary:"Shadow Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:330, dmg:13, cd:580, hp:95, mana:130, speed:400, color:"#b388ff", spirit:"Shadow Veil: dodge grants stealth burst", ascendancy:"Assassin" },
+  druid:    { name:"Druid", base:"Lunar Assault", secondary:"Wild Pack", secCd:3000, secMana:23, secDmg:17, secRadius:130, range:330, dmg:12, cd:600, hp:110, mana:130, speed:370, color:"#5fd68a", spirit:"Nature's Wrath: shapeshift, +10% cold damage", ascendancy:"Oracle" },
 };
 const ASCENDANCY = {
   warrior: [
@@ -222,6 +223,11 @@ const ASCENDANCY = {
     {id:"assassin", name:"Assassin", desc:"Crits grant Power charges."},
     {id:"infiltrator", name:"Infiltrator", desc:"Dodge grants stealth: next hit crits."},
     {id:"monk", name:"Martial Artist", desc:"Melee hits +15% damage."},
+  ],
+  druid: [
+    {id:"oracle", name:"Oracle", desc:"Reveal weaknesses: +25% dmg vs full-HP enemies."},
+    {id:"shaman", name:"Shaman", desc:"Totems grant +1 charge on kill."},
+    {id:"wolf", name:"Lunar Wolf", desc:"Wolf form: +15% speed, +10% cold."},
   ],
 };
 const TREES = {
@@ -280,6 +286,14 @@ const TREES = {
     {id:"flash", name:"Flash Step", desc:"Second skill +15% dmg"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
     {id:"poison", name:"Poison", desc:"Hits poison enemies"}, {id:"veil", name:"Veil", desc:"+10% dodge speed"},
     {id:"assassin", name:"Assassin", desc:"+10% crit, +10% dmg"}, {id:"shadow2", name:"Grand Shadow", desc:"+10% dmg, +10% range"},
+  ],
+  druid: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"int", name:"Intelligence", desc:"+10 Int (reqs)"}, {id:"str", name:"Strength", desc:"+10 Str (reqs)"},
+    {id:"nature", name:"Nature", desc:"+15% cold damage"}, {id:"shapeshift", name:"Shapeshift", desc:"Second skill +15% dmg"},
+    {id:"wolf", name:"Wolf", desc:"Dodge cooldown -20%"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
+    {id:"totem", name:"Totem", desc:"+1 charge on kill"}, {id:"lunar", name:"Lunar", desc:"Hits freeze enemies"},
+    {id:"wild", name:"Wild", desc:"+10% crit"}, {id:"druid", name:"Grand Druid", desc:"+10% dmg, +10% range"},
   ],
 };
 const SKILLS = {
@@ -400,9 +414,11 @@ function showCharPanel(i){
     <p class="sub" style="text-align:left">Ascendancy: ${currentChar.ascendancy ? (ASCENDANCY[currentChar.class].find(a=>a.id===currentChar.ascendancy)||{}).name : "none (unlocks at Lv 5)"} · Best wave: ${currentChar.bestWave||0} · Passive points: ${currentChar.passivePoints}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn primary" id="startRun">▶ Start run</button>
+      <button class="btn" id="dailyRun">📅 Daily run</button>
       <button class="btn" id="openTree">Passive tree</button>
       <button class="btn danger" id="delChar">Delete</button>
     </div>`;
+  $("dailyRun").onclick = () => startRun(currentChar, true);
   $("startRun").onclick = () => startRun(currentChar);
   $("openTree").onclick = () => openTree(currentChar);
   $("delChar").onclick = () => { if (confirm("Delete "+currentChar.name+"?")) { save.characters.splice(i,1); saveSave(save); hubSlot=-1; renderHub(); } };
@@ -461,7 +477,8 @@ function derived(ch){
   if (has("end")) d.endurance = true;
   return d;
 }
-function startRun(ch){
+function dailySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
+function startRun(ch, daily){
   normalizeChar(ch);
   currentChar = ch;
   const cls = CLASSES[ch.class], d = derived(ch);
@@ -473,7 +490,7 @@ function startRun(ch){
     wave: 1, spawnLeft: 0, spawnTimer: 0, waveActive: false, waveDone: false,
     hp: d.hp, maxHp: d.hp, mana: cls.mana + (d.maxManaBonus||0), maxMana: cls.mana + (d.maxManaBonus||0), charges: 0, burstUntil: 0,
     links: [], fused: false, castTimer: 0, secTimer: 0, castCount: 0, score: 0, kills: 0,
-    runXp: 0, paused: false, over: false,
+    runXp: 0, paused: false, over: false, seed: daily ? dailySeed() : Math.floor(Math.random()*999999),
   };
   hubEl.classList.add("hidden"); createEl.classList.add("hidden"); treeEl.classList.add("hidden");
   gameArea.classList.remove("hidden");
@@ -487,7 +504,10 @@ function nextWave(){
   const n = G.wave;
   G.spawnLeft = Math.min(32, 4 + n*2); G.spawnTimer = 0.4; G.waveActive = true; G.waveDone = false;
   if (n % 10 === 0) G.spawnLeft += 1; // boss counts as one spawn
-  G.waveMod = n % 5 === 0 ? ["Fast", "Armoured", "Fire Resist", "Cold Resist", "Lightning Resist"][Math.floor(Math.random()*5)] : null;
+  if (n % 5 === 0){
+    let s = (G.seed || 1) + n * 7919; s = (s * 1103515245 + 12345) >>> 0;
+    G.waveMod = ["Fast", "Armoured", "Fire Resist", "Cold Resist", "Lightning Resist"][s % 5];
+  } else G.waveMod = null;
   $("waveHud").textContent = String(n) + (G.waveMod ? " ⚡" + G.waveMod : "");
 }
 function spawnEnemy(){
