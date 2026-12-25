@@ -571,4 +571,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (HP 120, speed 55, dmg 18, 180 XP, lightning resist),
   unlocks at wave 40.
 - ✅ **v3.3** — nine enemy types. Tagged **v3.3**.
+- ✅ **Round 82 — hub best streak:** slot meta now shows
+  Best streak ×N alongside best wave.
 - ⏳ **Next:** post-v3.3 polish only if requested.

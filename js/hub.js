@@ -36,7 +36,7 @@ function renderSlots(){
     const c = save.characters[i];
     const b = document.createElement("button"); b.className = "card slot" + (c ? "" : " empty");
     if (c){
-      b.innerHTML = `<b>${escapeHtml(c.name)}</b><span class="cls">${CLASSES[c.class].name} · Lv ${c.level}</span><span class="meta">${c.ascendancy ? CLASSES[c.class].ascendancy+" — "+(ASCENDANCY[c.class].find(a=>a.id===c.ascendancy)||{}).name : "No ascendancy"} · Best wave ${c.bestWave||0}</span><span class="meta">Passive pts ${c.passivePoints} · Gold ${c.gold||0}</span>`;
+      b.innerHTML = `<b>${escapeHtml(c.name)}</b><span class="cls">${CLASSES[c.class].name} · Lv ${c.level}</span><span class="meta">${c.ascendancy ? CLASSES[c.class].ascendancy+" — "+(ASCENDANCY[c.class].find(a=>a.id===c.ascendancy)||{}).name : "No ascendancy"} · Best wave ${c.bestWave||0} · Best streak ×${c.bestStreak||0}</span><span class="meta">Passive pts ${c.passivePoints} · Gold ${c.gold||0}</span>`;
       b.onclick = () => openChar(i);
     } else {
       b.innerHTML = `<b>+ Empty slot ${i+1}</b><span class="meta">Create a new character</span>`;
