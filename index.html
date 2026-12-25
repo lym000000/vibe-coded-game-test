@@ -52,7 +52,7 @@ canvas{display:block;width:100%;height:auto;border-radius:16px;border:1px solid 
 kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;font-size:.85em}
 .tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;width:100%}
 @media(pointer:coarse){#touchControls{display:flex!important}#touchControls .btn{padding:14px 20px;font-size:1.1rem}}
-@media(max-width:720px){.slots{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.slots{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}#panelsGrid{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -98,13 +98,14 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
   <!-- GAME -->
   <div id="gameArea" class="hidden" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">
     <div class="compactHud card" style="width:100%;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 12px">
-      <span style="font-weight:700">🌊 Wave <span id="waveHud" class="accent">1</span> · <span id="charHud">—</span></span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a8a,#c81e3a);border:2px solid #5a1020"></span><span style="font-weight:700">🌊 Wave <span id="waveHud" class="accent">1</span> · <span id="charHud">—</span></span>
       <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:160px;max-width:420px"><span style="font-size:.8em">❤ HP</span><span class="bar hp" style="flex:1"><i id="hpBar"></i></span></span>
       <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:140px;max-width:340px"><span style="font-size:.8em">✦ Mana</span><span class="bar mana" style="flex:1"><i id="manaBar"></i></span><span id="manaHud" style="font-size:.85em">100</span></span>
       <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:120px;max-width:260px"><span style="font-size:.8em">XP</span><span class="bar" style="flex:1"><i id="xpBar"></i></span></span>
       <span id="secHud" style="font-size:.85em">⚡ 2: —</span>
       <span style="font-weight:700;color:var(--gold)" id="chargeHud">0 / 10</span>
       <button id="burstBtn" class="btn primary" style="padding:6px 14px">💥 BURST</button>
+      <span style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7ab8ff,#2563eb);border:2px solid #122a5a"></span>
       <span id="linkBar" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:.72rem"></span>
     </div>
     <div class="shell">
@@ -127,18 +128,15 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
       <div id="pauseOverlay" class="overlay hidden">
         <h2>PAUSED</h2><button id="resumeBtn" class="btn primary">Resume</button>
       </div>
-      <div id="invOverlay" class="overlay hidden" style="align-items:stretch;overflow-y:auto;max-height:100%">
+      <div id="panelsOverlay" class="overlay hidden" style="align-items:stretch;overflow-y:auto;max-height:100%">
         <div style="position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:rgba(5,8,22,.95);padding:10px 4px;z-index:2">
-          <h2 style="margin:0">🎒 Inventory</h2>
-          <button id="closeInv" class="btn primary">✕ Close</button>
+          <h2 style="margin:0">⚔ Skills &nbsp;·&nbsp; 🎒 Inventory</h2>
+          <button id="closePanels" class="btn primary">✕ Close</button>
         </div>
-        <div id="invList" style="display:flex;flex-direction:column;gap:8px"></div>
-      </div>
-      <div id="linkOverlay" class="overlay hidden" style="align-items:stretch;overflow:auto">
-        <h2 style="text-align:center">🔗 Gem Links</h2>
-        <p style="text-align:center;color:var(--muted)">Click to add/remove. Max 3 links. Children fire from the hit point, in order.</p>
-        <div id="linkPool" style="display:flex;flex-direction:column;gap:8px"></div>
-        <button id="closeLink" class="btn primary" style="align-self:center">Close</button>
+        <div id="panelsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+          <section id="skillsPanel" class="card" style="padding:12px"></section>
+          <section id="invPanel" class="card" style="padding:12px"></section>
+        </div>
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
@@ -716,8 +714,18 @@ function updateLinkBar(){
   bar.innerHTML = html;
 }
 function renderInventory(){
-  const list = $("invList"); list.innerHTML = "";
+  const list = $("invPanel"); list.innerHTML = "";
   const ch = G.char;
+  list.innerHTML = `<h3 style="margin-top:0">🎒 Inventory</h3><p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Equipment grid · Stash below · Gold ${ch.gold||0}</p>`;
+  // Equipment grid (PoE2-style slots)
+  const grid = document.createElement("div"); grid.style.cssText = "display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px";
+  for (const slot of SLOTS){
+    const it = ch.equipped[slot];
+    const cell = document.createElement("div"); cell.style.cssText = `border:1px solid ${it ? RARITY[it.rarity].color : "var(--line)"};border-radius:8px;padding:8px 4px;text-align:center;background:${it ? "#101c3d" : "transparent"};font-size:.75rem`;
+    cell.innerHTML = it ? `<b style="color:${RARITY[it.rarity].color}">${it.slot}</b><br><small>${escapeHtml(it.name)}</small>` : `${slot}<br><small style="color:var(--muted)">empty</small>`;
+    grid.appendChild(cell);
+  }
+  list.appendChild(grid);
   // Bench header: orbs + gamble
   const bench = document.createElement("div"); bench.className = "card";
   bench.innerHTML = `<b style="color:var(--gold)">⚒ Bench</b> <small>Chaos ${ch.orbs.chaos||0} · Exalted ${ch.orbs.exalted||0} · Divine ${ch.orbs.divine||0} · Gold ${ch.gold||0}</small>`;
@@ -772,10 +780,14 @@ function renderInventory(){
     list.appendChild(d);
   }
 }
-function openInventory(){ if (!G || state !== "running") return; state = "inv"; cancelAnimationFrame(raf); renderInventory(); $("invOverlay").classList.remove("hidden"); }
-function closeInventory(){ if (state !== "inv") return; $("invOverlay").classList.add("hidden"); state = "running"; lastT = performance.now(); raf = requestAnimationFrame(loop); }
+function openInventory(){ openPanels(); }
+function closeInventory(){ closePanels(); }
 function renderLinkPool(){
-  const pool = $("linkPool"); pool.innerHTML = "";
+  const pool = $("skillsPanel"); pool.innerHTML = "";
+  pool.innerHTML = `<h3 style="margin-top:0">⚔ Skills</h3><p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5 sockets · click to link / unlink</p>`;
+  const baseRow = document.createElement("div"); baseRow.className = "card pick";
+  baseRow.innerHTML = `<b>${G.cls.base}</b> <small>base · Lv ${G.char.level}</small><br><small>${G.cls.secondary} (skill 2)</small>`;
+  pool.appendChild(baseRow);
   const all = [...Object.entries(SKILLS).map(([id,s]) => ({id, ...s, kind:"skill"})),
                ...Object.entries(SUPPORTS).map(([id,s]) => ({id, ...s, kind:"support"}))];
   for (const g of all){
@@ -787,8 +799,8 @@ function renderLinkPool(){
     pool.appendChild(d);
   }
 }
-function openLinks(){ if (!G || state !== "running") return; state = "links"; cancelAnimationFrame(raf); renderLinkPool(); $("linkOverlay").classList.remove("hidden"); }
-function closeLinks(){ if (state !== "links") return; $("linkOverlay").classList.add("hidden"); state = "running"; lastT = performance.now(); raf = requestAnimationFrame(loop); }
+function openPanels(){ if (!G || state !== "running") return; state = "panels"; cancelAnimationFrame(raf); renderLinkPool(); renderInventory(); $("panelsOverlay").classList.remove("hidden"); }
+function closePanels(){ if (state !== "panels") return; $("panelsOverlay").classList.add("hidden"); state = "running"; lastT = performance.now(); raf = requestAnimationFrame(loop); }
 function loop(t){
   if (!G || state !== "running") return;
   const dt = Math.min(0.05, (t - lastT)/1000); lastT = t;
@@ -981,7 +993,7 @@ addEventListener("keydown", e => {
   if (k === "b" && G && state === "running") activateBurst();
   if ((k === "2" || k === "q") && G && state === "running") useSecondary();
   if (k === "i" && G && state === "running") openInventory();
-  if (k === "l" && G && state === "running") openLinks();
+  if (k === "l" && G && state === "running") openPanels();
 });
 addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
 canvas.addEventListener("pointerdown", e => {
@@ -1019,10 +1031,9 @@ $("quitBtn").onclick = () => { cancelAnimationFrame(raf); if (G && !G.over) endR
 $("againBtn").onclick = () => startRun(G.char);
 $("hubBtn").onclick = () => { cancelAnimationFrame(raf); renderHub(); };
 $("burstBtn").onclick = activateBurst;
-$("invBtn").onclick = openInventory;
-$("closeInv").onclick = closeInventory;
-$("linkBtn").onclick = openLinks;
-$("closeLink").onclick = closeLinks;
+$("invBtn").onclick = openPanels;
+$("linkBtn").onclick = openPanels;
+$("closePanels").onclick = closePanels;
 $("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
 function touchHold(el, key){ el.addEventListener("pointerdown", e => { e.preventDefault(); keys.add(key); }); el.addEventListener("pointerup", () => keys.delete(key)); el.addEventListener("pointerleave", () => keys.delete(key)); }
 touchHold($("tLeft"), "arrowleft"); touchHold($("tRight"), "arrowright");
