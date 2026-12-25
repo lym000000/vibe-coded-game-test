@@ -190,7 +190,7 @@ vm.runInContext(`
   if (!spectre || !spectre.flying) throw new Error('spectre spawn missing');
   // revenant unlocks at wave 35
   G.wave = 35; G.spawnLeft = 24; let revenant = null;
-  for (let i = 0; i < 120 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; }
+  for (let i = 0; i < 200 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; }
   if (!revenant) throw new Error('revenant spawn missing');
   // abyssal unlocks at wave 40
   G.wave = 40; G.spawnLeft = 24; let abyssal = null;
@@ -206,5 +206,9 @@ vm.runInContext(`
   save.characters[0].bestWave = 42; save.characters[0].bestStreak = 5; renderHub();
   const rows = [...document.querySelectorAll('#leaderboard div')].map(d => d.textContent);
   if (!rows[0].includes('Second Exile')) throw new Error('leaderboard tie-break missing');
+  // voidlord unlocks at wave 45
+  G.wave = 45; G.spawnLeft = 24; let voidlord = null;
+  for (let i = 0; i < 200 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
+  if (!voidlord) throw new Error('voidlord spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

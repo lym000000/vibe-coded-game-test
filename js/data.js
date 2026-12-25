@@ -231,6 +231,7 @@ const ENEMIES = {
   spectre:{ name:"Spectre", hp:60, speed:80, dmg:13, xp:130, color:"#b388ff", r:13, flying:true, resist:"ice" },
   revenant:{ name:"Revenant", hp:70, speed:70, dmg:15, xp:150, color:"#c26bff", r:15, resist:"lightning" },
   abyssal: { name:"Abyssal", hp:120, speed:55, dmg:18, xp:180, color:"#ff3860", r:18, resist:"lightning" },
+  voidlord:{ name:"Voidlord", hp:150, speed:50, dmg:20, xp:200, color:"#e8e2d0", r:19, resist:"fire" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

@@ -584,4 +584,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 88 — streak capstone IV:** at ×150 streak,
   +150 score.
 - ✅ **v3.7** — ×150 streak score. Tagged **v3.7**.
+- ✅ **Round 80 — 10th enemy type:** Voidlord — endgame
+  wall (HP 150, speed 50, dmg 20, 200 XP, fire resist),
+  unlocks at wave 45.
 - ⏳ **Next:** post-v3.7 polish only if requested.
