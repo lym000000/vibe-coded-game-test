@@ -133,6 +133,16 @@ const TREES = {
     {id:"wild", name:"Wild", desc:"+10% crit"}, {id:"druid", name:"Grand Druid", desc:"+10% dmg, +10% range"},
   ],
 };
+const SPIRIT_GEMS = {
+  warrior: { name:"Combat Frenzy", desc:"On kill: +1 Frenzy charge, +5% dmg while frenzy" },
+  ranger: { name:"Projected Mirage", desc:"Dodge-roll triggers a Mirage that fires linked children" },
+  sorceress: { name:"Arcane Parry", desc:"20% of damage taken from Mana before Life" },
+  mercenary: { name:"War Banner", desc:"+10% damage, +1 charge on dodge" },
+  witch: { name:"Herald of Blood", desc:"Kills explode for 10 dmg in radius" },
+  huntress: { name:"Rhoa Mount", desc:"+10% speed, dodge cooldown -20%" },
+  shadow: { name:"Ghost Dance", desc:"Dodge grants stealth: next hit crits" },
+  druid: { name:"Trinity", desc:"+10% cold damage, +1 charge on kill" },
+};
 const SKILLS = {
   lightning: { name:"Lightning Spear", kind:"skill", desc:"Child: chains lightning, shocks", dmg:10, color:"#ffd166" },
   ice:       { name:"Ice Nova", kind:"skill", desc:"Child: ring, freezes / slows", dmg:9, color:"#6ab8ff" },

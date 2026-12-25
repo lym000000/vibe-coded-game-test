@@ -377,7 +377,7 @@ function renderLinkPool(){
       <div class="card" style="padding:8px 4px"><small>CHAOS</small><br><b>${res.chaos}%</b></div>
     </div>
     <h3 style="margin:10px 0">SKILLS</h3>
-    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5</p>`;html += `<div class="card pick"><b>${G.cls.base}</b> <small>Lv ${G.char.level} Â· DPS ~${Math.round(G.cls.dmg * G.derived.dmgMul * 10)}</small><br><small>${G.cls.secondary} (skill 2)</small><br><span style="margin-top:6px;display:block">${sockets}</span></div>`;
+    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5</p>`;html += `<div class="card pick"><b>${G.cls.base}</b> <small>Lv ${G.char.level} Â· DPS ~${Math.round(G.cls.dmg * G.derived.dmgMul * 10)}</small><br><small>${G.cls.secondary} (skill 2)</small><br><small style="color:var(--gold)">Spirit Gem: ${SPIRIT_GEMS[G.char.class].name} - ${SPIRIT_GEMS[G.char.class].desc}</small><br><span style="margin-top:6px;display:block">${sockets}</span></div>`;
   html += `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">`;
   const all = [...Object.entries(SKILLS).map(([id,s]) => ({id, ...s, kind:"skill"})),
                ...Object.entries(SUPPORTS).map(([id,s]) => ({id, ...s, kind:"support"}))];
@@ -461,7 +461,9 @@ function update(dt){
     }
     if (d < e.r + 16){
       if (performance.now() >= p.dodgeUntil){
-        G.hp -= e.dmg; e.y = Math.max(30, e.y - 30);
+        if (G.char.class === "sorceress" && G.mana >= e.dmg * 0.2){ G.mana -= e.dmg * 0.2; }
+        else G.hp -= e.dmg;
+        e.y = Math.max(30, e.y - 30);
         if (G.hp <= 0) endRun();
       }
     }
@@ -628,6 +630,8 @@ function dodge(){
   const p = G.player, now = performance.now();
   if (now < p.lastDodge + 900 * (G.derived.dodgeCd||1)) return;
   p.lastDodge = now; p.dodgeUntil = now + 600;
+  if (G.char.class === "ranger") G.particles.push({ x: p.x, y: p.y, life: 1, r: 20, color: "#ffd166" }); // Projected Mirage
+  if (G.char.class === "mercenary") G.charges = Math.min(10, G.charges + 1);
   p.tx = Math.max(24, Math.min(W-24, p.x + (keys.has("arrowleft")||keys.has("a") ? -180 : keys.has("arrowright")||keys.has("d") ? 180 : 120)));
   beep(660, 0.06);
 }

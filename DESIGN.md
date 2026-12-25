@@ -367,5 +367,10 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Frost Wolf second, Oracle / Shaman / Wolf, 12-node tree). Daily
   Run button seeds wave modifiers from today's date (same modifiers
   for everyone, same day).
+- ✅ **Round 18 — spirit gems (reference-first):** pulled PoE2DB
+  Spirit_Gems list (Projected Mirage, Combat Frenzy, Arcane Parry,
+  War Banner, Herald of Blood, Trinity…); one class spirit gem each
+  with a real passive (dodge mirage, mana absorb, charge on dodge…).
+  Shown on the Skills panel base row.
 - ⏳ **Next:** 9th class (Monk), stats sheet.
 - ⏳ **Then:** 10th class (Templar), full roster complete.
