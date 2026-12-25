@@ -570,4 +570,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 80 — 9th enemy type:** Abyssal — endgame bruiser
   (HP 120, speed 55, dmg 18, 180 XP, lightning resist),
   unlocks at wave 40.
-- ⏳ **Next:** post-v3.2 polish only if requested.
+- ✅ **v3.3** — nine enemy types. Tagged **v3.3**.
+- ⏳ **Next:** post-v3.3 polish only if requested.
