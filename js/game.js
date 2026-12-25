@@ -726,6 +726,7 @@ function draw(){
   ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(p.x+14, p.y-16); ctx.lineTo(p.x+18, p.y+10); ctx.stroke();
   ctx.fillStyle = G.cls.color; ctx.font = "bold 12px Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(G.cls.name, p.x, p.y+30);
   if (performance.now() < p.dodgeUntil){ ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, 22, 0, Math.PI*2); ctx.stroke(); }
+  if (G.charges >= 10){ ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 24 + Math.sin(performance.now() / 200) * 2, 0, Math.PI * 2); ctx.stroke(); }
   if (G.shakeUntil && performance.now() < G.shakeUntil){ ctx.save(); ctx.translate((Math.random()-0.5)*8, (Math.random()-0.5)*8); ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(-10,-10,W+20,H+20); ctx.restore(); }
   if (G.mouse && G.mouse.down){
     ctx.strokeStyle = G.cls.color; ctx.beginPath(); ctx.arc(G.mouse.x, G.mouse.y, 10, 0, Math.PI*2); ctx.stroke();

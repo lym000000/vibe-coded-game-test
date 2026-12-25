@@ -514,4 +514,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   translucent overlay and “⚠ LOW HP” text at the top of the
   field.
 - ✅ **v1.9** — low-HP warning. Tagged **v1.9**.
+- ✅ **Round 53 — BURST-ready ring:** at 10 charges a pulsing
+  gold ring draws around the player, so BURST timing is
+  readable without looking at the HUD.
 - ⏳ **Next:** post-v1.9 polish only if requested.

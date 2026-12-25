@@ -140,5 +140,6 @@ vm.runInContext(`
   if (G.enemies[0].hp > 95) throw new Error('fused splash missing');
   // low-HP warning renders without error
   G.hp = Math.floor(G.maxHp * 0.2); draw();
+  G.charges = 10; draw();
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
