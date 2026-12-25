@@ -326,6 +326,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   touch bar (◀ ▶ hold-to-move, Dodge, Skill 2, Burst). Canvas
   pointerdown/move already aims + moves on touch; buttons use
   pointerdown/up hold semantics for movement.
-- ⏳ **Next:** orb effects on items (Chaos reroll, Exalted add affix,
-  Divine reroll values).
-- ⏳ **Then:** minimised HUD, balance pass (XP / wave scaling).
+- ✅ **Round 6 — orb effects:** per-item orb row in the inventory
+  drawer: Chaos rerolls bonus values, Exalted adds a second affix
+  (+HP / +Mana / +% dmg), Divine rerolls all values (0.9–1.3×).
+- ⏳ **Next:** minimised HUD, balance pass (XP / wave scaling).
+- ⏳ **Then:** Fork support (split children), Faster Casting support.

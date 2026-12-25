@@ -625,7 +625,18 @@ function renderInventory(){
     const up = document.createElement("button"); up.className = "btn"; up.style.padding = "6px 12px"; up.textContent = "⬆ Upgrade 15g+💠";
     up.disabled = (ch.gold||0) < 15 || (ch.orbs.divine||0) < 1;
     up.onclick = () => { ch.gold -= 15; ch.orbs.divine -= 1; it.ilvl++; it.req++; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.round(it.bonus[k] * 1.2); saveSave(save); renderInventory(); };
-    row.appendChild(eq); row.appendChild(sv); row.appendChild(rf); row.appendChild(up); d.appendChild(row);
+    const orbsRow = document.createElement("div"); orbsRow.style.display = "flex"; orbsRow.style.gap = "6px"; orbsRow.style.marginTop = "6px";
+    const chaos = document.createElement("button"); chaos.className = "btn"; chaos.style.padding = "6px 10px"; chaos.textContent = "🔵 Chaos";
+    chaos.disabled = (ch.orbs.chaos||0) < 1;
+    chaos.onclick = () => { ch.orbs.chaos--; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.85 + Math.random()*0.5))); saveSave(save); renderInventory(); };
+    const exalt = document.createElement("button"); exalt.className = "btn"; exalt.style.padding = "6px 10px"; exalt.textContent = "🟡 Exalted";
+    exalt.disabled = (ch.orbs.exalted||0) < 1;
+    exalt.onclick = () => { ch.orbs.exalted--; if (!it.bonus.hp) it.bonus.hp = 10 + Math.floor(Math.random()*15); if (!it.bonus.mana) it.bonus.mana = 10 + Math.floor(Math.random()*10); if (!it.bonus.dmgPct) it.bonus.dmgPct = 4 + Math.floor(Math.random()*7); saveSave(save); renderInventory(); };
+    const divine = document.createElement("button"); divine.className = "btn"; divine.style.padding = "6px 10px"; divine.textContent = "💠 Divine";
+    divine.disabled = (ch.orbs.divine||0) < 1;
+    divine.onclick = () => { ch.orbs.divine--; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.9 + Math.random()*0.4))); saveSave(save); renderInventory(); };
+    orbsRow.appendChild(chaos); orbsRow.appendChild(exalt); orbsRow.appendChild(divine);
+    row.appendChild(eq); row.appendChild(sv); row.appendChild(rf); row.appendChild(up); d.appendChild(row); d.appendChild(orbsRow);
     list.appendChild(d);
   }
 }
