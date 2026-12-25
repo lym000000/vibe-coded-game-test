@@ -149,5 +149,7 @@ vm.runInContext(`
   G.streak = 9; G.charges = 0;
   damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
   if (G.charges < 2) throw new Error('streak charge missing');
+  // best streak persists on the character
+  if (G.char.bestStreak !== 10) throw new Error('best streak missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

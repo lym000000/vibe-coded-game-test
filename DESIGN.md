@@ -529,4 +529,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   long unhit runs.
 - ✅ **v2.1** — kill streak + ×10 charge payoff. Tagged
   **v2.1**.
+- ✅ **Round 58 — best streak:** streak highs are persisted per
+  character (`bestStreak`) and shown on the run-over summary.
 - ⏳ **Next:** post-v2.1 polish only if requested.

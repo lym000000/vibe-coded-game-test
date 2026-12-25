@@ -255,6 +255,7 @@ function damage(e, amt){
   e.hp -= amt; if (e.shock > 0) e.hp -= e.shock * 0.3;
   if (e.hp <= 0 && !e.dead){
     e.dead = true; G.kills++; G.streak = (G.streak || 0) + 1; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
+    if (G.streak > (G.char.bestStreak || 0)){ G.char.bestStreak = G.streak; saveSave(save); }
     if (G.char.class === "druid") G.charges = Math.min(10, G.charges + 1); // Trinity spirit gem
     if (G.char.class === "witch") splash(e, 10); // Herald of Blood: kills explode
     if (G.derived.totem) G.charges = Math.min(10, G.charges + 1); // Totem node
@@ -668,7 +669,7 @@ function endRun(){
   $("overText").innerHTML = `<b style="color:var(--pink)">WAVE ${G.wave}</b>${isRecord ? " Ã¢Ëœâ€¦ NEW BEST!" : ""}<br>` +
     `${G.kills} kills Ã‚Â· ${G.score} score Ã‚Â· ${G.runXp} XP earned<br>` +
     `Gold: ${G.char.gold||0} Ã‚Â· Inventory: ${G.char.inventory.length} items<br>` +
-    `Character Lv ${G.char.level} Ã‚Â· Best wave ${G.char.bestWave}`;
+    `Character Lv ${G.char.level} Ã‚Â· Best wave ${G.char.bestWave} Ã‚Â· Best streak ×${G.char.bestStreak || 0}`;
   $("overOverlay").classList.remove("hidden");
 }
 function draw(){
