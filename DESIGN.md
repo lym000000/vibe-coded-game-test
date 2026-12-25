@@ -593,4 +593,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v3.9** — docs refresh (ten enemy types). Tagged **v3.9**.
 - ✅ **Round 94 — streak capstone V:** at ×300 streak,
   full heal, charges refilled to 10, +300 score.
-- ⏳ **Next:** post-v3.9 polish only if requested.
+- ✅ **v4.0** — streak system complete (×5 score, ×10 charge,
+  ×20 damage, ×25 heal, ×50 capstone, ×100 score, ×150 score,
+  ×200 capstone, ×300 capstone). Tagged **v4.0**.
+- ⏳ **Next:** post-v4.0 polish only if requested.
