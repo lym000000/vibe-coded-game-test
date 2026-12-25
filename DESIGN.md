@@ -433,4 +433,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   King of the Desert / Piety, the Shaper). From wave 100+ the
   boss is Ancient: name prefixed, ×1.5 HP, ×1.2 dmg, radius 32,
   gold ring drawn around it.
+- ✅ **Round 31 — wave milestones:** HUD flags BOSS waves (every
+  10th) and ANCIENT waves (100+). Clearing a wave drops a flask
+  + an orb pickup near the player, on top of the existing 15%
+  HP restore and fanfare.
 - ⏳ **Next:** post-v1.2 polish only if requested.

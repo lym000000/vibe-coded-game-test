@@ -65,7 +65,7 @@ function nextWave(){
     let s = (G.seed || 1) + n * 7919; s = (s * 1103515245 + 12345) >>> 0;
     G.waveMod = ["Fast", "Armoured", "Fire Resist", "Cold Resist", "Lightning Resist"][s % 5];
   } else G.waveMod = null;
-  $("waveHud").textContent = String(n) + (G.waveMod ? " Ã¢Å¡Â¡" + G.waveMod : "");
+  $("waveHud").textContent = String(n) + (n >= 100 ? " · ANCIENT" : n % 10 === 0 ? " · BOSS" : "") + (G.waveMod ? " Ã¢Å¡Â¡" + G.waveMod : "");
 }
 function spawnEnemy(){
   const n = G.wave; let type = "goblin";
@@ -506,6 +506,9 @@ function update(dt){
   } else if (G.waveActive && G.spawnLeft === 0 && G.enemies.length === 0){
     G.waveActive = false; G.waveDone = true;
     G.hp = Math.min(G.maxHp, G.hp + G.maxHp*0.15);
+    // wave-clear reward: a flask and an orb near the player
+    G.pickups.push({ x: p.x, y: Math.max(40, p.y - 60), kind: "flask" });
+    G.pickups.push({ x: p.x + 20, y: Math.max(40, p.y - 60), kind: "orb", orb: Math.random() < 0.7 ? "chaos" : "exalted" });
     G.wave++; nextWave(); fanfare();
     if (G.wave % 10 === 0) setTimeout(() => beep(196, 0.2), 200);
   }

@@ -64,5 +64,11 @@ vm.runInContext(`
   G.wave = 100; G.spawnLeft = 1; spawnEnemy();
   const ancient = G.enemies[G.enemies.length-1];
   if (!ancient.ancient || !ancient.name.startsWith('Ancient ') || ancient.r !== 32) throw new Error('ancient boss missing');
+  // wave-clear reward + boss-wave HUD flag
+  G.wave = 9; G.waveActive = true; G.spawnLeft = 0; G.enemies = []; G.pickups = [];
+  update(0.01);
+  if (G.wave !== 10) throw new Error('wave should advance on clear');
+  if (!G.pickups.some(p => p.kind === "flask") || !G.pickups.some(p => p.kind === "orb")) throw new Error('wave-clear pickup reward missing');
+  if (!document.querySelector('#waveHud').textContent.includes('BOSS')) throw new Error('boss-wave HUD flag missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
