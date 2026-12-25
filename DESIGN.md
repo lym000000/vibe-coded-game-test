@@ -563,4 +563,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 76 — docs refresh:** README now lists v3.0, the
   full enemy roster, difficulty, and streak milestones.
 - ✅ **v3.1** — docs refresh. Tagged **v3.1**.
+- ✅ **Round 78 — 8th enemy type:** Revenant — high-XP
+  bruiser (HP 70, speed 70, dmg 15, 150 XP, lightning
+  resist), unlocks at wave 35.
 - ⏳ **Next:** post-v3.1 polish only if requested.

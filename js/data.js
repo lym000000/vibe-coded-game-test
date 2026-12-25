@@ -229,6 +229,7 @@ const ENEMIES = {
   golem:  { name:"Golem", hp:140, speed:35, dmg:16, xp:110, color:"#9a917f", r:20, armoured:true, resist:"ice" },
   hydra:  { name:"Hydra", hp:90, speed:60, dmg:14, xp:120, color:"#ff3860", r:17, resist:"fire" },
   spectre:{ name:"Spectre", hp:60, speed:80, dmg:13, xp:130, color:"#b388ff", r:13, flying:true, resist:"ice" },
+  revenant:{ name:"Revenant", hp:70, speed:70, dmg:15, xp:150, color:"#c26bff", r:15, resist:"lightning" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

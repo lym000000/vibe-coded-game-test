@@ -184,5 +184,9 @@ vm.runInContext(`
   G.wave = 30; G.spawnLeft = 24; let spectre = null;
   for (let i = 0; i < 120 && !spectre; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "spectre") spectre = e; }
   if (!spectre || !spectre.flying) throw new Error('spectre spawn missing');
+  // revenant unlocks at wave 35
+  G.wave = 35; G.spawnLeft = 24; let revenant = null;
+  for (let i = 0; i < 120 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; }
+  if (!revenant) throw new Error('revenant spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
