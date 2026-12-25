@@ -195,5 +195,7 @@ vm.runInContext(`
   // hub slot meta shows best streak
   save.characters[0].bestStreak = 42; renderHub();
   if (!document.querySelector('#slots').textContent.includes('Best streak ×42')) throw new Error('slot best streak missing');
+  showCharPanel(0);
+  if (!document.querySelector('#charPanel').textContent.includes('Best streak: ×42')) throw new Error('panel best streak missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

@@ -574,4 +574,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 82 — hub best streak:** slot meta now shows
   Best streak ×N alongside best wave.
 - ✅ **v3.4** — hub best streak. Tagged **v3.4**.
+- ✅ **Round 84 — panel best streak:** character panel sub
+  line shows Best streak ×N too.
 - ⏳ **Next:** post-v3.4 polish only if requested.

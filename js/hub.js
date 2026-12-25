@@ -55,7 +55,7 @@ function showCharPanel(i){
   const p = $("charPanel");
   p.classList.remove("hidden");
   p.innerHTML = `<h3 style="margin-top:0">${escapeHtml(currentChar.name)} — ${CLASSES[currentChar.class].name} Lv ${currentChar.level}</h3>
-    <p class="sub" style="text-align:left">Ascendancy: ${currentChar.ascendancy ? (ASCENDANCY[currentChar.class].find(a=>a.id===currentChar.ascendancy)||{}).name : "none (unlocks at Lv 5)"} · Best wave: ${currentChar.bestWave||0} · Passive points: ${currentChar.passivePoints}</p>
+    <p class="sub" style="text-align:left">Ascendancy: ${currentChar.ascendancy ? (ASCENDANCY[currentChar.class].find(a=>a.id===currentChar.ascendancy)||{}).name : "none (unlocks at Lv 5)"} · Best wave: ${currentChar.bestWave||0} · Best streak: ×${currentChar.bestStreak||0} · Passive points: ${currentChar.passivePoints}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn primary" id="startRun">▶ Start run</button>
       <button class="btn" id="dailyRun">📅 Daily run</button>
