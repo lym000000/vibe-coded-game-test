@@ -82,8 +82,15 @@ function spawnEnemy(){
     dmg: base.dmg, xp: base.xp, color: base.color, r: base.r, flying: !!base.flying,
     resist: mod === "Fire Resist" ? "fire" : mod === "Cold Resist" ? "ice" : mod === "Lightning Resist" ? "lightning" : base.resist,
     armoured: mod === "Armoured", waveMod: mod,
+    boss: type === "boss",
     elite: n>=10 && Math.random()<0.15 && type!=="boss", ignite: 0, slowUntil: 0, shock: 0, wobble: Math.random()*6.28 });
   if (G.enemies[G.enemies.length-1].elite) { G.enemies[G.enemies.length-1].hp *= 2.2; G.enemies[G.enemies.length-1].maxHp *= 2.2; }
+  if (type === "boss" && n >= 50){
+    const nb = NAMED_BOSSES[Math.floor(n / 10) % NAMED_BOSSES.length];
+    const last = G.enemies[G.enemies.length-1];
+    last.named = true; last.name = nb.name; last.color = nb.color; last.resist = nb.resist;
+    last.hp *= nb.hpMul; last.maxHp *= nb.hpMul; last.dmg = Math.round(last.dmg * nb.dmgMul); last.r = 28;
+  }
 }
 function nearestEnemy(x, y, range, exclude){
   let best = null, bd = range;
@@ -192,7 +199,8 @@ function damage(e, amt){
     G.hitStopUntil = performance.now() + 45;
     if (e.type === "boss" || Math.random() < 0.35){
       const it = rollItem(G.char);
-      if (e.type === "boss" && it.rarity === "normal") it.rarity = "rare";
+      if (e.named) it.rarity = "unique";
+      else if (e.type === "boss" && it.rarity === "normal") it.rarity = "rare";
       if (!passesLootFilter(G.char, it, e.type === "boss")){
         // below the loot filter: auto-salvage on drop instead of cluttering the field
         G.char.gold = (G.char.gold || 0) + (SALVAGE_GOLD[it.rarity] || 4); saveSave(save);
@@ -617,6 +625,7 @@ function draw(){
     ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(e.x-14, e.y-e.r-9, 28, 4);
     ctx.fillStyle = "#ff3860"; ctx.fillRect(e.x-14, e.y-e.r-9, 28*Math.max(0,e.hp/e.maxHp), 4);
     if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("Ã¢Ëœâ€¦", e.x, e.y-e.r-12); }
+    if (e.named){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 13px Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(e.name, e.x, e.y - e.r - 14); }
   }
   // projectiles
   for (const pr of G.projectiles){

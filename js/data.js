@@ -226,6 +226,13 @@ const ENEMIES = {
   bat:    { name:"Bat", hp:26, speed:140, dmg:7, xp:45, color:"#b98cff", r:11, flying:true },
   boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:800, color:"#d8e6ff", r:24, boss:true },
 };
+const NAMED_BOSSES = [
+  { name: "Kaom, the Crimson", color: "#ff5c5c", resist: "fire", hpMul: 1.4, dmgMul: 1.4 },
+  { name: "Verrika, the Storm Herald", color: "#ffd166", resist: "lightning", hpMul: 1.5, dmgMul: 1.3 },
+  { name: "Rigwald, the Hollow", color: "#6ab8ff", resist: "ice", hpMul: 1.5, dmgMul: 1.3 },
+  { name: "Shakari, the Cruel", color: "#c26bff", resist: "fire", hpMul: 1.6, dmgMul: 1.4 },
+  { name: "Malachai, the Pure", color: "#e8e2d0", resist: "lightning", hpMul: 1.7, dmgMul: 1.5 },
+];
 const RARITY = { normal:{ color:"#9aa7c8", label:"Normal" }, magic:{ color:"#6ab8ff", label:"Magic" }, rare:{ color:"#ffd166", label:"Rare" }, unique:{ color:"#c26bff", label:"Unique" } };
 const RARITY_RANK = { normal: 0, magic: 1, rare: 2, unique: 3 };
 const SALVAGE_GOLD = { normal: 4, magic: 8, rare: 15, unique: 30 };

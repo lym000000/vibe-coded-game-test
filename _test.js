@@ -44,5 +44,11 @@ vm.runInContext(`
   if (document.querySelectorAll('[data-item]').length !== 0) throw new Error('weapons tab should be empty');
   document.querySelector('[data-tab="all"]').click();
   if (document.querySelectorAll('[data-item]').length !== 1) throw new Error('all tab should show the stash again');
+  // endgame: wave 50 boss is a named boss with boss flag + scaling
+  G.wave = 50; G.spawnLeft = 1; spawnEnemy();
+  const nb = G.enemies[G.enemies.length-1];
+  if (!nb.boss || !nb.named || !nb.name) throw new Error('wave 50 boss should be named');
+  if (!NAMED_BOSSES.some(x => x.name === nb.name)) throw new Error('named boss not in roster');
+  if (nb.r !== 28 || nb.maxHp <= ENEMIES.boss.hp) throw new Error('named boss scaling missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

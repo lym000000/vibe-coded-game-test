@@ -400,5 +400,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (All / Weapons / Armour / Jewellery / Uniques / Rares+), each
   with a live count; filters the grid view only — batch salvage
   still acts on the whole stash, selection/equip unchanged.
-- ⏳ **Next:** endgame maps (wave 50+ named bosses).
-- ⏳ **Then:** v1.1 tag.
+- ✅ **Round 25 — endgame named bosses:** every boss from wave 50+
+  cycles a 5-name roster (Kaom, the Crimson / Verrika, the Storm
+  Herald / Rigwald, the Hollow / Shakari, the Cruel / Malachai,
+  the Pure) with own colour, resist, HP/damage scaling, bigger
+  radius, and a guaranteed Unique drop. Boss name drawn over the
+  enemy. Also fixed `e.boss` never being set, which made the
+  telegraphed slam dead code.
+- ⏳ **Next:** v1.1 tag + balance pass.
