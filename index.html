@@ -91,13 +91,16 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
 
   <!-- GAME -->
   <div id="gameArea" class="hidden" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">
-    <div class="hud">
-      <div class="card"><span class="label">Wave</span><span class="value accent" id="waveHud">1</span><span class="label">HP</span><div class="bar hp"><i id="hpBar"></i></div></div>
-      <div class="card"><span class="label">Character</span><span class="value" id="charHud">—</span><span class="label">XP</span><div class="bar"><i id="xpBar"></i></div></div>
-      <div class="card"><span class="label">Mana</span><span class="value" style="color:var(--blue)" id="manaHud">100</span><div class="bar mana"><i id="manaBar"></i></div></div>
-      <div class="card"><span class="label">Charges / Burst</span><span class="value gold" id="chargeHud">0 / 10</span><button id="burstBtn" class="btn primary" style="padding:6px 12px;margin-top:4px">BURST</button></div>
+    <div class="compactHud card" style="width:100%;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 12px">
+      <span style="font-weight:700">🌊 Wave <span id="waveHud" class="accent">1</span> · <span id="charHud">—</span></span>
+      <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:160px;max-width:420px"><span style="font-size:.8em">❤ HP</span><span class="bar hp" style="flex:1"><i id="hpBar"></i></span></span>
+      <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:140px;max-width:340px"><span style="font-size:.8em">✦ Mana</span><span class="bar mana" style="flex:1"><i id="manaBar"></i></span><span id="manaHud" style="font-size:.85em">100</span></span>
+      <span style="display:flex;align-items:center;gap:6px;flex:1;min-width:120px;max-width:260px"><span style="font-size:.8em">XP</span><span class="bar" style="flex:1"><i id="xpBar"></i></span></span>
+      <span id="secHud" style="font-size:.85em">⚡ 2: —</span>
+      <span style="font-weight:700;color:var(--gold)" id="chargeHud">0 / 10</span>
+      <button id="burstBtn" class="btn primary" style="padding:6px 14px">💥 BURST</button>
     </div>
-    <div class="linkbar card" id="linkBar" style="width:100%"></div>
+    <div class="linkbar" id="linkBar" style="width:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:4px 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:.78rem"></div>
     <div class="shell">
       <canvas id="game" width="900" height="600" aria-label="Chain Defense game field"></canvas>
       <div id="levelOverlay" class="overlay hidden">
@@ -118,13 +121,19 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
       <div id="pauseOverlay" class="overlay hidden">
         <h2>PAUSED</h2><button id="resumeBtn" class="btn primary">Resume</button>
       </div>
+      <div id="invOverlay" class="overlay hidden" style="align-items:stretch;overflow:auto">
+        <h2 style="text-align:center">🎒 Inventory</h2>
+        <div id="invList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button id="closeInv" class="btn primary" style="align-self:center">Close</button>
+      </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
       <button id="pauseBtn" class="btn">⏸ Pause</button>
+      <button id="invBtn" class="btn">🎒 Inventory (I)</button>
       <button id="quitBtn" class="btn">← Quit to hub</button>
       <button id="soundBtn" class="btn" aria-pressed="true">🔊 Sound: On</button>
     </div>
-    <p class="keys"><kbd>← →</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑ ↓</kbd> / <kbd>W</kbd><kbd>S</kbd> step in strip · <kbd>Space</kbd> dodge-roll · <kbd>B</kbd> BURST · hold <kbd>LMB</kbd> aim-fire · <kbd>2</kbd> / <kbd>Q</kbd> / right-click second skill · <kbd>P</kbd> pause</p>
+    <p class="keys"><kbd>← →</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑ ↓</kbd> / <kbd>W</kbd><kbd>S</kbd> step in strip · <kbd>Space</kbd> dodge-roll · <kbd>B</kbd> BURST · hold <kbd>LMB</kbd> aim-fire · <kbd>2</kbd> / <kbd>Q</kbd> / right-click second skill · <kbd>I</kbd> inventory · <kbd>P</kbd> pause</p>
   </div>
 
   <p class="foot">Prototype built as a single <code>index.html</code> — no build step, no dependencies, no assets.<br>
@@ -204,6 +213,31 @@ const ENEMIES = {
   bat:    { name:"Bat", hp:26, speed:140, dmg:7, xp:20, color:"#b98cff", r:11, flying:true },
   boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:400, color:"#d8e6ff", r:24, boss:true },
 };
+const RARITY = { normal:{ color:"#9aa7c8", label:"Normal" }, magic:{ color:"#6ab8ff", label:"Magic" }, rare:{ color:"#ffd166", label:"Rare" }, unique:{ color:"#c26bff", label:"Unique" } };
+const SLOTS = ["Weapon","Helm","Chest","Gloves","Boots","Amulet","Ring","Belt"];
+function normalizeChar(ch){
+  ch.inventory = ch.inventory || []; ch.equipped = ch.equipped || {};
+  ch.gold = ch.gold || 0; ch.orbs = ch.orbs || { chaos:0, exalted:0, divine:0 };
+  return ch;
+}
+function rollItem(ch){
+  const slot = SLOTS[Math.floor(Math.random()*SLOTS.length)];
+  const r = Math.random();
+  const rarity = r < 0.55 ? "normal" : r < 0.82 ? "magic" : r < 0.96 ? "rare" : "unique";
+  const ilvl = Math.max(1, Math.min(ch.level, Math.max(1, G ? Math.floor(G.wave/2) : 1) + Math.floor(Math.random()*3)));
+  let bonus = {};
+  if (slot === "Weapon") bonus.dmgPct = 5 + Math.floor(Math.random()*11);
+  else if (slot === "Helm" || slot === "Chest") bonus.hp = 10 + Math.floor(Math.random()*21);
+  else if (slot === "Amulet") bonus.mana = 10 + Math.floor(Math.random()*16);
+  else bonus.dmgPct = 3 + Math.floor(Math.random()*8);
+  return { id: Date.now()+"-"+Math.random().toString(36).slice(2,6), slot, rarity, ilvl,
+    req: Math.max(1, ilvl - 1), bonus,
+    name: `${RARITY[rarity].label} ${slot} of ${["Power","Stone","Storm","Ember","Frost","Shadow"][Math.floor(Math.random()*6)]}` };
+}
+function itemText(it){
+  const b = it.bonus;
+  return `${it.name} · ilvl ${it.ilvl} · Req ${it.req}` + (b.hp ? ` · +${b.hp} HP` : "") + (b.dmgPct ? ` · +${b.dmgPct}% dmg` : "") + (b.mana ? ` · +${b.mana} Mana` : "");
+}
 
 // ---------- persistence ----------
 function loadSave(){ try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && Array.isArray(s.characters)) return s; } catch {} return { characters: [] }; }
@@ -299,6 +333,12 @@ const W = canvas.width, H = canvas.height, STRIP_TOP = H - 120;
 let state = "hub", raf = 0, lastT = 0, G = null;
 function derived(ch){
   const d = { hp: CLASSES[ch.class].hp, dmgMul: 1, rangeMul: 1, manaRegen: 1, castMul: 1, dodgeCd: 1 };
+  normalizeChar(ch);
+  for (const it of Object.values(ch.equipped)){
+    if (it.bonus.hp) d.hp += it.bonus.hp;
+    if (it.bonus.dmgPct) d.dmgMul *= 1 + it.bonus.dmgPct/100;
+    if (it.bonus.mana) d.maxManaBonus = (d.maxManaBonus||0) + it.bonus.mana;
+  }
   const has = id => ch.nodes.includes(id);
   if (has("vit")) d.hp += ch.class==="warrior" ? 20 : 15;
   if (has("pow")) d.dmgMul *= 1.10;
@@ -314,6 +354,7 @@ function derived(ch){
   return d;
 }
 function startRun(ch){
+  normalizeChar(ch);
   currentChar = ch;
   const cls = CLASSES[ch.class], d = derived(ch);
   G = {
@@ -322,7 +363,7 @@ function startRun(ch){
     mouse: { x: W/2, y: 200, down: false },
     enemies: [], projectiles: [], particles: [], pickups: [],
     wave: 1, spawnLeft: 0, spawnTimer: 0, waveActive: false, waveDone: false,
-    hp: d.hp, maxHp: d.hp, mana: cls.mana, maxMana: cls.mana, charges: 0, burstUntil: 0,
+    hp: d.hp, maxHp: d.hp, mana: cls.mana + (d.maxManaBonus||0), maxMana: cls.mana + (d.maxManaBonus||0), charges: 0, burstUntil: 0,
     links: [], fused: false, castTimer: 0, secTimer: 0, castCount: 0, score: 0, kills: 0,
     runXp: 0, paused: false, over: false,
   };
@@ -447,7 +488,11 @@ function damage(e, amt){
     if (G.char.ascendancy === "gale") G.surge = Math.min(10, (G.surge||0) + 1);
     G.particles.push({ x: e.x, y: e.y, life: 1, r: 12, color: e.color });
     beep(300 + Math.random()*200, 0.06);
-    if (Math.random() < 0.35) G.pickups.push({ x: e.x, y: e.y, kind: Math.random()<0.5 ? "gold" : "orb", val: e.type==="boss" ? 25 : 5 });
+    if (e.type === "boss" || Math.random() < 0.35){
+      const it = rollItem(G.char);
+      if (e.type === "boss" && it.rarity === "normal") it.rarity = "rare";
+      G.pickups.push({ x: e.x, y: e.y, kind: "item", item: it });
+    }
   }
 }
 function gainXp(amount){
@@ -521,6 +566,38 @@ function updateLinkBar(){
   html += `<span style="color:var(--muted);font-size:.85rem">Links: ${G.links.length}/3 · Score ${G.score} · Kills ${G.kills}</span>`;
   bar.innerHTML = html;
 }
+function renderInventory(){
+  const list = $("invList"); list.innerHTML = "";
+  const ch = G.char;
+  const equipped = Object.values(ch.equipped);
+  if (equipped.length){
+    const h = document.createElement("div"); h.innerHTML = `<b style="color:var(--accent)">Equipped</b>`;
+    list.appendChild(h);
+    for (const it of equipped){
+      const d = document.createElement("div"); d.className = "card pick";
+      d.innerHTML = `<b style="color:${RARITY[it.rarity].color}">${escapeHtml(it.name)}</b><small>${itemText(it)}</small>`;
+      list.appendChild(d);
+    }
+  }
+  if (!ch.inventory.length){
+    const d = document.createElement("div"); d.className = "card"; d.textContent = "No drops yet — kill enemies, touch the coloured diamonds.";
+    list.appendChild(d);
+  }
+  for (const it of ch.inventory){
+    const d = document.createElement("div"); d.className = "card pick";
+    d.innerHTML = `<b style="color:${RARITY[it.rarity].color}">${escapeHtml(it.name)}</b><small>${itemText(it)}</small>`;
+    const row = document.createElement("div"); row.style.display = "flex"; row.style.gap = "6px"; row.style.marginTop = "6px";
+    const eq = document.createElement("button"); eq.className = "btn primary"; eq.style.padding = "6px 12px"; eq.textContent = "Equip";
+    eq.disabled = it.req > ch.level;
+    eq.onclick = () => { ch.equipped[it.slot] = it; ch.inventory = ch.inventory.filter(x => x !== it); saveSave(save); renderInventory(); };
+    const sv = document.createElement("button"); sv.className = "btn"; sv.style.padding = "6px 12px"; sv.textContent = `Salvage +${it.rarity==="unique"?30:it.rarity==="rare"?15:it.rarity==="magic"?8:4}g`;
+    sv.onclick = () => { ch.gold += it.rarity==="unique"?30:it.rarity==="rare"?15:it.rarity==="magic"?8:4; ch.inventory = ch.inventory.filter(x => x !== it); saveSave(save); renderInventory(); };
+    row.appendChild(eq); row.appendChild(sv); d.appendChild(row);
+    list.appendChild(d);
+  }
+}
+function openInventory(){ if (!G || state !== "running") return; state = "inv"; cancelAnimationFrame(raf); renderInventory(); $("invOverlay").classList.remove("hidden"); }
+function closeInventory(){ if (state !== "inv") return; $("invOverlay").classList.add("hidden"); state = "running"; lastT = performance.now(); raf = requestAnimationFrame(loop); }
 function loop(t){
   if (!G || state !== "running") return;
   const dt = Math.min(0.05, (t - lastT)/1000); lastT = t;
@@ -611,7 +688,12 @@ function update(dt){
   // particles & pickups
   G.particles = G.particles.filter(pt => (pt.life -= dt*2) > 0);
   for (const pk of G.pickups){
-    if (Math.hypot(pk.x - p.x, pk.y - p.y) < 30){ pk.taken = true; if (pk.kind==="gold") G.char.gold += pk.val; else G.mana = Math.min(G.maxMana, G.mana + 15); }
+    if (Math.hypot(pk.x - p.x, pk.y - p.y) < 32){
+      pk.taken = true;
+      if (pk.kind === "item"){ G.char.inventory.push(pk.item); saveSave(save); }
+      else if (pk.kind === "gold") G.char.gold += pk.val;
+      else G.mana = Math.min(G.maxMana, G.mana + 15);
+    }
   }
   G.pickups = G.pickups.filter(pk => !pk.taken);
   // HUD
@@ -622,6 +704,7 @@ function update(dt){
   $("chargeHud").textContent = `${G.charges} / 10`;
   $("burstBtn").disabled = G.charges < 10;
   if (performance.now() < G.burstUntil) $("chargeHud").textContent = "BURST!";
+  $("secHud").textContent = `⚡ 2: ${G.cls.secondary} ${G.secTimer > 0 ? Math.ceil(G.secTimer) + "s" : "ready"}`;
 }
 function endRun(){
   if (G.over) return; G.over = true; state = "over"; cancelAnimationFrame(raf);
@@ -640,7 +723,12 @@ function draw(){
   ctx.strokeStyle = "#26365f"; ctx.beginPath(); ctx.moveTo(0, STRIP_TOP); ctx.lineTo(W, STRIP_TOP); ctx.stroke();
   ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(0, STRIP_TOP, W, H-STRIP_TOP);
   // pickups
-  for (const pk of G.pickups){ ctx.fillStyle = pk.kind==="gold" ? "#ffd166" : "#6ab8ff"; ctx.beginPath(); ctx.arc(pk.x, pk.y, 7, 0, Math.PI*2); ctx.fill(); }
+  for (const pk of G.pickups){
+    const col = pk.kind === "item" ? RARITY[pk.item.rarity].color : "#ffd166";
+    ctx.save(); ctx.translate(pk.x, pk.y); ctx.rotate(Math.PI/4);
+    ctx.fillStyle = col; ctx.fillRect(-7,-7,14,14); ctx.restore();
+    if (pk.kind === "item"){ ctx.fillStyle = col; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(RARITY[pk.item.rarity].label[0], pk.x, pk.y+4); }
+  }
   // enemies
   for (const e of G.enemies){
     if (e.telegraph){
@@ -686,6 +774,7 @@ addEventListener("keydown", e => {
   if (k === " " && G && state === "running") dodge();
   if (k === "b" && G && state === "running") activateBurst();
   if ((k === "2" || k === "q") && G && state === "running") useSecondary();
+  if (k === "i" && G && state === "running") openInventory();
 });
 addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
 canvas.addEventListener("pointerdown", e => {
@@ -723,6 +812,8 @@ $("quitBtn").onclick = () => { cancelAnimationFrame(raf); if (G && !G.over) endR
 $("againBtn").onclick = () => startRun(G.char);
 $("hubBtn").onclick = () => { cancelAnimationFrame(raf); renderHub(); };
 $("burstBtn").onclick = activateBurst;
+$("invBtn").onclick = openInventory;
+$("closeInv").onclick = closeInventory;
 $("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
 renderHub();
 </script>

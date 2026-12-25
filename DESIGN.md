@@ -303,7 +303,16 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Ranger Voltaic Mark (heavy aimed bolt, cd 2.5s), Sorceress Ice Nova
   (ring + slow, cd 2.8s). Boss telegraph ring (0.8s) before slam;
   hit knockback on every hit.
-- ⏳ **Next:** compact corner HUD + loot drops (colour-coded rarity)
-  with 1-click equip/salvage drawer.
-- ⏳ **Then:** drag/click support-gem linking from the link bar,
+- ✅ **Round 2 — compact HUD + loot:** single compact bar (wave/char,
+  HP/Mana/XP mini-bars, second-skill cooldown, charges/BURST) replaces
+  the 4-card grid; link bar shrunk to a compact chip row. Enemies drop
+  colour-coded item diamonds (Normal grey / Magic blue / Rare gold /
+  Unique purple, boss guarantees Rare+); touch to collect into a
+  persistent inventory drawer (`I`) with 1-click Equip / Salvage.
+  8 slots (Weapon/Helm/Chest/Gloves/Boots/Amulet/Ring/Belt), ilvl
+  from wave + char level, level req, single typed bonus (+HP / +% dmg
+  / +Mana) folded into `derived()`.
+- ⏳ **Next:** drag/click support-gem linking from the link bar,
   flask/charge pickups, hit-stop / screen-shake juice.
+- ⏳ **Then:** orb/bench layer from §10 (Chaos/Exalted/Divine, reforge,
+  gold gamble), 5-link cap.
