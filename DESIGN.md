@@ -513,4 +513,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 51 — low-HP warning:** below 30% HP, a red
   translucent overlay and “⚠ LOW HP” text at the top of the
   field.
-- ⏳ **Next:** post-v1.8 polish only if requested.
+- ✅ **v1.9** — low-HP warning. Tagged **v1.9**.
+- ⏳ **Next:** post-v1.9 polish only if requested.
