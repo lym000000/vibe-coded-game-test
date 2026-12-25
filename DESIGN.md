@@ -502,4 +502,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Fusion is now offered to Warrior too, and always appears
   first when eligible instead of only sometimes in the random
   3 picks.
-- ⏳ **Next:** post-v1.6 polish only if requested.
+- ✅ **v1.7** — resist symmetry + Warrior fusion. Tagged
+  **v1.7**.
+- ⏳ **Next:** post-v1.7 polish only if requested.
