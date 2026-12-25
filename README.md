@@ -1,4 +1,4 @@
-# Neon Snake
+# Chain Defense — Fan Spin-off (Prototype)
 
 A zero-dependency HTML5 canvas game in a single file: [`index.html`](index.html).
 
@@ -10,23 +10,19 @@ A zero-dependency HTML5 canvas game in a single file: [`index.html`](index.html)
 > KAYAC, DeepSeek, or any other publisher or rights holder. No
 > assets, logos, music, or fonts are copied from any source game —
 > everything is drawn / generated in code.
-> The next game in this repo (see [`DESIGN.md`](DESIGN.md)) is a
-> spin-off inspired by Spell Chain Defense and Path of Exile 2, not a
-> 1-to-1 copy. See the Credits & IP section in `DESIGN.md`.
-
-## Next game
-
-The Snake game above is only a placeholder test. The real design —
-classes, linked gems, ascendancy at level 5, dodge-roll, mana/charges —
-is documented in [`DESIGN.md`](DESIGN.md).
+> The design — classes, linked gems, ascendancy at level 5,
+> dodge-roll, mana/charges — is documented in [`DESIGN.md`](DESIGN.md).
 
 ## Play
 
-- **Steer:** Arrow keys or WASD (on-screen D-pad on mobile)
-- **Pause:** `P` · **Restart:** `R` · **Sound:** `M` · **Start:** `Enter`
-- Eat red orbs (+10). Every 5 orbs you level up and the game speeds up.
-- A golden bonus orb (+50) appears on level-up and expires after ~6 seconds.
-- High score is stored in `localStorage`.
+- **Hub:** 9 character slots (localStorage) → create (Warrior / Ranger /
+  Sorceress) or load an existing character.
+- **Move:** WASD / arrows (bottom strip) · **Dodge-roll:** `Space`
+- **Aim-fire:** hold left mouse button (release = auto-cast nearest)
+- **Second skill:** `2` / `Q` / right-click · **BURST:** `B` (10 charges)
+- **Pause:** `P`
+- Progress: character level (PoE2 XP table, cap 30), passive tree,
+  ascendancy at Lv 5. Runs are infinite waves; boss every 10th wave.
 
 ## Run locally
 

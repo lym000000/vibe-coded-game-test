@@ -124,7 +124,7 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
       <button id="quitBtn" class="btn">← Quit to hub</button>
       <button id="soundBtn" class="btn" aria-pressed="true">🔊 Sound: On</button>
     </div>
-    <p class="keys"><kbd>← →</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑ ↓</kbd> / <kbd>W</kbd><kbd>S</kbd> step in strip · <kbd>Space</kbd> dodge-roll · <kbd>B</kbd> BURST · click / drag to move · <kbd>P</kbd> pause</p>
+    <p class="keys"><kbd>← →</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑ ↓</kbd> / <kbd>W</kbd><kbd>S</kbd> step in strip · <kbd>Space</kbd> dodge-roll · <kbd>B</kbd> BURST · hold <kbd>LMB</kbd> aim-fire · <kbd>2</kbd> / <kbd>Q</kbd> / right-click second skill · <kbd>P</kbd> pause</p>
   </div>
 
   <p class="foot">Prototype built as a single <code>index.html</code> — no build step, no dependencies, no assets.<br>
@@ -141,9 +141,9 @@ const SAVE_KEY = "chain-defense-save-v1";
 const XP_TABLE = [0,0,525,1760,3781,7184,12186,19324,29377,43181,61693,85990,117506,157384,207736,269997,346462,439268,551295,685171,843709,1030734,1249629,1504995,1800847,2142652,2535122,2984677,3496798,4080655,4742836];
 const LEVEL_CAP = 30;
 const CLASSES = {
-  warrior: { name:"Warrior", base:"Sunder", range:150, dmg:20, cd:900, hp:160, mana:80, speed:340, color:"#ff9a3c", spirit:"Bulwark: +armour, regen when unhit 3s", ascendancy:"Titan" },
-  ranger:  { name:"Ranger",  base:"Lightning Arrow", range:430, dmg:11, cd:520, hp:100, mana:120, speed:380, color:"#ffd166", spirit:"Swift Hunt: +chain range", ascendancy:"Deadeye" },
-  sorceress:{ name:"Sorceress", base:"Fireball", range:320, dmg:14, cd:680, hp:100, mana:140, speed:360, color:"#ff6ab8", spirit:"Storm Mantle: mana regen on kill", ascendancy:"Stormweaver" },
+  warrior: { name:"Warrior", base:"Sunder", secondary:"Shockwave Slam", secCd:3000, secMana:25, secDmg:24, secRadius:130, range:150, dmg:20, cd:900, hp:160, mana:80, speed:340, color:"#ff9a3c", spirit:"Bulwark: +armour, regen when unhit 3s", ascendancy:"Titan" },
+  ranger:  { name:"Ranger",  base:"Lightning Arrow", secondary:"Voltaic Mark", secCd:2500, secMana:20, secDmg:32, secRadius:0, range:430, dmg:11, cd:520, hp:100, mana:120, speed:380, color:"#ffd166", spirit:"Swift Hunt: +chain range", ascendancy:"Deadeye" },
+  sorceress:{ name:"Sorceress", base:"Fireball", secondary:"Ice Nova", secCd:2800, secMana:22, secDmg:15, secRadius:150, range:320, dmg:14, cd:680, hp:100, mana:140, speed:360, color:"#ff6ab8", spirit:"Storm Mantle: mana regen on kill", ascendancy:"Stormweaver" },
 };
 const ASCENDANCY = {
   warrior: [
@@ -225,6 +225,11 @@ function beep(f, d=0.07){ if(!soundOn) return; try{ audioCtx = audioCtx || new (
 
 // ---------- hub ----------
 function renderHub(){
+  renderSlots();
+  if (hubSlot >= 0 && save.characters[hubSlot]) showCharPanel(hubSlot);
+  else $("charPanel").classList.add("hidden");
+}
+function renderSlots(){
   hubEl.classList.remove("hidden"); createEl.classList.add("hidden"); treeEl.classList.add("hidden"); gameArea.classList.add("hidden");
   const box = $("slots"); box.innerHTML = "";
   for (let i=0;i<9;i++){
@@ -239,11 +244,14 @@ function renderHub(){
     }
     box.appendChild(b);
   }
-  renderCharPanel();
 }
 function openChar(i){
   hubSlot = i; currentChar = save.characters[i];
-  renderHub();
+  renderSlots();
+  showCharPanel(i);
+}
+function showCharPanel(i){
+  currentChar = save.characters[i];
   const p = $("charPanel");
   p.classList.remove("hidden");
   p.innerHTML = `<h3 style="margin-top:0">${escapeHtml(currentChar.name)} — ${CLASSES[currentChar.class].name} Lv ${currentChar.level}</h3>
@@ -257,7 +265,6 @@ function openChar(i){
   $("openTree").onclick = () => openTree(currentChar);
   $("delChar").onclick = () => { if (confirm("Delete "+currentChar.name+"?")) { save.characters.splice(i,1); saveSave(save); hubSlot=-1; renderHub(); } };
 }
-function renderCharPanel(){ if (hubSlot>=0 && save.characters[hubSlot]) openChar(hubSlot); }
 function openCreate(i){
   hubSlot = i; createEl.classList.remove("hidden"); hubEl.classList.add("hidden");
   const row = $("classRow"); row.innerHTML = "";
@@ -312,10 +319,11 @@ function startRun(ch){
   G = {
     char: ch, cls, derived: d,
     player: { x: W/2, y: H-60, tx: W/2, ty: H-60, dodgeUntil: 0, lastDodge: 0 },
+    mouse: { x: W/2, y: 200, down: false },
     enemies: [], projectiles: [], particles: [], pickups: [],
     wave: 1, spawnLeft: 0, spawnTimer: 0, waveActive: false, waveDone: false,
     hp: d.hp, maxHp: d.hp, mana: cls.mana, maxMana: cls.mana, charges: 0, burstUntil: 0,
-    links: [], fused: false, castTimer: 0, castCount: 0, score: 0, kills: 0,
+    links: [], fused: false, castTimer: 0, secTimer: 0, castCount: 0, score: 0, kills: 0,
     runXp: 0, paused: false, over: false,
   };
   hubEl.classList.add("hidden"); createEl.classList.add("hidden"); treeEl.classList.add("hidden");
@@ -354,6 +362,15 @@ function nearestEnemy(x, y, range, exclude){
 }
 function cast(){
   const p = G.player, cls = G.cls;
+  if (G.mouse && G.mouse.down){
+    if (G.mana < 10) return;
+    G.mana -= 10; G.castCount++;
+    let dmg = cls.dmg * G.derived.dmgMul;
+    if (G.char.ascendancy === "ancestral" && G.castCount % 2 === 0) dmg *= 1.5;
+    const a = Math.atan2(G.mouse.y - p.y, G.mouse.x - p.x);
+    G.projectiles.push({ x: p.x, y: p.y-14, vx: Math.cos(a)*620, vy: Math.sin(a)*620, target: null, skill: "base", dmg, speed: 620, pierce: 0, hitSet: new Set(), fromHit: false });
+    beep(440, 0.05); return;
+  }
   const range = cls.range * G.derived.rangeMul * (G.char.ascendancy === "proximity" ? 1 : 1);
   const t = nearestEnemy(p.x, p.y, range);
   if (!t) return;
@@ -369,9 +386,31 @@ function cast(){
 function spawnAftershock(target, count){
   for (let i=0;i<count;i++) G.particles.push({ x: target.x + (i-1)*28, y: target.y, life: 1, r: 16, color: "#ff9a3c" });
 }
+function useSecondary(){
+  if (!G || state !== "running" || G.secTimer > 0) return;
+  const cls = G.cls, p = G.player;
+  if (G.mana < cls.secMana) return;
+  G.mana -= cls.secMana; G.secTimer = cls.secCd/1000;
+  if (cls.secRadius){
+    // AoE around player (Shockwave Slam / Ice Nova)
+    for (const e of G.enemies) if (Math.hypot(e.x-p.x, e.y-p.y) < cls.secRadius && !e.dead){
+      damage(e, cls.secDmg * G.derived.dmgMul);
+      if (cls.name === "Sorceress") e.slowUntil = performance.now() + 2000;
+    }
+    G.particles.push({ x: p.x, y: p.y, life: 1, r: cls.secRadius*0.6, color: cls.color });
+  } else {
+    // Voltaic Mark: heavy aimed bolt
+    const a = Math.atan2(G.mouse.y - p.y, G.mouse.x - p.x);
+    G.projectiles.push({ x: p.x, y: p.y-14, vx: Math.cos(a)*700, vy: Math.sin(a)*700, target: null, skill: "base", dmg: cls.secDmg * G.derived.dmgMul, speed: 700, pierce: 1, hitSet: new Set(), fromHit: false });
+  }
+  beep(720, 0.1);
+}
 function onHit(proj, e){
   // damage + ailment
   let dmg = proj.dmg * (G.char.ascendancy === "proximity" ? 1 + Math.min(0.2, Math.hypot(proj.x - G.player.x, proj.y - G.player.y)/2000) : 1);
+  // knockback away from player (straight shots push more)
+  const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
+  e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;
   if (proj.skill === "fire" && e.resist !== "fire") e.ignite = 6; else if (proj.skill === "fire" && e.resist === "fire") dmg *= 0.5;
   if (proj.skill === "ice") e.slowUntil = performance.now() + 2000;
   if (proj.skill === "lightning") e.shock = Math.min(10, e.shock + 2);
@@ -505,6 +544,7 @@ function update(dt){
   p.x = Math.max(24, Math.min(W-24, p.x)); p.y = Math.max(STRIP_TOP, Math.min(H-24, p.y));
   // mana regen
   G.mana = Math.min(G.maxMana, G.mana + 14 * G.derived.manaRegen * (G.manaRegenMul||1) * dt);
+  if (G.secTimer > 0) G.secTimer -= dt;
   // cast
   G.castTimer -= dt*1000;
   if (G.castTimer <= 0){ cast(); G.castTimer = G.cls.cd * (G.derived.castMul||1) * (performance.now() < G.burstUntil ? 0.6 : 1); }
@@ -525,6 +565,17 @@ function update(dt){
     e.x += dxe/d * e.speed * slowed * dt + Math.sin(performance.now()/700 + e.wobble) * 12 * dt;
     e.y += dye/d * e.speed * slowed * dt;
     if (e.ignite > 0){ e.ignite -= dt; e.hp -= 6*dt; if (e.hp <= 0) damage(e, 0.01); }
+    // boss telegraph: ring 0.8s, then slam (hurts enemies in radius, player if close)
+    if (e.boss){
+      e.slamCd = (e.slamCd ?? 3) - dt;
+      if (e.slamCd <= 0.8 && e.slamCd > 0) e.telegraph = true;
+      if (e.slamCd <= 0){
+        e.slamCd = 3.5; e.telegraph = false;
+        for (const o of G.enemies) if (o !== e && Math.hypot(o.x-e.x, o.y-e.y) < 100) damage(o, 25);
+        if (Math.hypot(p.x-e.x, p.y-e.y) < 130 && performance.now() >= p.dodgeUntil) G.hp -= 18;
+        G.particles.push({ x: e.x, y: e.y, life: 1, r: 60, color: "#d8e6ff" });
+      }
+    }
     if (d < e.r + 16){
       if (performance.now() >= p.dodgeUntil){
         G.hp -= e.dmg; e.y = Math.max(30, e.y - 30);
@@ -535,6 +586,17 @@ function update(dt){
   G.enemies = G.enemies.filter(e => !e.dead);
   // projectiles
   for (const pr of G.projectiles){
+    if (pr.vx !== undefined){
+      pr.x += pr.vx * dt; pr.y += pr.vy * dt;
+      if (pr.x < -20 || pr.x > W+20 || pr.y < -20 || pr.y > H+20){ pr.dead = true; continue; }
+      for (const e of G.enemies){
+        if (!e.dead && !pr.hitSet.has(e) && Math.hypot(e.x-pr.x, e.y-pr.y) < e.r + 8){
+          pr.hitSet.add(e); onHit(pr, e);
+          if (pr.pierce > 0) pr.pierce--; else { pr.dead = true; break; }
+        }
+      }
+      continue;
+    }
     if (!pr.target || pr.target.dead){ pr.dead = true; continue; }
     const d = Math.hypot(pr.target.x - pr.x, pr.target.y - pr.y) || 1;
     pr.x += (pr.target.x - pr.x)/d * pr.speed * dt; pr.y += (pr.target.y - pr.y)/d * pr.speed * dt;
@@ -581,6 +643,11 @@ function draw(){
   for (const pk of G.pickups){ ctx.fillStyle = pk.kind==="gold" ? "#ffd166" : "#6ab8ff"; ctx.beginPath(); ctx.arc(pk.x, pk.y, 7, 0, Math.PI*2); ctx.fill(); }
   // enemies
   for (const e of G.enemies){
+    if (e.telegraph){
+      ctx.strokeStyle = "rgba(255,209,102,.9)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(e.x, e.y, 100, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = "rgba(255,209,102,.12)"; ctx.beginPath(); ctx.arc(e.x, e.y, 100, 0, Math.PI*2); ctx.fill();
+    }
     ctx.fillStyle = e.color; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(e.x-14, e.y-e.r-9, 28, 4);
     ctx.fillStyle = "#ff3860"; ctx.fillRect(e.x-14, e.y-e.r-9, 28*Math.max(0,e.hp/e.maxHp), 4);
@@ -600,6 +667,10 @@ function draw(){
   ctx.fillStyle = "#0a1020"; ctx.fillRect(p.x-6, p.y-6, 12, 12);
   ctx.fillStyle = G.cls.color; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(G.cls.name, p.x, p.y+30);
   if (performance.now() < p.dodgeUntil){ ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, 22, 0, Math.PI*2); ctx.stroke(); }
+  if (G.mouse && G.mouse.down){
+    ctx.strokeStyle = G.cls.color; ctx.beginPath(); ctx.arc(G.mouse.x, G.mouse.y, 10, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p.x, p.y-14); ctx.lineTo(G.mouse.x, G.mouse.y); ctx.stroke();
+  }
   if (G.burstUntil > performance.now()){ ctx.fillStyle = "rgba(255,209,102,.15)"; ctx.fillRect(0,0,W,H); }
   ctx.fillStyle = "#93a7cf"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
   ctx.fillText(`WAVE ${G.wave} · ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} · HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, 20);
@@ -614,14 +685,25 @@ addEventListener("keydown", e => {
   if (k === "p" && state === "paused") resumeGame();
   if (k === " " && G && state === "running") dodge();
   if (k === "b" && G && state === "running") activateBurst();
+  if ((k === "2" || k === "q") && G && state === "running") useSecondary();
 });
 addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
 canvas.addEventListener("pointerdown", e => {
   if (!G || state !== "running") return;
   const rect = canvas.getBoundingClientRect();
-  G.player.tx = Math.max(24, Math.min(W-24, (e.clientX - rect.left) * W / rect.width));
-  G.player.ty = Math.max(STRIP_TOP, Math.min(H-24, (e.clientY - rect.top) * H / rect.height));
+  const cx = (e.clientX - rect.left) * W / rect.width, cy = (e.clientY - rect.top) * H / rect.height;
+  if (e.button === 2){ useSecondary(); return; }
+  G.mouse.x = cx; G.mouse.y = cy; G.mouse.down = true;
+  G.player.tx = Math.max(24, Math.min(W-24, cx));
+  G.player.ty = Math.max(STRIP_TOP, Math.min(H-24, cy));
 });
+canvas.addEventListener("pointermove", e => {
+  if (!G) return;
+  const rect = canvas.getBoundingClientRect();
+  G.mouse.x = (e.clientX - rect.left) * W / rect.width; G.mouse.y = (e.clientY - rect.top) * H / rect.height;
+});
+canvas.addEventListener("pointerup", () => { if (G) G.mouse.down = false; });
+canvas.addEventListener("contextmenu", e => e.preventDefault());
 function dodge(){
   const p = G.player, now = performance.now();
   if (now < p.lastDodge + 900 * (G.derived.dodgeCd||1)) return;

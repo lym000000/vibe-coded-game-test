@@ -293,3 +293,17 @@ attributes Str/Dex/Int), Gem (300 skill / 200 support gems).
 Explicitly out of MVP: 5-link setups, weapon-swap second base,
 full passive tree, item ecosystem (§10 — next phase), second
 ascendancy paths, ads (SCD's main complaint), multiplayer.
+
+## 12. Iteration log (living blueprint)
+
+- ✅ **Round 1 — mouse-aim + second active skill:** hold LMB to aim-fire
+  the base skill toward the cursor (straight projectiles, aim reticle);
+  release to return to auto-cast nearest. Second active skill per class
+  on `2` / `Q` / right-click: Warrior Shockwave Slam (AoE, cd 3s),
+  Ranger Voltaic Mark (heavy aimed bolt, cd 2.5s), Sorceress Ice Nova
+  (ring + slow, cd 2.8s). Boss telegraph ring (0.8s) before slam;
+  hit knockback on every hit.
+- ⏳ **Next:** compact corner HUD + loot drops (colour-coded rarity)
+  with 1-click equip/salvage drawer.
+- ⏳ **Then:** drag/click support-gem linking from the link bar,
+  flask/charge pickups, hit-stop / screen-shake juice.
