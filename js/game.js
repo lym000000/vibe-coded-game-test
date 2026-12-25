@@ -7,7 +7,7 @@ function resizeCanvas(){
   if (!shell || !shell.clientWidth) return;
   canvas.width = shell.clientWidth; canvas.height = shell.clientHeight;
   W = canvas.width; H = canvas.height; STRIP_TOP = Math.max(60, H - 120);
-  if (G && G.player){ G.player.y = Math.max(STRIP_TOP, Math.min(H-24, G.player.y)); G.player.ty = G.player.y; }
+  if (G && G.player){ G.player.y = Math.max(STRIP_TOP, Math.min(H-90, G.player.y)); G.player.ty = G.player.y; }
 }
 addEventListener("resize", resizeCanvas);
 let state = "hub", raf = 0, lastT = 0, G = null;
@@ -40,7 +40,7 @@ function startRun(ch, daily){
   const cls = CLASSES[ch.class], d = derived(ch);
   G = {
     char: ch, cls, derived: d,
-    player: { x: W/2, y: H-60, tx: W/2, ty: H-60, dodgeUntil: 0, lastDodge: 0 },
+    player: { x: W/2, y: H-90, tx: W/2, ty: H-90, dodgeUntil: 0, lastDodge: 0 },
     mouse: { x: W/2, y: 200, down: false },
     enemies: [], projectiles: [], particles: [], pickups: [],
     wave: 1, spawnLeft: 0, spawnTimer: 0, waveActive: false, waveDone: false,
@@ -375,7 +375,7 @@ function update(dt){
     const dx = p.tx - p.x, dy = p.ty - p.y, dist = Math.hypot(dx, dy);
     if (dist > 4){ p.x += dx/dist * Math.min(dist, sp*dt); p.y += dy/dist * Math.min(dist, sp*dt); }
   }
-  p.x = Math.max(24, Math.min(W-24, p.x)); p.y = Math.max(STRIP_TOP, Math.min(H-24, p.y));
+  p.x = Math.max(24, Math.min(W-24, p.x)); p.y = Math.max(STRIP_TOP, Math.min(H-90, p.y));
   // mana regen
   G.mana = Math.min(G.maxMana, G.mana + 14 * G.derived.manaRegen * (G.manaRegenMul||1) * dt);
   if (G.secTimer > 0) G.secTimer -= dt;
@@ -556,7 +556,7 @@ canvas.addEventListener("pointerdown", e => {
   if (e.button === 2){ useSecondary(); return; }
   G.mouse.x = cx; G.mouse.y = cy; G.mouse.down = true;
   G.player.tx = Math.max(24, Math.min(W-24, cx));
-  G.player.ty = Math.max(STRIP_TOP, Math.min(H-24, cy));
+  G.player.ty = Math.max(STRIP_TOP, Math.min(H-90, cy));
 });
 canvas.addEventListener("pointermove", e => {
   if (!G) return;
