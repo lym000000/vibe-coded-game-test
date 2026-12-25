@@ -382,5 +382,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   PoE2DB; enemy XP scaled (goblin 30, slime 60, bat 45, boss 800)
   so Lv 5 ascendancy lands in ~10–15 waves instead of ~50.
   Tagged **v1.0** (commit `c909e52`).
-- ⏳ **Next:** post-v1.0 ideas only if requested (Duelist/Marauder
-  classes, stash tabs, endgame maps).
+- ✅ **Round 22 — 11th class (reference-first):** Duelist — Sword
+  Slash / Shield Slam, Master at Arms / Knight (PoE2DB), 12-node
+  tree, Weapon Mastery spirit gem.
+- ⏳ **Next:** 12th class (Marauder), stash tabs.
+- ⏳ **Then:** endgame maps (wave 50+ named bosses).
