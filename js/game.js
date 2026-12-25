@@ -50,7 +50,7 @@ function startRun(ch, daily){
   };
   hubEl.classList.add("hidden"); createEl.classList.add("hidden"); treeEl.classList.add("hidden");
   gameArea.classList.remove("hidden");
-  $("charHud").textContent = `${ch.name} · ${cls.name} Lv ${ch.level}`;
+  $("charHud").textContent = `${ch.name} Â· ${cls.name} Lv ${ch.level}`;
   $("overOverlay").classList.add("hidden"); $("pauseOverlay").classList.add("hidden");
   resizeCanvas();
   updateLinkBar(); nextWave(); state = "running"; lastT = performance.now();
@@ -65,7 +65,7 @@ function nextWave(){
     let s = (G.seed || 1) + n * 7919; s = (s * 1103515245 + 12345) >>> 0;
     G.waveMod = ["Fast", "Armoured", "Fire Resist", "Cold Resist", "Lightning Resist"][s % 5];
   } else G.waveMod = null;
-  $("waveHud").textContent = String(n) + (G.waveMod ? " ⚡" + G.waveMod : "");
+  $("waveHud").textContent = String(n) + (G.waveMod ? " âš¡" + G.waveMod : "");
 }
 function spawnEnemy(){
   const n = G.wave; let type = "goblin";
@@ -231,7 +231,7 @@ function makePicks(){
   pool.push({ title: "Mana Flow", desc: "+25% mana regen this run" });
   pool.push({ title: "Warrior's Vigor", desc: "+15 max HP this run" });
   const fusedEligible = !G.fused && (G.cls.name==="Ranger" || G.cls.name==="Sorceress") && G.links.some(l=>l.kind==="skill"&&l.id==="fire") && G.links.some(l=>l.kind==="support"&&l.id==="chain");
-  if (fusedEligible) pool.push({ title: "★ FUSION: Fireworks", desc: "Fireball child explodes and chains lightning. Replaces Fireball link.", fusion:true });
+  if (fusedEligible) pool.push({ title: "â˜… FUSION: Fireworks", desc: "Fireball child explodes and chains lightning. Replaces Fireball link.", fusion:true });
   const picks = [], used = new Set();
   while (picks.length < 3 && pool.length){
     const i = Math.floor(Math.random()*pool.length); const p = pool.splice(i,1)[0];
@@ -261,101 +261,93 @@ function showAscendancy(){
 }
 function updateLinkBar(){
   const bar = $("linkBar"); if (!G) return;
-  let html = `<div class="gemslot base">${G.cls.base} · ${G.cls.name}</div>`;
+  let html = `<div class="gemslot base">${G.cls.base} Â· ${G.cls.name}</div>`;
   for (const l of G.links){
     const d = l.kind === "skill" ? SKILLS[l.id] : SUPPORTS[l.id];
     html += `<div class="gemslot">${d.name}${l.kind==="support" ? " (support)" : ""}</div>`;
   }
   for (let i = G.links.length; i < 5; i++) html += `<div class="gemslot empty">Empty socket</div>`;
-  html += `<span style="color:var(--muted);font-size:.85rem">Links: ${G.links.length}/5 · Score ${G.score} · Kills ${G.kills}</span>`;
+  html += `<span style="color:var(--muted);font-size:.85rem">Links: ${G.links.length}/5 Â· Score ${G.score} Â· Kills ${G.kills}</span>`;
   bar.innerHTML = html;
 }
 function renderInventory(){
-  const list = $("invPanel"); list.innerHTML = "";
+  const list = $("invPanel");
   const ch = G.char;
-  list.innerHTML = `<h3 style="margin-top:0">🎒 Inventory</h3><p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Equipment grid · Stash below · Gold ${ch.gold||0}</p>`;
-  // Equipment grid (PoE2-style slots)
-  const grid = document.createElement("div"); grid.style.cssText = "display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px";
+  const sel = G.selItem || null;
+  let html = `<h3 style="margin-top:0">ðŸŽ’ INVENTORY</h3>
+    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Chaos ${ch.orbs.chaos||0} Â· Exalted ${ch.orbs.exalted||0} Â· Divine ${ch.orbs.divine||0} Â· Gold ${ch.gold||0}</p>`;
+  // Equipment grid â€” PoE2-style slot tiles
+  html += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">`;
   for (const slot of SLOTS){
     const it = ch.equipped[slot];
-    const cell = document.createElement("div"); cell.style.cssText = `border:1px solid ${it ? RARITY[it.rarity].color : "var(--line)"};border-radius:8px;padding:8px 4px;text-align:center;background:${it ? "#101c3d" : "transparent"};font-size:.75rem`;
-    cell.innerHTML = it ? `<b style="color:${RARITY[it.rarity].color}">${it.slot}</b><br><small>${escapeHtml(it.name)}</small>` : `${slot}<br><small style="color:var(--muted)">empty</small>`;
-    grid.appendChild(cell);
+    html += it
+      ? `<div style="border:2px solid ${RARITY[it.rarity].color};border-radius:8px;background:#101c3d;padding:10px 4px;text-align:center;cursor:pointer" data-slot="${slot}" title="${escapeHtml(it.name)}"><b style="color:${RARITY[it.rarity].color};font-size:.8rem">${it.slot[0]}</b><br><small>${escapeHtml(it.name.split(' ')[0])}</small></div>`
+      : `<div style="border:1px dashed var(--line);border-radius:8px;padding:10px 4px;text-align:center;color:var(--muted);font-size:.75rem">${slot}</div>`;
   }
-  list.appendChild(grid);
-  // Bench header: orbs + gamble
-  const bench = document.createElement("div"); bench.className = "card";
-  bench.innerHTML = `<b style="color:var(--gold)">⚒ Bench</b> <small>Chaos ${ch.orbs.chaos||0} · Exalted ${ch.orbs.exalted||0} · Divine ${ch.orbs.divine||0} · Gold ${ch.gold||0}</small>`;
-  const gb = document.createElement("button"); gb.className = "btn primary"; gb.style.padding = "6px 12px"; gb.textContent = "🎲 Gamble 40g";
-  gb.disabled = (ch.gold||0) < 40;
-  gb.onclick = () => { ch.gold -= 40; ch.inventory.push(rollItem(ch)); saveSave(save); renderInventory(); };
-  bench.appendChild(document.createElement("br")); bench.appendChild(gb);
-  list.appendChild(bench);
-  const equipped = Object.values(ch.equipped);
-  if (equipped.length){
-    const h = document.createElement("div"); h.innerHTML = `<b style="color:var(--accent)">Equipped</b>`;
-    list.appendChild(h);
-    for (const it of equipped){
-      const d = document.createElement("div"); d.className = "card pick";
-      d.innerHTML = `<b style="color:${RARITY[it.rarity].color}">${escapeHtml(it.name)}</b><small>${itemText(it)} · equipped in ${it.slot}</small>`;
-      const un = document.createElement("button"); un.className = "btn"; un.style.padding = "6px 12px"; un.style.marginTop = "6px"; un.textContent = "Unequip";
-      un.onclick = () => { delete ch.equipped[it.slot]; ch.inventory.push(it); saveSave(save); renderInventory(); };
-      d.appendChild(un); list.appendChild(d);
-    }
-  }
-  if (!ch.inventory.length){
-    const d = document.createElement("div"); d.className = "card"; d.textContent = "No drops yet — kill enemies, touch the coloured diamonds.";
-    list.appendChild(d);
-  }
+  html += `</div>`;
+  // Stash grid â€” tiles, click to select
+  html += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">`;
+  if (!ch.inventory.length) html += `<p style="color:var(--muted);grid-column:1/-1">Stash empty â€” kill enemies, touch the coloured diamonds.</p>`;
   for (const it of ch.inventory){
-    const d = document.createElement("div"); d.className = "card pick";
-    d.innerHTML = `<b style="color:${RARITY[it.rarity].color}">${escapeHtml(it.name)}</b><small>${itemText(it)}</small>`;
-    const row = document.createElement("div"); row.style.display = "flex"; row.style.gap = "6px"; row.style.marginTop = "6px";
-    const eq = document.createElement("button"); eq.className = "btn primary"; eq.style.padding = "6px 12px"; eq.textContent = "Equip";
-    eq.disabled = it.req > ch.level;
-    eq.onclick = () => { ch.equipped[it.slot] = it; ch.inventory = ch.inventory.filter(x => x !== it); saveSave(save); renderInventory(); };
-    const sv = document.createElement("button"); sv.className = "btn"; sv.style.padding = "6px 12px"; sv.textContent = `Salvage +${it.rarity==="unique"?30:it.rarity==="rare"?15:it.rarity==="magic"?8:4}g`;
-    sv.onclick = () => { ch.gold += it.rarity==="unique"?30:it.rarity==="rare"?15:it.rarity==="magic"?8:4; ch.inventory = ch.inventory.filter(x => x !== it); saveSave(save); renderInventory(); };
-    const rf = document.createElement("button"); rf.className = "btn"; rf.style.padding = "6px 12px"; rf.textContent = "⚒ Reforge 10g";
-    rf.disabled = (ch.gold||0) < 10;
-    rf.onclick = () => { ch.gold -= 10; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.85 + Math.random()*0.5))); saveSave(save); renderInventory(); };
-    const up = document.createElement("button"); up.className = "btn"; up.style.padding = "6px 12px"; up.textContent = "⬆ Upgrade 15g+💠";
-    up.disabled = (ch.gold||0) < 15 || (ch.orbs.divine||0) < 1;
-    up.onclick = () => { ch.gold -= 15; ch.orbs.divine -= 1; it.ilvl++; it.req++; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.round(it.bonus[k] * 1.2); saveSave(save); renderInventory(); };
-    const orbsRow = document.createElement("div"); orbsRow.style.display = "flex"; orbsRow.style.gap = "6px"; orbsRow.style.marginTop = "6px";
-    const chaos = document.createElement("button"); chaos.className = "btn"; chaos.style.padding = "6px 10px"; chaos.textContent = "🔵 Chaos";
-    chaos.disabled = (ch.orbs.chaos||0) < 1;
-    chaos.onclick = () => { ch.orbs.chaos--; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.85 + Math.random()*0.5))); saveSave(save); renderInventory(); };
-    const exalt = document.createElement("button"); exalt.className = "btn"; exalt.style.padding = "6px 10px"; exalt.textContent = "🟡 Exalted";
-    exalt.disabled = (ch.orbs.exalted||0) < 1;
-    exalt.onclick = () => { ch.orbs.exalted--; if (!it.bonus.hp) it.bonus.hp = 10 + Math.floor(Math.random()*15); if (!it.bonus.mana) it.bonus.mana = 10 + Math.floor(Math.random()*10); if (!it.bonus.dmgPct) it.bonus.dmgPct = 4 + Math.floor(Math.random()*7); saveSave(save); renderInventory(); };
-    const divine = document.createElement("button"); divine.className = "btn"; divine.style.padding = "6px 10px"; divine.textContent = "💠 Divine";
-    divine.disabled = (ch.orbs.divine||0) < 1;
-    divine.onclick = () => { ch.orbs.divine--; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.9 + Math.random()*0.4))); saveSave(save); renderInventory(); };
-    orbsRow.appendChild(chaos); orbsRow.appendChild(exalt); orbsRow.appendChild(divine);
-    row.appendChild(eq); row.appendChild(sv); row.appendChild(rf); row.appendChild(up); d.appendChild(row); d.appendChild(orbsRow);
-    list.appendChild(d);
+    html += `<div data-item="${it.id}" style="border:2px solid ${sel && sel.id===it.id ? RARITY[it.rarity].color : "var(--line)"};border-radius:8px;background:${sel && sel.id===it.id ? "#16264f" : "#101c3d"};padding:12px 4px;text-align:center;cursor:pointer" title="${escapeHtml(it.name)} Â· ${itemText(it)}"><b style="color:${RARITY[it.rarity].color};font-size:.85rem">${it.slot[0]}</b><br><small>${escapeHtml(it.name.split(' ')[0])}</small></div>`;
   }
+  html += `</div>`;
+  // Selected item detail + actions
+  if (sel && ch.inventory.includes(sel)){
+    html += `<div class="card pick"><b style="color:${RARITY[sel.rarity].color}">${escapeHtml(sel.name)}</b><small>${itemText(sel)}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn primary" style="padding:6px 12px" data-act="equip" ${sel.req > ch.level ? "disabled" : ""}>Equip</button>
+      <button class="btn" style="padding:6px 12px" data-act="salvage">Salvage +${sel.rarity==="unique"?30:sel.rarity==="rare"?15:sel.rarity==="magic"?8:4}g</button>
+      <button class="btn" style="padding:6px 12px" data-act="reforge" ${(ch.gold||0)<10 ? "disabled" : ""}>âš’ Reforge 10g</button>
+      <button class="btn" style="padding:6px 12px" data-act="upgrade" ${(ch.gold||0)<15 || (ch.orbs.divine||0)<1 ? "disabled" : ""}>â¬† Upgrade 15g+ðŸ’ </button>
+      <button class="btn" style="padding:6px 10px" data-act="chaos" ${(ch.orbs.chaos||0)<1 ? "disabled" : ""}>ðŸ”µ Chaos</button>
+      <button class="btn" style="padding:6px 10px" data-act="exalt" ${(ch.orbs.exalted||0)<1 ? "disabled" : ""}>ðŸŸ¡ Exalted</button>
+      <button class="btn" style="padding:6px 10px" data-act="divine" ${(ch.orbs.divine||0)<1 ? "disabled" : ""}>ðŸ’  Divine</button></div></div>`;
+  } else {
+    html += `<p style="color:var(--muted);font-size:.85rem">Select a stash tile to equip, salvage, reforge, upgrade, or use orbs.</p>`;
+  }
+  html += `<button class="btn primary" style="padding:8px 14px;margin-top:8px" id="gambleBtn" ${(ch.gold||0)<40 ? "disabled" : ""}>ðŸŽ² Gamble 40g</button>`;
+  list.innerHTML = html;
+  list.querySelectorAll("[data-item]").forEach(el => el.onclick = () => { G.selItem = ch.inventory.find(x => x.id === el.dataset.item); renderInventory(); });
+  list.querySelectorAll("[data-slot]").forEach(el => el.onclick = () => { const it = ch.equipped[el.dataset.slot]; if (it){ delete ch.equipped[it.slot]; ch.inventory.push(it); saveSave(save); renderInventory(); } });
+  const gb = list.querySelector("#gambleBtn"); if (gb) gb.onclick = () => { ch.gold -= 40; ch.inventory.push(rollItem(ch)); saveSave(save); renderInventory(); };
+  const act = list.querySelector("[data-act]");
+  list.querySelectorAll("[data-act]").forEach(btn => btn.onclick = () => {
+    const it = sel; const a = btn.dataset.act;
+    if (a === "equip"){ ch.equipped[it.slot] = it; ch.inventory = ch.inventory.filter(x => x !== it); }
+    else if (a === "salvage"){ ch.gold += it.rarity==="unique"?30:it.rarity==="rare"?15:it.rarity==="magic"?8:4; ch.inventory = ch.inventory.filter(x => x !== it); }
+    else if (a === "reforge"){ ch.gold -= 10; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.85 + Math.random()*0.5))); }
+    else if (a === "upgrade"){ ch.gold -= 15; ch.orbs.divine -= 1; it.ilvl++; it.req++; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.round(it.bonus[k] * 1.2); }
+    else if (a === "chaos"){ ch.orbs.chaos--; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.85 + Math.random()*0.5))); }
+    else if (a === "exalt"){ ch.orbs.exalted--; if (!it.bonus.hp) it.bonus.hp = 10 + Math.floor(Math.random()*15); if (!it.bonus.mana) it.bonus.mana = 10 + Math.floor(Math.random()*10); if (!it.bonus.dmgPct) it.bonus.dmgPct = 4 + Math.floor(Math.random()*7); }
+    else if (a === "divine"){ ch.orbs.divine--; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.9 + Math.random()*0.4))); }
+    saveSave(save); renderInventory();
+  });
 }
-function openInventory(){ openPanels(); }
-function closeInventory(){ closePanels(); }
 function renderLinkPool(){
-  const pool = $("skillsPanel"); pool.innerHTML = "";
-  pool.innerHTML = `<h3 style="margin-top:0">⚔ Skills</h3><p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5 sockets · click to link / unlink</p>`;
-  const baseRow = document.createElement("div"); baseRow.className = "card pick";
-  baseRow.innerHTML = `<b>${G.cls.base}</b> <small>base · Lv ${G.char.level}</small><br><small>${G.cls.secondary} (skill 2)</small>`;
-  pool.appendChild(baseRow);
+  const pool = $("skillsPanel");
+  const sockets = Array.from({length:5}, (_,i) => `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid ${G.links[i] ? "var(--accent)" : "var(--line)"};background:${G.links[i] ? "#0d3a2e" : "transparent"};margin-right:4px"></span>`).join("");
+  let html = `<h3 style="margin-top:0">âš” SKILLS</h3>
+    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5 Â· STR ${G.char.class==="warrior"?18:8} Â· DEX ${G.char.class==="ranger"?18:8} Â· INT ${G.char.class==="sorceress"||G.char.class==="witch"?18:8}</p>`;
+  html += `<div class="card pick"><b>${G.cls.base}</b> <small>Lv ${G.char.level} Â· DPS ~${Math.round(G.cls.dmg * G.derived.dmgMul * 10)}</small><br><small>${G.cls.secondary} (skill 2)</small><br><span style="margin-top:6px;display:block">${sockets}</span></div>`;
+  html += `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">`;
   const all = [...Object.entries(SKILLS).map(([id,s]) => ({id, ...s, kind:"skill"})),
                ...Object.entries(SUPPORTS).map(([id,s]) => ({id, ...s, kind:"support"}))];
   for (const g of all){
     const linked = G.links.some(l => l.kind === g.kind && l.id === g.id);
-    const d = document.createElement("div"); d.className = "card pick";
-    d.innerHTML = `<b>${g.name}</b><small>${g.desc}</small><br><small>${linked ? "✓ Linked" : G.links.length >= 5 ? "Sockets full (5/5)" : "Click to link"}</small>`;
-    if (!linked && G.links.length < 5) d.onclick = () => { G.links.push({kind:g.kind, id:g.id}); updateLinkBar(); renderLinkPool(); };
-    if (linked) d.onclick = () => { G.links = G.links.filter(l => !(l.kind===g.kind && l.id===g.id)); updateLinkBar(); renderLinkPool(); };
-    pool.appendChild(d);
+    html += `<div data-gem="${g.kind}:${g.id}" style="border:1px solid ${linked ? "var(--accent)" : "var(--line)"};border-radius:8px;padding:8px 4px;text-align:center;cursor:pointer;background:${linked ? "#0d3a2e" : "#101c3d"}" title="${g.desc}"><b style="font-size:.8rem">${g.name}</b><br><small>${linked ? "âœ“" : "â—‹"}</small></div>`;
   }
+  html += `</div>`;
+  pool.innerHTML = html;
+  pool.querySelectorAll("[data-gem]").forEach(el => el.onclick = () => {
+    const [kind, id] = el.dataset.gem.split(":");
+    if (G.links.some(l => l.kind === kind && l.id === id)) G.links = G.links.filter(l => !(l.kind===kind && l.id===id));
+    else if (G.links.length < 5) G.links.push({kind, id});
+    updateLinkBar(); renderLinkPool();
+  });
 }
+  const ch = G.char;
+function openInventory(){ openPanels(); }
+function closeInventory(){ closePanels(); }
 function openPanels(){ if (!G || state !== "running") return; state = "panels"; cancelAnimationFrame(raf); renderLinkPool(); renderInventory(); $("panelsOverlay").classList.remove("hidden"); }
 function closePanels(){ if (state !== "panels") return; $("panelsOverlay").classList.add("hidden"); state = "running"; lastT = performance.now(); raf = requestAnimationFrame(loop); }
 function loop(t){
@@ -478,17 +470,17 @@ function update(dt){
   $("chargeHud").textContent = `${G.charges} / 10`;
   $("burstBtn").disabled = G.charges < 10;
   if (performance.now() < G.burstUntil) $("chargeHud").textContent = "BURST!";
-  $("secHud").textContent = `⚡ 2: ${G.cls.secondary} ${G.secTimer > 0 ? Math.ceil(G.secTimer) + "s" : "ready"}`;
+  $("secHud").textContent = `âš¡ 2: ${G.cls.secondary} ${G.secTimer > 0 ? Math.ceil(G.secTimer) + "s" : "ready"}`;
 }
 function endRun(){
   if (G.over) return; G.over = true; state = "over"; cancelAnimationFrame(raf);
   const isRecord = G.wave > (G.char.bestWave||0);
   if (G.char.bestWave < G.wave) G.char.bestWave = G.wave;
   saveSave(save);
-  $("overText").innerHTML = `<b style="color:var(--pink)">WAVE ${G.wave}</b>${isRecord ? " ★ NEW BEST!" : ""}<br>` +
-    `${G.kills} kills · ${G.score} score · ${G.runXp} XP earned<br>` +
-    `Gold: ${G.char.gold||0} · Inventory: ${G.char.inventory.length} items<br>` +
-    `Character Lv ${G.char.level} · Best wave ${G.char.bestWave}`;
+  $("overText").innerHTML = `<b style="color:var(--pink)">WAVE ${G.wave}</b>${isRecord ? " â˜… NEW BEST!" : ""}<br>` +
+    `${G.kills} kills Â· ${G.score} score Â· ${G.runXp} XP earned<br>` +
+    `Gold: ${G.char.gold||0} Â· Inventory: ${G.char.inventory.length} items<br>` +
+    `Character Lv ${G.char.level} Â· Best wave ${G.char.bestWave}`;
   $("overOverlay").classList.remove("hidden");
 }
 function draw(){
@@ -517,7 +509,7 @@ function draw(){
     ctx.fillStyle = e.color; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(e.x-14, e.y-e.r-9, 28, 4);
     ctx.fillStyle = "#ff3860"; ctx.fillRect(e.x-14, e.y-e.r-9, 28*Math.max(0,e.hp/e.maxHp), 4);
-    if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("★", e.x, e.y-e.r-12); }
+    if (e.elite){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("â˜…", e.x, e.y-e.r-12); }
   }
   // projectiles
   for (const pr of G.projectiles){
@@ -540,7 +532,7 @@ function draw(){
   }
   if (G.burstUntil > performance.now()){ ctx.fillStyle = "rgba(255,209,102,.15)"; ctx.fillRect(0,0,W,H); }
   ctx.fillStyle = "#93a7cf"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " · ⚡" + G.waveMod : ""} · ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} · HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, 20);
+  ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " Â· âš¡" + G.waveMod : ""} Â· ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} Â· HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, 20);
 }
 // input
 const keys = new Set();
@@ -595,7 +587,7 @@ $("burstBtn").onclick = activateBurst;
 $("invBtn").onclick = openPanels;
 $("linkBtn").onclick = openPanels;
 $("closePanels").onclick = closePanels;
-$("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
+$("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "ðŸ”Š Sound: On" : "ðŸ”‡ Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
 function touchHold(el, key){ el.addEventListener("pointerdown", e => { e.preventDefault(); keys.add(key); }); el.addEventListener("pointerup", () => keys.delete(key)); el.addEventListener("pointerleave", () => keys.delete(key)); }
 touchHold($("tLeft"), "arrowleft"); touchHold($("tRight"), "arrowright");
 $("tDodge").addEventListener("click", () => { if (G && state === "running") dodge(); });
