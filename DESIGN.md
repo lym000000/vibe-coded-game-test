@@ -504,4 +504,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   3 picks.
 - ✅ **v1.7** — resist symmetry + Warrior fusion. Tagged
   **v1.7**.
+- ✅ **Round 49 — ailment visibility + fusion payoff:**
+  ignite (orange dot) and shock (⚡) are drawn on enemies.
+  A fused Fireball child splashes at radius 90 / 50% damage
+  instead of 60 / 40%.
 - ⏳ **Next:** post-v1.7 polish only if requested.

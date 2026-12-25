@@ -223,7 +223,7 @@ function onHit(proj, e){
   if (G.links.some(l=>l.kind==="support"&&l.id==="tectonic")){ G.particles.push({ x: e.x, y: e.y, life: 1, r: 18, color: "#ff9a3c" }); dmg += 4; }
   if (G.links.some(l=>l.kind==="support"&&l.id==="profusion")) G.charges = Math.min(10, G.charges + 1);
   damage(e, dmg);
-  if (proj.skill === "fire") splash(e, dmg*0.4);
+  if (proj.skill === "fire") splash(e, G.fused ? dmg*0.5 : dmg*0.4, G.fused ? 90 : 60);
   // children fire from the hit point, in link order
   for (const link of G.links){
     if (link.kind !== "skill") continue;
@@ -247,8 +247,8 @@ function fireChild(skillId, fromEnemy){
   }
   if (G.char.ascendancy === "gathering") G.charges = Math.min(10, G.charges + 1);
 }
-function splash(e, dmg){
-  for (const o of G.enemies) if (o !== e && Math.hypot(o.x-e.x, o.y-e.y) < 60) damage(o, dmg);
+function splash(e, dmg, radius = 60){
+  for (const o of G.enemies) if (o !== e && Math.hypot(o.x-e.x, o.y-e.y) < radius) damage(o, dmg);
 }
 function damage(e, amt){
   if (e.armoured) amt *= 0.7;
@@ -706,6 +706,8 @@ function draw(){
     if (e.named){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 13px Georgia,serif"; ctx.textAlign = "center"; ctx.fillText(e.name, e.x, e.y - e.r - 14); }
     if (e.ancient){ ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 6, 0, Math.PI * 2); ctx.stroke(); }
     if (e.miniBoss){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText("MINI-BOSS", e.x, e.y - e.r - 12); }
+    if (e.ignite > 0){ ctx.fillStyle = "#ff6a3c"; ctx.beginPath(); ctx.arc(e.x + e.r + 4, e.y - e.r - 4, 3, 0, Math.PI * 2); ctx.fill(); }
+    if (e.shock > 0){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText("⚡", e.x - e.r - 4, e.y - e.r - 4); }
   }
   // projectiles
   for (const pr of G.projectiles){
