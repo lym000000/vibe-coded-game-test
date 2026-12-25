@@ -100,6 +100,7 @@ function spawnEnemy(){
   const roll = Math.random();
   if (n % 10 === 0 && G.spawnLeft === 1) type = "boss";
   else if (n >= 10 && roll < 0.12) type = "boss";
+  else if (n >= 15 && roll >= 0.55 && roll < 0.70) type = "wraith";
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];

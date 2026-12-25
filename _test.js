@@ -117,5 +117,9 @@ vm.runInContext(`
   // passive tree: crit node grants damage
   startRun(newChar('ranger', 'Crit Test')); G.char.nodes.push("crit");
   if (derived(G.char).dmgMul < 1.10) throw new Error('crit node missing');
+  // wraith unlocks at wave 15
+  G.wave = 15; G.spawnLeft = 24; let wraith = null;
+  for (let i = 0; i < 60 && !wraith; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "wraith") wraith = e; }
+  if (!wraith || !wraith.flying) throw new Error('wraith spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

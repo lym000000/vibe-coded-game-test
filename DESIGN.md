@@ -488,4 +488,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Pact heal, Rage +2s BURST, and second-skill damage nodes.
 - ✅ **v1.5** — passive-tree sweep: most nodes live. Tagged
   **v1.5**.
+- ✅ **Round 44 — 4th enemy type:** Wraith — fast flyer
+  (speed 160, dmg 12, 75 XP), unlocks at wave 15 in a distinct
+  roll band so bat/slime rates don't change.
 - ⏳ **Next:** post-v1.5 polish only if requested.
