@@ -517,4 +517,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 53 — BURST-ready ring:** at 10 charges a pulsing
   gold ring draws around the player, so BURST timing is
   readable without looking at the HUD.
-- ⏳ **Next:** post-v1.9 polish only if requested.
+- ✅ **v2.0** — full system pass: 12 classes, every spirit gem
+  and ascendancy live, five enemy types, named/Ancient bosses,
+  loot filter + batch salvage + stash tabs, difficulty select,
+  low-HP and BURST-ready indicators. Tagged **v2.0**.
+- ⏳ **Next:** post-v2.0 polish only if requested.
