@@ -105,5 +105,8 @@ vm.runInContext(`
   const galeEnemy = { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" };
   onHit({ dmg: 10, skill: "base", vx: 0, x: 100, y: 100 }, galeEnemy);
   if (galeEnemy.hp > 89) throw new Error('constant gale surge missing');
+  // Force of Will: mana regen bonus via derived()
+  startRun(newChar('sorceress', 'Force Test')); G.char.ascendancy = "force";
+  if (derived(G.char).manaRegen < 1.2) throw new Error('force of will regen missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

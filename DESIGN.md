@@ -465,4 +465,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   armour-break). Joins Earthbreaker / Ancestral / Mountain
   Splitter / Endless Munitions / Projectile Proximity /
   Gathering Wind.
+- ✅ **Round 38 — more ascendancies wired:** Force of Will
+  (mana regen +20% via derived()), Phased Form (contact
+  damage −30%), Now and Again (30% chance a hit repeats at
+  30% damage), Relentless Pursuit (slows don't apply).
 - ⏳ **Next:** post-v1.3 polish only if requested.

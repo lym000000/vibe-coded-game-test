@@ -35,6 +35,7 @@ function derived(ch){
   if (ch.class === "mercenary") d.dmgMul *= 1.10; // War Banner spirit gem
   if (ch.class === "templar") d.dmgMul *= 1.15; // Holy Wrath spirit gem
   if (ch.class === "duelist") d.dmgMul *= 1.05; // Weapon Mastery spirit gem
+  if (ch.ascendancy === "force") d.manaRegen *= 1.20; // Force of Will: mana shield feeds regen
   return d;
 }
 function dailySeed(){ const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); }
@@ -171,6 +172,7 @@ function onHit(proj, e){
   if (G.char.ascendancy === "tempest" && Math.random() < 0.3) dmg *= 1.5; // Tempest Caller: storm crit
   if (G.char.ascendancy === "gale") dmg *= 1 + Math.min(0.2, (G.surge || 0) * 0.02); // Constant Gale: surge damage
   if (G.char.ascendancy === "anvil") dmg *= 1.1; // Anvil's Weight: break armour for extra damage
+  if (G.char.ascendancy === "nowagain" && Math.random() < 0.3) damage(e, dmg * 0.3); // Now and Again: hits repeat at 30%
   // knockback away from player (straight shots push more)
   const ka = Math.atan2(e.y - G.player.y, e.x - G.player.x), kp = proj.vx ? 10 : 6;
   e.x += Math.cos(ka)*kp; e.y += Math.sin(ka)*kp;
@@ -534,7 +536,7 @@ function update(dt){
   // enemies
   for (const e of G.enemies){
     if (e.dead) continue;
-    const slowed = performance.now() < e.slowUntil ? 0.55 : 1;
+    const slowed = G.char.ascendancy === "relentless" ? 1 : performance.now() < e.slowUntil ? 0.55 : 1;
     const dxe = p.x - e.x, dye = p.y - e.y, d = Math.hypot(dxe, dye) || 1;
     e.x += dxe/d * e.speed * slowed * dt + Math.sin(performance.now()/700 + e.wobble) * 12 * dt;
     e.y += dye/d * e.speed * slowed * dt;
@@ -553,7 +555,7 @@ function update(dt){
     if (d < e.r + 16){
       if (performance.now() >= p.dodgeUntil){
         if (G.char.class === "sorceress" && G.mana >= e.dmg * 0.2){ G.mana -= e.dmg * 0.2; }
-        else G.hp -= e.dmg;
+        else G.hp -= G.char.ascendancy === "phased" ? e.dmg * 0.7 : e.dmg; // Phased Form: 30% less after being hit
         e.y = Math.max(30, e.y - 30);
         if (G.hp <= 0) endRun();
       }
