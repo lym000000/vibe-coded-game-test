@@ -14,4 +14,26 @@ vm.runInContext(all, window, { filename: 'bundle.js' });
 vm.runInContext(`renderHub(); save.characters[0] = newChar('warrior', 'Test Exile'); saveSave(save); startRun(save.characters[0]); openPanels(); renderLinkPool(); renderInventory();`, window);
 if (!window.document.querySelector('#panelsOverlay')) throw new Error('panels missing');
 if (!window.document.querySelector('#skillsPanel')) throw new Error('skills panel missing');
-console.log('SMOKE OK: hub + startRun + panels, no null-char errors');
+// loot filter + batch salvage
+vm.runInContext(`
+  const ch = save.characters[0];
+  ch.gold = 0; ch.lootFilter = { minRarity: "magic", minIlvl: 0 };
+  ch.inventory = [
+    { id: "t1", slot: "Gloves", rarity: "normal", ilvl: 1, req: 1, bonus: { hp: 5 }, name: "Normal Gloves of Shadow" },
+    { id: "t2", slot: "Gloves", rarity: "normal", ilvl: 2, req: 1, bonus: { hp: 6 }, name: "Normal Gloves of Stone" },
+    { id: "t3", slot: "Ring", rarity: "magic", ilvl: 2, req: 1, bonus: { dmgPct: 5 }, name: "Magic Ring of Power" },
+    { id: "t4", slot: "Helm", rarity: "unique", ilvl: 3, req: 2, bonus: { hp: 12 }, name: "Unique Helm of Ember" },
+  ];
+  if (passesLootFilter(ch, ch.inventory[0], false)) throw new Error('normal should be filtered out by magic min');
+  if (!passesLootFilter(ch, ch.inventory[2], false)) throw new Error('magic should pass');
+  if (!passesLootFilter(ch, ch.inventory[0], true)) throw new Error('boss drops always kept');
+  renderInventory();
+  if (!document.querySelector('[data-batch="normal"]')) throw new Error('batch buttons missing');
+  if (!document.querySelector('[data-filter="minRarity"]')) throw new Error('loot filter missing');
+  document.querySelector('[data-batch="normal"]').click();
+  if (ch.inventory.length !== 2 || ch.gold !== 8) throw new Error('batch normal failed: ' + ch.inventory.length + ' items, ' + ch.gold + 'g');
+  renderInventory();
+  document.querySelector('[data-batch="belowUnique"]').click();
+  if (ch.inventory.length !== 1 || ch.inventory[0].rarity !== "unique" || ch.gold !== 16) throw new Error('batch belowUnique failed');
+`, window);
+console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

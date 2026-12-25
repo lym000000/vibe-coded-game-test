@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 // ---------- game ----------
 const canvas = $("game"), ctx = canvas.getContext("2d");
 let W = canvas.width, H = canvas.height, STRIP_TOP = H - 120;
@@ -193,7 +193,13 @@ function damage(e, amt){
     if (e.type === "boss" || Math.random() < 0.35){
       const it = rollItem(G.char);
       if (e.type === "boss" && it.rarity === "normal") it.rarity = "rare";
-      G.pickups.push({ x: e.x, y: e.y, kind: "item", item: it });
+      if (!passesLootFilter(G.char, it, e.type === "boss")){
+        // below the loot filter: auto-salvage on drop instead of cluttering the field
+        G.char.gold = (G.char.gold || 0) + (SALVAGE_GOLD[it.rarity] || 4); saveSave(save);
+        G.particles.push({ x: e.x, y: e.y, life: 1, r: 10, color: "#ffd166" });
+      } else {
+        G.pickups.push({ x: e.x, y: e.y, kind: "item", item: it });
+      }
     }
     if (Math.random() < 0.20) G.pickups.push({ x: e.x + 14, y: e.y, kind: "flask" });
     if (Math.random() < 0.15) G.pickups.push({ x: e.x - 14, y: e.y, kind: "charge" });
@@ -284,6 +290,13 @@ function renderInventory(){
   const sel = G.selItem || null;
   let html = `<h3 style="margin-top:0">Ã°Å¸Å½â€™ INVENTORY</h3>
     <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Chaos ${ch.orbs.chaos||0} Ã‚Â· Exalted ${ch.orbs.exalted||0} Ã‚Â· Divine ${ch.orbs.divine||0} Ã‚Â· Gold ${ch.gold||0} <button class="btn primary" style="padding:4px 10px;margin-left:8px" id="gambleBtn" ${(ch.gold||0)<40 ? "disabled" : ""}>Gamble 40g</button></p>`;
+  normalizeChar(ch);
+  const lf = ch.lootFilter || { minRarity: "normal", minIlvl: 0 };
+  html += `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#101c3d">`
+    + `<b style="font-size:.85rem">Loot filter</b>`
+    + `<label style="font-size:.85rem">Min rarity <select data-filter="minRarity" style="background:#14161d;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 6px">${["normal","magic","rare","unique"].map(r=>`<option value="${r}"${lf.minRarity===r?" selected":""}>${RARITY[r].label}</option>`).join("")}</select></label>`
+    + `<label style="font-size:.85rem">Min ilvl <select data-filter="minIlvl" style="background:#14161d;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 6px">${[0,1,3,5,10].map(v=>`<option value="${v}"${(+lf.minIlvl||0)===v?" selected":""}>${v}</option>`).join("")}</select></label>`
+    + `<small style="color:var(--muted)">Drops below the filter auto-salvage to gold on drop. Boss drops always kept.</small></div>`;
   // Equipment grid Ã¢â‚¬â€ PoE2-style slot tiles
   html += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">`;
   for (const slot of SLOTS){
@@ -297,7 +310,7 @@ function renderInventory(){
   if (sel && ch.inventory.includes(sel)){
     html += `<div class="card pick"><b style="color:${RARITY[sel.rarity].color}">${escapeHtml(sel.name)}</b><small>${itemText(sel)}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
       <button class="btn primary" style="padding:6px 12px" data-act="equip" ${sel.req > ch.level ? "disabled" : ""}>Equip</button>
-      <button class="btn" style="padding:6px 12px" data-act="salvage">Salvage +${sel.rarity==="unique"?30:sel.rarity==="rare"?15:sel.rarity==="magic"?8:4}g</button>
+      <button class="btn" style="padding:6px 12px" data-act="salvage">Salvage +${SALVAGE_GOLD[sel.rarity]||4}g</button>
       <button class="btn" style="padding:6px 12px" data-act="reforge" ${(ch.gold||0)<10 ? "disabled" : ""}>Ã¢Å¡â€™ Reforge 10g</button>
       <button class="btn" style="padding:6px 12px" data-act="upgrade" ${(ch.gold||0)<15 || (ch.orbs.divine||0)<1 ? "disabled" : ""}>Ã¢Â¬â€  Upgrade 15g+Ã°Å¸â€™Â </button>
       <button class="btn" style="padding:6px 10px" data-act="chaos" ${(ch.orbs.chaos||0)<1 ? "disabled" : ""}>Ã°Å¸â€Âµ Chaos</button>
@@ -306,6 +319,16 @@ function renderInventory(){
   } else {
     html += `<p style="color:var(--muted);font-size:.85rem">Select a stash tile to equip, salvage, reforge, upgrade, or use orbs.</p>`;
   }
+  // Batch salvage by tier
+  const tierCount = r => ch.inventory.filter(x => x.rarity === r).length;
+  const tierGold = r => tierCount(r) * (SALVAGE_GOLD[r] || 0);
+  const belowUnique = ch.inventory.filter(x => x.rarity !== "unique");
+  const belowGold = belowUnique.reduce((t, x) => t + (SALVAGE_GOLD[x.rarity] || 0), 0);
+  const allGold = ch.inventory.reduce((t, x) => t + (SALVAGE_GOLD[x.rarity] || 0), 0);
+  if (ch.inventory.length) html += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center"><b style="font-size:.85rem">Batch salvage</b>`
+    + [["normal", `Normal \u00d7${tierCount("normal")} (+${tierGold("normal")}g)`], ["magic", `Magic \u00d7${tierCount("magic")} (+${tierGold("magic")}g)`], ["rare", `Rare \u00d7${tierCount("rare")} (+${tierGold("rare")}g)`], ["belowUnique", `All \u2264 Rare \u00d7${belowUnique.length} (+${belowGold}g)`], ["all", `All incl. Unique \u00d7${ch.inventory.length} (+${allGold}g)`]]
+      .map(([k, label]) => `<button class="btn" style="padding:6px 10px" data-batch="${k}"${(k==="normal"&&!tierCount("normal"))||(k==="magic"&&!tierCount("magic"))||(k==="rare"&&!tierCount("rare"))?" disabled":""}>\uD83D\uD83E\uDE99 ${label}</button>`).join("")
+    + `<small style="color:var(--muted)">One click per tier \u2014 no single-salvage grind.</small></div>`;
   // Stash grid Ã¢â‚¬â€ tiles, click to select
   html += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">`;
   if (!ch.inventory.length) html += `<p style="color:var(--muted);grid-column:1/-1">Stash empty Ã¢â‚¬â€ kill enemies, touch the coloured diamonds.</p>`;
@@ -329,11 +352,22 @@ function renderInventory(){
     el.onmouseleave = () => tip.style.display = "none";
   });
   const gb = list.querySelector("#gambleBtn"); if (gb) gb.onclick = () => { ch.gold -= 40; ch.inventory.push(rollItem(ch)); saveSave(save); renderInventory(); };
+  list.querySelectorAll("[data-filter]").forEach(selEl => { selEl.onchange = () => { normalizeChar(ch); if (selEl.dataset.filter === "minRarity") ch.lootFilter.minRarity = selEl.value; else ch.lootFilter.minIlvl = parseInt(selEl.value, 10) || 0; saveSave(save); renderInventory(); }; });
+  list.querySelectorAll("[data-batch]").forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.batch;
+    if (k === "all" && !confirm(`Salvage all ${ch.inventory.length} stash items (+${ch.inventory.reduce((t,x)=>t+(SALVAGE_GOLD[x.rarity]||0),0)}g), including Uniques?`)) return;
+    const keep = k === "all" ? () => false : k === "belowUnique" ? x => x.rarity === "unique" : x => x.rarity !== k;
+    const removed = ch.inventory.filter(x => !keep(x));
+    ch.gold = (ch.gold || 0) + removed.reduce((t, x) => t + (SALVAGE_GOLD[x.rarity] || 0), 0);
+    ch.inventory = ch.inventory.filter(keep);
+    if (G.selItem && !ch.inventory.includes(G.selItem)) G.selItem = null;
+    saveSave(save); renderInventory();
+  });
   const act = list.querySelector("[data-act]");
   list.querySelectorAll("[data-act]").forEach(btn => btn.onclick = () => {
     const it = sel; const a = btn.dataset.act;
     if (a === "equip"){ ch.equipped[it.slot] = it; ch.inventory = ch.inventory.filter(x => x !== it); }
-    else if (a === "salvage"){ ch.gold += it.rarity==="unique"?30:it.rarity==="rare"?15:it.rarity==="magic"?8:4; ch.inventory = ch.inventory.filter(x => x !== it); }
+    else if (a === "salvage"){ ch.gold += SALVAGE_GOLD[it.rarity] || 4; ch.inventory = ch.inventory.filter(x => x !== it); }
     else if (a === "reforge"){ ch.gold -= 10; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.85 + Math.random()*0.5))); }
     else if (a === "upgrade"){ ch.gold -= 15; ch.orbs.divine -= 1; it.ilvl++; it.req++; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.round(it.bonus[k] * 1.2); }
     else if (a === "chaos"){ ch.orbs.chaos--; for (const k of Object.keys(it.bonus)) it.bonus[k] = Math.max(1, Math.round(it.bonus[k] * (0.85 + Math.random()*0.5))); }

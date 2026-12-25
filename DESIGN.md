@@ -385,5 +385,12 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 22 — 11th class (reference-first):** Duelist — Sword
   Slash / Shield Slam, Master at Arms / Knight (PoE2DB), 12-node
   tree, Weapon Mastery spirit gem.
+- ✅ **Round 23 — loot filter + batch salvage:** per-character
+  `lootFilter` (min rarity / min ilvl, persisted) — drops below the
+  filter auto-salvage to gold on drop instead of cluttering the
+  field; boss drops always kept. Inventory gains a tiered batch
+  row above the stash: Normal / Magic / Rare / All ≤ Rare /
+  All incl. Unique (confirm), all using the shared
+  `SALVAGE_GOLD` table (4/8/15/30). Single salvage reuses it too.
 - ⏳ **Next:** 12th class (Marauder), stash tabs.
 - ⏳ **Then:** endgame maps (wave 50+ named bosses).

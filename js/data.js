@@ -212,10 +212,22 @@ const ENEMIES = {
   boss:   { name:"Armored Knight", hp:420, speed:38, dmg:22, xp:800, color:"#d8e6ff", r:24, boss:true },
 };
 const RARITY = { normal:{ color:"#9aa7c8", label:"Normal" }, magic:{ color:"#6ab8ff", label:"Magic" }, rare:{ color:"#ffd166", label:"Rare" }, unique:{ color:"#c26bff", label:"Unique" } };
+const RARITY_RANK = { normal: 0, magic: 1, rare: 2, unique: 3 };
+const SALVAGE_GOLD = { normal: 4, magic: 8, rare: 15, unique: 30 };
+function passesLootFilter(ch, it, isBoss){
+  if (isBoss) return true;
+  const lf = (ch && ch.lootFilter) || { minRarity: "normal", minIlvl: 0 };
+  if ((RARITY_RANK[it.rarity] ?? 0) < (RARITY_RANK[lf.minRarity] ?? 0)) return false;
+  if ((it.ilvl || 0) < (lf.minIlvl || 0)) return false;
+  return true;
+}
 const SLOTS = ["Weapon","Helm","Chest","Gloves","Boots","Amulet","Ring","Belt"];
 function normalizeChar(ch){
   ch.inventory = ch.inventory || []; ch.equipped = ch.equipped || {};
   ch.gold = ch.gold || 0; ch.orbs = ch.orbs || { chaos:0, exalted:0, divine:0 };
+  ch.lootFilter = ch.lootFilter || { minRarity: "normal", minIlvl: 0 };
+  if (!ch.lootFilter.minRarity) ch.lootFilter.minRarity = "normal";
+  if (ch.lootFilter.minIlvl == null) ch.lootFilter.minIlvl = 0;
   return ch;
 }
 function rollItem(ch){
