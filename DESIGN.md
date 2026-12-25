@@ -590,4 +590,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v3.8** — ten enemy types. Tagged **v3.8**.
 - ✅ **Round 92 — docs refresh:** README enemy list now covers
   all ten types with unlock waves; title bumped to v3.8.
-- ⏳ **Next:** post-v3.8 polish only if requested.
+- ✅ **v3.9** — docs refresh (ten enemy types). Tagged **v3.9**.
+- ⏳ **Next:** post-v3.9 polish only if requested.
