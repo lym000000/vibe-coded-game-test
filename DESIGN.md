@@ -587,4 +587,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 80 — 10th enemy type:** Voidlord — endgame
   wall (HP 150, speed 50, dmg 20, 200 XP, fire resist),
   unlocks at wave 45.
-- ⏳ **Next:** post-v3.7 polish only if requested.
+- ✅ **v3.8** — ten enemy types. Tagged **v3.8**.
+- ⏳ **Next:** post-v3.8 polish only if requested.
