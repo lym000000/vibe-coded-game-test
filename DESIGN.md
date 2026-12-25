@@ -457,4 +457,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Monk Martial Flow (+1 charge on hit), Marauder Blood Rage
   (+15% dmg below half HP). Every class's spirit gem now has
   a real in-combat effect, not just panel text.
-- ⏳ **Next:** post-v1.2 polish only if requested.
+- ✅ **v1.3** — all 12 spirit gems live, mini-bosses, wave
+  milestones, gold drops. Tagged **v1.3**.
+- ⏳ **Next:** post-v1.3 polish only if requested.
