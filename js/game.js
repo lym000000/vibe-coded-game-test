@@ -373,11 +373,15 @@ function update(dt){
   if (keys.has("arrowright") || keys.has("d")) mx += 1;
   if (keys.has("arrowup") || keys.has("w")) my -= 1;
   if (keys.has("arrowdown") || keys.has("s")) my += 1;
-  if (mx || my){ p.tx = p.x + mx*1000; p.ty = p.y + my*1000; }
-  const dx = p.tx - p.x, dy = p.ty - p.y, dist = Math.hypot(dx, dy);
-  if (dist > 4){
-    const sp = G.cls.speed * (performance.now() < p.dodgeUntil ? 1.8 : 1);
-    p.x += dx/dist * Math.min(dist, sp*dt); p.y += dy/dist * Math.min(dist, sp*dt);
+  const sp = G.cls.speed * (performance.now() < p.dodgeUntil ? 1.8 : 1);
+  if (mx || my){
+    // direct velocity: key-up stops immediately (no stale target)
+    p.x += mx * sp * dt; p.y += my * sp * dt;
+    p.tx = p.x; p.ty = p.y;
+  } else {
+    // pointer target only (set on pointerdown)
+    const dx = p.tx - p.x, dy = p.ty - p.y, dist = Math.hypot(dx, dy);
+    if (dist > 4){ p.x += dx/dist * Math.min(dist, sp*dt); p.y += dy/dist * Math.min(dist, sp*dt); }
   }
   p.x = Math.max(24, Math.min(W-24, p.x)); p.y = Math.max(STRIP_TOP, Math.min(H-24, p.y));
   // mana regen
