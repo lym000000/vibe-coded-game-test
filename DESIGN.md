@@ -378,5 +378,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 20 — 10th class (reference-first):** Templar — Holy Bolt /
   Radiant Nova, Invoker / Acolyte of Chayula / Marauder (PoE2DB),
   12-node tree, Holy Wrath spirit gem. Full 10-class roster done.
-- ⏳ **Next:** final balance + release polish.
-- ⏳ **Then:** v1.0 tag.
+- ✅ **Round 21 — balance + v1.0:** XP table re-verified against
+  PoE2DB; enemy XP scaled (goblin 30, slime 60, bat 45, boss 800)
+  so Lv 5 ascendancy lands in ~10–15 waves instead of ~50.
+  Tagged **v1.0** (commit `c909e52`).
+- ⏳ **Next:** post-v1.0 ideas only if requested (Duelist/Marauder
+  classes, stash tabs, endgame maps).
