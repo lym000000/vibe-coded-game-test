@@ -169,6 +169,7 @@ const CLASSES = {
   ranger:  { name:"Ranger",  base:"Lightning Arrow", secondary:"Voltaic Mark", secCd:2500, secMana:20, secDmg:32, secRadius:0, range:430, dmg:11, cd:520, hp:100, mana:120, speed:380, color:"#ffd166", spirit:"Swift Hunt: +chain range", ascendancy:"Deadeye" },
   sorceress:{ name:"Sorceress", base:"Fireball", secondary:"Ice Nova", secCd:2800, secMana:22, secDmg:15, secRadius:150, range:320, dmg:14, cd:680, hp:100, mana:140, speed:360, color:"#ff6ab8", spirit:"Storm Mantle: mana regen on kill", ascendancy:"Stormweaver" },
   mercenary:{ name:"Mercenary", base:"Explosive Shot", secondary:"Shield Wall Slam", secCd:3200, secMana:24, secDmg:20, secRadius:120, range:360, dmg:12, cd:600, hp:120, mana:110, speed:370, color:"#7ac74f", spirit:"Tactician's Wall: +armour, dodge grants charge", ascendancy:"Tactician" },
+  witch:    { name:"Witch", base:"Chaos Bolt", secondary:"Hex Nova", secCd:2900, secMana:22, secDmg:18, secRadius:140, range:340, dmg:12, cd:620, hp:95, mana:150, speed:360, color:"#c26bff", spirit:"Hexweaver: cursed enemies take +15% damage", ascendancy:"Infernalist" },
 };
 const ASCENDANCY = {
   warrior: [
@@ -199,6 +200,11 @@ const ASCENDANCY = {
     {id:"tactician", name:"Tactician", desc:"Shield Wall blocks 20% damage, +1 charge on dodge."},
     {id:"galvanic", name:"Galvanic Shards", desc:"Hits shock, +10% lightning damage."},
     {id:"grenadier", name:"Grenadier", desc:"Second skill explodes twice."},
+  ],
+  witch: [
+    {id:"infernalist", name:"Infernalist", desc:"Hits ignite, +10% fire damage."},
+    {id:"bloodmage", name:"Blood Mage", desc:"Skills cost life, +15% damage."},
+    {id:"lich", name:"Lich", desc:"Mana shield, +20% damage when below half mana."},
   ],
 };
 const TREES = {
@@ -233,6 +239,14 @@ const TREES = {
     {id:"grenade", name:"Grenadier", desc:"Second skill +10% dmg"}, {id:"cross", name:"Crossbow", desc:"Cast speed +10%"},
     {id:"ammo", name:"Ammo", desc:"Projectiles +1 pierce"}, {id:"guard", name:"Guard", desc:"-10% damage taken"},
     {id:"fire", name:"Fire", desc:"Explosions +20% dmg"}, {id:"tac2", name:"Master Tactician", desc:"+10% dmg, +10% range"},
+  ],
+  witch: [
+    {id:"vit", name:"Vitality", desc:"+15 max HP"}, {id:"pow", name:"Power", desc:"+10% damage"},
+    {id:"int", name:"Intelligence", desc:"+10 Int (reqs)"}, {id:"hex", name:"Hex", desc:"+15% dmg vs cursed enemies"},
+    {id:"chaos", name:"Chaos", desc:"+15% chaos damage"}, {id:"mana", name:"Mana Flow", desc:"+20% mana regen"},
+    {id:"blood", name:"Blood", desc:"Kills heal 1 HP"}, {id:"fire", name:"Inferno", desc:"Ignite +20% dmg"},
+    {id:"shadow", name:"Shadow", desc:"Dodge cooldown -20%"}, {id:"curse", name:"Curse", desc:"Hits curse enemies"},
+    {id:"void", name:"Void", desc:"+10% dmg, +10% crit"}, {id:"witch", name:"Grand Witch", desc:"+10% dmg, +10% range"},
   ],
 };
 const SKILLS = {

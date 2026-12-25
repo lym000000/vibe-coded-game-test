@@ -347,5 +347,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   modifier for all spawns: Fast (+40% speed), Armoured (−30% damage
   taken), Fire / Cold / Lightning Resist. Shown in the HUD + canvas
   status line.
-- ⏳ **Next:** 5th class (Witch), balance pass.
-- ⏳ **Then:** end-of-run summary + best-wave leaderboard per slot.
+- ✅ **Round 12 — 5th class:** Witch (Chaos Bolt / Hex Nova,
+  Infernalist + Blood Mage + Lich paths, 12-node tree). Roster now
+  5 classes: Warrior, Ranger, Sorceress, Mercenary, Witch.
+- ⏳ **Next:** end-of-run summary + best-wave leaderboard per slot.
+- ⏳ **Then:** balance pass (XP / wave scaling), 6th class (Huntress).
