@@ -197,5 +197,10 @@ vm.runInContext(`
   if (!document.querySelector('#slots').textContent.includes('Best streak ×42')) throw new Error('slot best streak missing');
   showCharPanel(0);
   if (!document.querySelector('#charPanel').textContent.includes('Best streak: ×42')) throw new Error('panel best streak missing');
+  // leaderboard tie-break: same best wave, higher streak first
+  save.characters[1] = newChar('ranger', 'Second Exile'); save.characters[1].bestWave = 42; save.characters[1].bestStreak = 10;
+  save.characters[0].bestWave = 42; save.characters[0].bestStreak = 5; renderHub();
+  const rows = [...document.querySelectorAll('#leaderboard div')].map(d => d.textContent);
+  if (!rows[0].includes('Second Exile')) throw new Error('leaderboard tie-break missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

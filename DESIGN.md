@@ -577,4 +577,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 84 — panel best streak:** character panel sub
   line shows Best streak ×N too.
 - ✅ **v3.5** — panel best streak. Tagged **v3.5**.
+- ✅ **Round 86 — leaderboard tie-break:** sorts by best
+  wave, then best streak; rows show Best streak ×N.
 - ⏳ **Next:** post-v3.5 polish only if requested.

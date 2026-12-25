@@ -27,9 +27,9 @@ function renderSlots(){
   // best-wave leaderboard
   let lb = document.querySelector("#leaderboard");
   if (!lb){ lb = document.createElement("div"); lb.id = "leaderboard"; lb.className = "card"; lb.style.marginTop = "14px"; hubEl.appendChild(lb); }
-  const sorted = [...save.characters].sort((a,b) => (b.bestWave||0) - (a.bestWave||0));
+  const sorted = [...save.characters].sort((a,b) => (b.bestWave||0) - (a.bestWave||0) || (b.bestStreak||0) - (a.bestStreak||0));
   lb.innerHTML = `<h3 style="margin-top:0">🏆 Best-wave leaderboard</h3>` + (sorted.length
-    ? sorted.map((c,i) => `<div style="padding:4px 0;border-bottom:1px solid var(--line)">${i+1}. <b>${escapeHtml(c.name)}</b> — ${CLASSES[c.class].name} Lv ${c.level} · Best wave ${c.bestWave||0}</div>`).join("")
+    ? sorted.map((c,i) => `<div style="padding:4px 0;border-bottom:1px solid var(--line)">${i+1}. <b>${escapeHtml(c.name)}</b> — ${CLASSES[c.class].name} Lv ${c.level} · Best wave ${c.bestWave||0} · Best streak ×${c.bestStreak||0}</div>`).join("")
     : `<p class="sub">No characters yet — create one above.</p>`);
   const box = $("slots"); box.innerHTML = "";
   for (let i=0;i<9;i++){
