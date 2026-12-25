@@ -276,6 +276,7 @@ function itemTooltip(it){
   return `<b style="color:var(--gold)">${escapeHtml(it.name)}</b><br><small>${type}: Item Level ${it.ilvl}</small><br><small>Quality: +20%</small><br><small>Armour: ${it.slot === "Chest" || it.slot === "Helm" ? 754 : 120}</small><br><small>Evasion Rating: ${it.slot === "Chest" || it.slot === "Helm" ? 680 : 60}</small><br><small>Requires: Level ${it.req}</small><hr style="border-color:var(--line)"><small>Implicit</small><br><small style="color:#6ab8ff">36% increased Armour, Evasion and Energy Shield</small><br><small>Prefix</small><br><small style="color:#6ab8ff">${mods || "—"}</small><br><small>Suffix</small><br><small style="color:#6ab8ff">+43% to Evasion Rating</small>`;
 }
 function renderInventory(){
+  if (!G || !G.char) return;
   const list = $("invPanel");
   const ch = G.char;
   const sel = G.selItem || null;
@@ -339,6 +340,7 @@ function renderInventory(){
   });
 }
 function renderLinkPool(){
+  if (!G || !G.char) return;
   const pool = $("skillsPanel");
   const sockets = Array.from({length:5}, (_,i) => `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid ${G.links[i] ? "var(--accent)" : "var(--line)"};background:${G.links[i] ? "#0d3a2e" : "transparent"};margin-right:4px"></span>`).join("");
   const baseAttr = { warrior:{str:18,dex:8,int:8}, ranger:{str:8,dex:18,int:8}, sorceress:{str:8,dex:8,int:18}, mercenary:{str:10,dex:16,int:8}, witch:{str:8,dex:8,int:18}, huntress:{str:8,dex:18,int:8}, shadow:{str:8,dex:16,int:10}, druid:{str:12,dex:8,int:16} }[G.char.class] || {str:10,dex:10,int:10};
@@ -390,7 +392,6 @@ function renderLinkPool(){
     updateLinkBar(); renderLinkPool();
   });
 }
-  const ch = G.char;
 function openInventory(){ openPanels(); }
 function closeInventory(){ closePanels(); }
 function openPanels(){ if (!G || state !== "running") return; state = "panels"; cancelAnimationFrame(raf); renderLinkPool(); renderInventory(); $("panelsOverlay").classList.remove("hidden"); }
