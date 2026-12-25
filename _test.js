@@ -155,6 +155,10 @@ vm.runInContext(`
   G.streak = 24; G.hp = Math.floor(G.maxHp * 0.5);
   damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
   if (G.hp <= Math.floor(G.maxHp * 0.5)) throw new Error('streak heal missing');
+  // streak scoring: ×5 streak kill scores 15
+  G.streak = 4; G.score = 0;
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (G.score !== 15) throw new Error('streak score missing: ' + G.score);
   // hydra unlocks at wave 25, fire resist
   G.wave = 25; G.spawnLeft = 24; let hydra = null;
   for (let i = 0; i < 60 && !hydra; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "hydra") hydra = e; }

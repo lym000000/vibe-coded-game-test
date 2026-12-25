@@ -256,6 +256,7 @@ function damage(e, amt){
   e.hp -= amt; if (e.shock > 0) e.hp -= e.shock * 0.3;
   if (e.hp <= 0 && !e.dead){
     e.dead = true; G.kills++; G.streak = (G.streak || 0) + 1; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
+    if ((G.streak || 0) >= 5) G.score += 5; // streak scoring bonus
     if (G.streak > (G.char.bestStreak || 0)){ G.char.bestStreak = G.streak; saveSave(save); }
     if (G.char.class === "druid") G.charges = Math.min(10, G.charges + 1); // Trinity spirit gem
     if (G.char.class === "witch") splash(e, 10); // Herald of Blood: kills explode

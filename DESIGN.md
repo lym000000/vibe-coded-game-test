@@ -539,4 +539,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 62 — streak milestone:** hitting a ×25 streak
   heals 10% of max HP.
 - ✅ **v2.4** — ×25 streak heal. Tagged **v2.4**.
+- ✅ **Round 64 — streak scoring:** kills at a ×5+ streak
+  score 15 instead of 10.
 - ⏳ **Next:** post-v2.4 polish only if requested.
