@@ -350,5 +350,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 12 — 5th class:** Witch (Chaos Bolt / Hex Nova,
   Infernalist + Blood Mage + Lich paths, 12-node tree). Roster now
   5 classes: Warrior, Ranger, Sorceress, Mercenary, Witch.
-- ⏳ **Next:** end-of-run summary + best-wave leaderboard per slot.
-- ⏳ **Then:** balance pass (XP / wave scaling), 6th class (Huntress).
+- ✅ **Round 13 — run summary + leaderboard:** game-over overlay now
+  shows wave, kills, score, XP, gold, inventory count, character
+  level, and a NEW BEST flag. Hub gains a best-wave leaderboard
+  sorted across all 9 slots.
+- ⏳ **Next:** balance pass (XP / wave scaling).
+- ⏳ **Then:** 6th class (Huntress).
