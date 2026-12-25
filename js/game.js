@@ -270,6 +270,11 @@ function updateLinkBar(){
   html += `<span style="color:var(--muted);font-size:.85rem">Links: ${G.links.length}/5 Â· Score ${G.score} Â· Kills ${G.kills}</span>`;
   bar.innerHTML = html;
 }
+function itemTooltip(it){
+  const type = it.slot === "Weapon" ? "Weapon" : it.slot === "Helm" || it.slot === "Chest" || it.slot === "Gloves" || it.slot === "Boots" ? "Body Armour" : it.slot;
+  const mods = Object.entries(it.bonus).map(([k, v]) => k === "hp" ? `+${v} to Maximum Life` : k === "mana" ? `+${v} to Maximum Mana` : `+${v}% to Damage`).join("<br>");
+  return `<b style="color:var(--gold)">${escapeHtml(it.name)}</b><br><small>${type}: Item Level ${it.ilvl}</small><br><small>Quality: +20%</small><br><small>Armour: ${it.slot === "Chest" || it.slot === "Helm" ? 754 : 120}</small><br><small>Evasion Rating: ${it.slot === "Chest" || it.slot === "Helm" ? 680 : 60}</small><br><small>Requires: Level ${it.req}</small><hr style="border-color:var(--line)"><small>Implicit</small><br><small style="color:#6ab8ff">36% increased Armour, Evasion and Energy Shield</small><br><small>Prefix</small><br><small style="color:#6ab8ff">${mods || "—"}</small><br><small>Suffix</small><br><small style="color:#6ab8ff">+43% to Evasion Rating</small>`;
+}
 function renderInventory(){
   const list = $("invPanel");
   const ch = G.char;
@@ -307,8 +312,18 @@ function renderInventory(){
   }
   html += `<button class="btn primary" style="padding:8px 14px;margin-top:8px" id="gambleBtn" ${(ch.gold||0)<40 ? "disabled" : ""}>ðŸŽ² Gamble 40g</button>`;
   list.innerHTML = html;
-  list.querySelectorAll("[data-item]").forEach(el => el.onclick = () => { G.selItem = ch.inventory.find(x => x.id === el.dataset.item); renderInventory(); });
-  list.querySelectorAll("[data-slot]").forEach(el => el.onclick = () => { const it = ch.equipped[el.dataset.slot]; if (it){ delete ch.equipped[it.slot]; ch.inventory.push(it); saveSave(save); renderInventory(); } });
+  const tip = $("tooltip");
+  const showTip = (it, e) => { tip.innerHTML = itemTooltip(it); tip.style.display = "block"; const r = e.currentTarget.getBoundingClientRect(), shell = $("panelsOverlay").getBoundingClientRect(); tip.style.left = Math.min(shell.width - 330, r.left - shell.left + 10) + "px"; tip.style.top = Math.max(8, r.top - shell.top - 10) + "px"; };
+  list.querySelectorAll("[data-item]").forEach(el => {
+    el.onclick = () => { G.selItem = ch.inventory.find(x => x.id === el.dataset.item); renderInventory(); };
+    el.onmouseenter = e => showTip(ch.inventory.find(x => x.id === el.dataset.item), e);
+    el.onmouseleave = () => tip.style.display = "none";
+  });
+  list.querySelectorAll("[data-slot]").forEach(el => {
+    el.onclick = () => { const it = ch.equipped[el.dataset.slot]; if (it){ delete ch.equipped[it.slot]; ch.inventory.push(it); saveSave(save); renderInventory(); } };
+    el.onmouseenter = e => { const it = ch.equipped[el.dataset.slot]; if (it) showTip(it, e); };
+    el.onmouseleave = () => tip.style.display = "none";
+  });
   const gb = list.querySelector("#gambleBtn"); if (gb) gb.onclick = () => { ch.gold -= 40; ch.inventory.push(rollItem(ch)); saveSave(save); renderInventory(); };
   const act = list.querySelector("[data-act]");
   list.querySelectorAll("[data-act]").forEach(btn => btn.onclick = () => {
