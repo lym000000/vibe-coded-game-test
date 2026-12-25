@@ -531,4 +531,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   **v2.1**.
 - ✅ **Round 58 — best streak:** streak highs are persisted per
   character (`bestStreak`) and shown on the run-over summary.
-- ⏳ **Next:** post-v2.1 polish only if requested.
+- ✅ **v2.2** — best streak persisted. Tagged **v2.2**.
+- ⏳ **Next:** post-v2.2 polish only if requested.
