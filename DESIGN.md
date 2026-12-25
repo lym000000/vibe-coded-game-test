@@ -479,4 +479,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   speed, Infiltrator / Wolf dodge) and on-hit effects
   (Toxicity shock, Infernalist ignite, Martial Artist +15%,
   Acolyte chaos, Berserker rage, In for the Kill).
-- ⏳ **Next:** post-v1.3 polish only if requested.
+- ✅ **v1.4** — every ascendancy id and every spirit gem live.
+  Tagged **v1.4**.
+- ⏳ **Next:** post-v1.4 polish only if requested.
