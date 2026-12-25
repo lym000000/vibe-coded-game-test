@@ -5,7 +5,7 @@ A zero-dependency HTML5 canvas game in a single file: [`index.html`](index.html)
 > **Disclaimer.** This repo is an unofficial, fan-made, vibe-coded,
 > non-commercial hobby project — an experiment in game development
 > made locally using **DeepSeek Harness** with the **Muse Glimmer
-> 1.5 30B** model, on the author's own machine. It is not affiliated
+> 1.5 30B** model by **Meta**, on the author's own machine. It is not affiliated
 > with, endorsed by, or connected to Grinding Gear Games (GGG),
 > KAYAC, DeepSeek, or any other publisher or rights holder. No
 > assets, logos, music, or fonts are copied from any source game —

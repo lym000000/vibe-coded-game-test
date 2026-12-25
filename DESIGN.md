@@ -3,7 +3,8 @@
 > **Disclaimer — read first.** This is an unofficial, fan-made, vibe-coded,
 > non-commercial hobby project — an experiment in game development, made
 > locally using **DeepSeek Harness** with the **Muse Glimmer 1.5 30B**
-> model (running on the author's own machine, no cloud studio, no team).
+> model by **Meta** (running on the author's own machine, no cloud
+> studio, no team).
 > It is **not** a 1-to-1 copy of any game, and it is **not** affiliated
 > with, endorsed by, or connected to Grinding Gear Games (GGG), KAYAC,
 > DeepSeek, or any other publisher, developer, or rights holder.
@@ -56,7 +57,7 @@ Sources studied (primary → cross-check):
   is copied verbatim, and no assets are taken from any of them.
 - **Original work:** game name, art, code, sounds, and balance are
   created for this public hobby repo by its author, experimenting with
-  vibe coding in DeepSeek Harness (Muse Glimmer 1.5 30B, local) —
+  vibe coding in DeepSeek Harness (Muse Glimmer 1.5 30B by Meta, local) —
   for fun and learning, not for release. No monetisation, ads, or
   in-app purchases. AI-assisted drafts are reviewed and edited by the
   author; nothing here is presented as professional or finished.
