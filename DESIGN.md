@@ -612,4 +612,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   all twelve types; title bumped to v4.3.
 - ✅ **v4.4** — docs refresh (twelve enemy types). Tagged
   **v4.4**.
+- ✅ **Round 104 — streak capstone VI:** at ×400 streak,
+  +400 score.
 - ⏳ **Next:** post-v4.4 polish only if requested.

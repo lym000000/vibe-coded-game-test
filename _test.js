@@ -179,6 +179,10 @@ vm.runInContext(`
   G.streak = 299; G.hp = 1; G.charges = 0; G.score = 0;
   damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
   if (G.hp !== G.maxHp || G.charges !== 10 || G.score < 300) throw new Error('streak 300 capstone missing');
+  // ×400 streak: +400 score
+  G.streak = 399; G.score = 0;
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (G.score < 400) throw new Error('streak 400 score missing');
   // ×20 streak: +10% hit damage
   G.streak = 20;
   const streakEnemy = { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" };
