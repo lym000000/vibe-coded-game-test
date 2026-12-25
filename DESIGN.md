@@ -538,4 +538,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v2.3** — six enemy types. Tagged **v2.3**.
 - ✅ **Round 62 — streak milestone:** hitting a ×25 streak
   heals 10% of max HP.
-- ⏳ **Next:** post-v2.3 polish only if requested.
+- ✅ **v2.4** — ×25 streak heal. Tagged **v2.4**.
+- ⏳ **Next:** post-v2.4 polish only if requested.
