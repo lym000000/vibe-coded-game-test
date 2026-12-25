@@ -336,5 +336,8 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Lightning supports give +6 element damage and apply their ailment
   (ignite / slow / shock) on every hit. Wave HP scaling softened
   0.18 → 0.15 and spawn cap 40 → 32 for steadier early waves.
-- ⏳ **Next:** minimised HUD (fold link bar into the corner bar).
-- ⏳ **Then:** second ascendancy paths, 4th class (Mercenary).
+- ✅ **Round 9 — minimised HUD:** link bar folded into the single
+  compact corner bar (wave/HP/Mana/XP + skill icons + BURST + link
+  chips). One chrome row above the field, ≥80% play area clear.
+- ⏳ **Next:** second ascendancy paths, 4th class (Mercenary).
+- ⏳ **Then:** elite wave modifiers (fast/armoured/resist packs).
