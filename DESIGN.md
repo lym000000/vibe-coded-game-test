@@ -396,5 +396,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Berserker / Juggernaut / Warchief (canonical heavy/brute set;
   PoE2DB lists Marauder as a class alongside Warrior's Titan nodes),
   12-node tree, Blood Rage spirit gem. Roster now 12.
-- ⏳ **Next:** stash tabs.
-- ⏳ **Then:** endgame maps (wave 50+ named bosses).
+- ✅ **Round 24 — stash tabs:** tab bar above the stash grid
+  (All / Weapons / Armour / Jewellery / Uniques / Rares+), each
+  with a live count; filters the grid view only — batch salvage
+  still acts on the whole stash, selection/equip unchanged.
+- ⏳ **Next:** endgame maps (wave 50+ named bosses).
+- ⏳ **Then:** v1.1 tag.

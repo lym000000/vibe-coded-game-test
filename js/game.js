@@ -329,11 +329,25 @@ function renderInventory(){
     + [["normal", `Normal \u00d7${tierCount("normal")} (+${tierGold("normal")}g)`], ["magic", `Magic \u00d7${tierCount("magic")} (+${tierGold("magic")}g)`], ["rare", `Rare \u00d7${tierCount("rare")} (+${tierGold("rare")}g)`], ["belowUnique", `All \u2264 Rare \u00d7${belowUnique.length} (+${belowGold}g)`], ["all", `All incl. Unique \u00d7${ch.inventory.length} (+${allGold}g)`]]
       .map(([k, label]) => `<button class="btn" style="padding:6px 10px" data-batch="${k}"${(k==="normal"&&!tierCount("normal"))||(k==="magic"&&!tierCount("magic"))||(k==="rare"&&!tierCount("rare"))?" disabled":""}>\uD83D\uD83E\uDE99 ${label}</button>`).join("")
     + `<small style="color:var(--muted)">One click per tier \u2014 no single-salvage grind.</small></div>`;
-  // Stash grid Ã¢â‚¬â€ tiles, click to select
+  // Stash tabs — filter the grid view (batch salvage still acts on all)
+  const stashTabs = [
+    { id: "all", label: "All", test: () => true },
+    { id: "weapons", label: "Weapons", test: it => it.slot === "Weapon" },
+    { id: "armour", label: "Armour", test: it => ["Helm","Chest","Gloves","Boots"].includes(it.slot) },
+    { id: "jewellery", label: "Jewellery", test: it => ["Amulet","Ring","Belt"].includes(it.slot) },
+    { id: "uniques", label: "Uniques", test: it => it.rarity === "unique" },
+    { id: "rares", label: "Rares+", test: it => it.rarity === "rare" || it.rarity === "unique" },
+  ];
+  const activeTab = stashTabs.find(t => t.id === (G.stashTab || "all")) || stashTabs[0];
+  const visible = ch.inventory.filter(activeTab.test);
+  html += `<div style="display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px">`
+    + stashTabs.map(t => `<button class="btn${t.id===activeTab.id?" primary":""}" style="padding:5px 10px" data-tab="${t.id}">${t.label} \u00d7${ch.inventory.filter(t.test).length}</button>`).join("")
+    + `<small style="color:var(--muted);align-self:center">Tab filters the view only.</small></div>`;
   html += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">`;
-  if (!ch.inventory.length) html += `<p style="color:var(--muted);grid-column:1/-1">Stash empty Ã¢â‚¬â€ kill enemies, touch the coloured diamonds.</p>`;
-  for (const it of ch.inventory){
-    html += `<div data-item="${it.id}" style="border:2px solid ${sel && sel.id===it.id ? RARITY[it.rarity].color : "var(--line)"};border-radius:8px;background:${sel && sel.id===it.id ? "#16264f" : "#101c3d"};padding:12px 4px;text-align:center;cursor:pointer" title="${escapeHtml(it.name)} Ã‚Â· ${itemText(it)}"><b style="color:${RARITY[it.rarity].color};font-size:.85rem">${it.slot[0]}</b><br><small>${escapeHtml(it.name.split(' ')[0])}</small></div>`;
+  if (!ch.inventory.length) html += `<p style="color:var(--muted);grid-column:1/-1">Stash empty \u2014 kill enemies, touch the coloured diamonds.</p>`;
+  else if (!visible.length) html += `<p style="color:var(--muted);grid-column:1/-1">No ${activeTab.label} items in the stash.</p>`;
+  for (const it of visible){
+    html += `<div data-item="${it.id}" style="border:2px solid ${sel && sel.id===it.id ? RARITY[it.rarity].color : "var(--line)"};border-radius:8px;background:${sel && sel.id===it.id ? "#16264f" : "#101c3d"};padding:12px 4px;text-align:center;cursor:pointer" title="${escapeHtml(it.name)} \u00b7 ${itemText(it)}"><b style="color:${RARITY[it.rarity].color};font-size:.85rem">${it.slot[0]}</b><br><small>${escapeHtml(it.name.split(' ')[0])}</small></div>`;
   }
   html += `</div>`;
   list.innerHTML = html;
@@ -353,6 +367,7 @@ function renderInventory(){
   });
   const gb = list.querySelector("#gambleBtn"); if (gb) gb.onclick = () => { ch.gold -= 40; ch.inventory.push(rollItem(ch)); saveSave(save); renderInventory(); };
   list.querySelectorAll("[data-filter]").forEach(selEl => { selEl.onchange = () => { normalizeChar(ch); if (selEl.dataset.filter === "minRarity") ch.lootFilter.minRarity = selEl.value; else ch.lootFilter.minIlvl = parseInt(selEl.value, 10) || 0; saveSave(save); renderInventory(); }; });
+  list.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => { G.stashTab = btn.dataset.tab; renderInventory(); });
   list.querySelectorAll("[data-batch]").forEach(btn => btn.onclick = () => {
     const k = btn.dataset.batch;
     if (k === "all" && !confirm(`Salvage all ${ch.inventory.length} stash items (+${ch.inventory.reduce((t,x)=>t+(SALVAGE_GOLD[x.rarity]||0),0)}g), including Uniques?`)) return;

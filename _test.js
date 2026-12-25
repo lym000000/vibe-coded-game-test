@@ -35,5 +35,14 @@ vm.runInContext(`
   renderInventory();
   document.querySelector('[data-batch="belowUnique"]').click();
   if (ch.inventory.length !== 1 || ch.inventory[0].rarity !== "unique" || ch.gold !== 16) throw new Error('batch belowUnique failed');
+  // stash tabs filter the grid view
+  renderInventory();
+  if (!document.querySelector('[data-tab="weapons"]')) throw new Error('stash tabs missing');
+  document.querySelector('[data-tab="armour"]').click();
+  if (document.querySelectorAll('[data-item]').length !== 1) throw new Error('armour tab should show the helm only');
+  document.querySelector('[data-tab="weapons"]').click();
+  if (document.querySelectorAll('[data-item]').length !== 0) throw new Error('weapons tab should be empty');
+  document.querySelector('[data-tab="all"]').click();
+  if (document.querySelectorAll('[data-item]').length !== 1) throw new Error('all tab should show the stash again');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
