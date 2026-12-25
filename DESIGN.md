@@ -343,5 +343,9 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   Shot / Shield Wall Slam, Tactician ascendancy, 12-node tree).
   Existing classes gain second paths: Warbringer, Pathfinder,
   Chronomancer (3 extra nodes each, shown alongside primary).
-- ⏳ **Next:** elite wave modifiers (fast/armoured/resist packs).
-- ⏳ **Then:** 5th class (Witch), balance pass.
+- ✅ **Round 11 — elite wave modifiers:** every 5th wave rolls one
+  modifier for all spawns: Fast (+40% speed), Armoured (−30% damage
+  taken), Fire / Cold / Lightning Resist. Shown in the HUD + canvas
+  status line.
+- ⏳ **Next:** 5th class (Witch), balance pass.
+- ⏳ **Then:** end-of-run summary + best-wave leaderboard per slot.

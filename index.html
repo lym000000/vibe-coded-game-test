@@ -422,7 +422,8 @@ function nextWave(){
   const n = G.wave;
   G.spawnLeft = Math.min(32, 4 + n*2); G.spawnTimer = 0.4; G.waveActive = true; G.waveDone = false;
   if (n % 10 === 0) G.spawnLeft += 1; // boss counts as one spawn
-  $("waveHud").textContent = String(n);
+  G.waveMod = n % 5 === 0 ? ["Fast", "Armoured", "Fire Resist", "Cold Resist", "Lightning Resist"][Math.floor(Math.random()*5)] : null;
+  $("waveHud").textContent = String(n) + (G.waveMod ? " ⚡" + G.waveMod : "");
 }
 function spawnEnemy(){
   const n = G.wave; let type = "goblin";
@@ -433,9 +434,12 @@ function spawnEnemy(){
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];
   const hpScale = 1 + (n-1)*0.15;
+  const mod = G.waveMod;
   G.enemies.push({ type, x: 40 + Math.random()*(W-80), y: 30 + Math.random()*60,
-    hp: base.hp * hpScale, maxHp: base.hp * hpScale, speed: base.speed * (1 + Math.min(0.5, n*0.01)),
-    dmg: base.dmg, xp: base.xp, color: base.color, r: base.r, flying: !!base.flying, resist: base.resist,
+    hp: base.hp * hpScale, maxHp: base.hp * hpScale, speed: base.speed * (1 + Math.min(0.5, n*0.01)) * (mod === "Fast" ? 1.4 : 1),
+    dmg: base.dmg, xp: base.xp, color: base.color, r: base.r, flying: !!base.flying,
+    resist: mod === "Fire Resist" ? "fire" : mod === "Cold Resist" ? "ice" : mod === "Lightning Resist" ? "lightning" : base.resist,
+    armoured: mod === "Armoured", waveMod: mod,
     elite: n>=10 && Math.random()<0.15 && type!=="boss", ignite: 0, slowUntil: 0, shock: 0, wobble: Math.random()*6.28 });
   if (G.enemies[G.enemies.length-1].elite) { G.enemies[G.enemies.length-1].hp *= 2.2; G.enemies[G.enemies.length-1].maxHp *= 2.2; }
 }
@@ -530,6 +534,7 @@ function splash(e, dmg){
   for (const o of G.enemies) if (o !== e && Math.hypot(o.x-e.x, o.y-e.y) < 60) damage(o, dmg);
 }
 function damage(e, amt){
+  if (e.armoured) amt *= 0.7;
   e.hp -= amt; if (e.shock > 0) e.hp -= e.shock * 0.3;
   if (e.hp <= 0 && !e.dead){
     e.dead = true; G.kills++; G.charges = Math.min(10, G.charges + (G.derived.endurance ? 2 : 1));
@@ -862,7 +867,7 @@ function draw(){
   }
   if (G.burstUntil > performance.now()){ ctx.fillStyle = "rgba(255,209,102,.15)"; ctx.fillRect(0,0,W,H); }
   ctx.fillStyle = "#93a7cf"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(`WAVE ${G.wave} · ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} · HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, 20);
+  ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " · ⚡" + G.waveMod : ""} · ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} · HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, 20);
 }
 // input
 const keys = new Set();
