@@ -425,4 +425,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   own HP multiplier replacing the flat ×2.2. Elite kills always
   drop an item, floored to Magic. Variant name drawn over the
   enemy with a ★.
-- ⏳ **Next:** v1.2 tag.
+- ✅ **v1.2** — difficulty select + elite variety on top of v1.1
+  (12 classes, named bosses, loot filter / batch salvage / stash
+  tabs). Tagged **v1.2**.
+- ⏳ **Next:** post-v1.2 polish only if requested.
