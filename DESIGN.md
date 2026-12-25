@@ -599,4 +599,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 96 — 11th enemy type:** Titan — endgame wall
   (HP 200, speed 40, dmg 22, 250 XP, armoured, lightning
   resist), unlocks at wave 50.
-- ⏳ **Next:** post-v4.0 polish only if requested.
+- ✅ **v4.1** — eleven enemy types. Tagged **v4.1**.
+- ⏳ **Next:** post-v4.1 polish only if requested.
