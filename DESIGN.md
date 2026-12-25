@@ -541,4 +541,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v2.4** — ×25 streak heal. Tagged **v2.4**.
 - ✅ **Round 64 — streak scoring:** kills at a ×5+ streak
   score 15 instead of 10.
-- ⏳ **Next:** post-v2.4 polish only if requested.
+- ✅ **v2.5** — streak scoring. Tagged **v2.5**.
+- ⏳ **Next:** post-v2.5 polish only if requested.
