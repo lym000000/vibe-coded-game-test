@@ -291,5 +291,9 @@ vm.runInContext(`
   G.wave = 150; G.spawnLeft = 24; let supremeone = null;
   for (let i = 0; i < 512000 && !supremeone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "supremeone") supremeone = e; }
   if (!supremeone || !supremeone.flying) throw new Error('supremeone spawn missing');
+  // architect unlocks at wave 160, armoured
+  G.wave = 160; G.spawnLeft = 24; let architect = null;
+  for (let i = 0; i < 512000 && !architect; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "architect") architect = e; }
+  if (!architect || !architect.armoured) throw new Error('architect spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
