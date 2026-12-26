@@ -1,4 +1,4 @@
-# Chain Defense — Fan Spin-off (v8.0)
+# Chain Defense — Fan Spin-off (v8.2)
 
 A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
@@ -36,7 +36,8 @@ A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) p
   Dreadnought (wave 130), The Destroyer (wave 140),
   Supreme One (wave 150), Architect (wave 160),
   Ultimate (wave 170), The Final One (wave 180),
-  The One True (wave 190). Difficulty: Normal / Hard /
+  The One True (wave 190), Absolute (wave 200).
+  Difficulty: Normal / Hard /
   Merciless per character. Kill streaks grant score, charges,
   damage, and heals at ×5 / ×10 / ×20 / ×25 / ×50 / ×100 / ×200.
 - **Panels:** `I` inventory (loot filter, batch salvage, stash tabs,

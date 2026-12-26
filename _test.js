@@ -63,7 +63,7 @@ vm.runInContext(`
   if (hardGoblin.type !== "goblin" || hardGoblin.maxHp <= ENEMIES.goblin.hp) throw new Error('hard HP scaling missing');
   // elite variety: wave 10+ spawns carry a named ELITE_MOD variant
   G.wave = 10; G.spawnLeft = 24; let elite = null;
-  for (let i = 0; i < 60 && !elite; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.elite) elite = e; }
+  for (let i = 0; i < 60 && !elite; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.elite) elite = e; else G.enemies.pop(); }
   if (!elite || !ELITE_MODS.some(m => m.name === elite.eliteKind)) throw new Error('elite variant missing');
   // ancient tier: wave 100+ boss is Ancient, bigger
   G.wave = 100; G.spawnLeft = 1; spawnEnemy();
@@ -124,11 +124,11 @@ vm.runInContext(`
   if (derived(G.char).dmgMul < 1.10) throw new Error('crit node missing');
   // wraith unlocks at wave 15
   G.wave = 15; G.spawnLeft = 24; let wraith = null;
-  for (let i = 0; i < 60 && !wraith; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "wraith") wraith = e; }
+  for (let i = 0; i < 60 && !wraith; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "wraith") wraith = e; else G.enemies.pop(); }
   if (!wraith || !wraith.flying) throw new Error('wraith spawn missing');
   // golem unlocks at wave 20, armoured
   G.wave = 20; G.spawnLeft = 24; let golem = null;
-  for (let i = 0; i < 60 && !golem; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "golem") golem = e; }
+  for (let i = 0; i < 60 && !golem; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "golem") golem = e; else G.enemies.pop(); }
   if (!golem || !golem.armoured) throw new Error('golem spawn missing');
   // resist symmetry + fusion for Warrior
   startRun(newChar('warrior', 'Resist Test'));
@@ -219,19 +219,19 @@ vm.runInContext(`
   if (streakEnemy.hp > 89) throw new Error('streak damage missing');
   // hydra unlocks at wave 25, fire resist
   G.wave = 25; G.spawnLeft = 24; let hydra = null;
-  for (let i = 0; i < 60 && !hydra; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "hydra") hydra = e; }
+  for (let i = 0; i < 60 && !hydra; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "hydra") hydra = e; else G.enemies.pop(); }
   if (!hydra) throw new Error('hydra spawn missing');
   // spectre unlocks at wave 30, flying
   G.wave = 30; G.spawnLeft = 24; let spectre = null;
-  for (let i = 0; i < 120 && !spectre; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "spectre") spectre = e; }
+  for (let i = 0; i < 120 && !spectre; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "spectre") spectre = e; else G.enemies.pop(); }
   if (!spectre || !spectre.flying) throw new Error('spectre spawn missing');
   // revenant unlocks at wave 35
   G.wave = 35; G.spawnLeft = 24; let revenant = null;
-  for (let i = 0; i < 800 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; }
+  for (let i = 0; i < 800 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; else G.enemies.pop(); }
   if (!revenant) throw new Error('revenant spawn missing');
   // abyssal unlocks at wave 40
   G.wave = 40; G.spawnLeft = 24; let abyssal = null;
-  for (let i = 0; i < 800 && !abyssal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "abyssal") abyssal = e; }
+  for (let i = 0; i < 800 && !abyssal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "abyssal") abyssal = e; else G.enemies.pop(); }
   if (!abyssal) throw new Error('abyssal spawn missing');
   // hub slot meta shows best streak
   save.characters[0].bestStreak = 42; renderHub();
@@ -245,71 +245,71 @@ vm.runInContext(`
   if (!rows[0].includes('Second Exile')) throw new Error('leaderboard tie-break missing');
   // voidlord unlocks at wave 45
   G.wave = 45; G.spawnLeft = 24; let voidlord = null;
-  for (let i = 0; i < 2000 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
+  for (let i = 0; i < 2000 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; else G.enemies.pop(); }
   if (!voidlord) throw new Error('voidlord spawn missing');
   // titan unlocks at wave 50, armoured
   G.wave = 50; G.spawnLeft = 24; let titan = null;
-  for (let i = 0; i < 8000 && !titan; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "titan") titan = e; }
+  for (let i = 0; i < 8000 && !titan; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "titan") titan = e; else G.enemies.pop(); }
   if (!titan || !titan.armoured) throw new Error('titan spawn missing');
   // cosmic unlocks at wave 60
   G.wave = 60; G.spawnLeft = 24; let cosmic = null;
-  for (let i = 0; i < 2000 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; }
+  for (let i = 0; i < 2000 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; else G.enemies.pop(); }
   if (!cosmic) throw new Error('cosmic spawn missing');
   // eternal unlocks at wave 70, flying
   G.wave = 70; G.spawnLeft = 24; let eternal = null;
-  for (let i = 0; i < 8000 && !eternal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "eternal") eternal = e; }
+  for (let i = 0; i < 8000 && !eternal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "eternal") eternal = e; else G.enemies.pop(); }
   if (!eternal || !eternal.flying) throw new Error('eternal spawn missing');
   // godking unlocks at wave 80, armoured
   G.wave = 80; G.spawnLeft = 24; let godking = null;
-  for (let i = 0; i < 8000 && !godking; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "godking") godking = e; }
+  for (let i = 0; i < 8000 && !godking; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "godking") godking = e; else G.enemies.pop(); }
   if (!godking || !godking.armoured) throw new Error('godking spawn missing');
   // overlord unlocks at wave 90, armoured
   G.wave = 90; G.spawnLeft = 24; let overlord = null;
-  for (let i = 0; i < 32000 && !overlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "overlord") overlord = e; }
+  for (let i = 0; i < 32000 && !overlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "overlord") overlord = e; else G.enemies.pop(); }
   if (!overlord || !overlord.armoured) throw new Error('overlord spawn missing');
   // voidemperor unlocks at wave 100, flying
   G.wave = 100; G.spawnLeft = 24; let voidemperor = null;
-  for (let i = 0; i < 32000 && !voidemperor; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidemperor") voidemperor = e; }
+  for (let i = 0; i < 32000 && !voidemperor; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidemperor") voidemperor = e; else G.enemies.pop(); }
   if (!voidemperor || !voidemperor.flying) throw new Error('voidemperor spawn missing');
   // celestial unlocks at wave 110, armoured
   G.wave = 110; G.spawnLeft = 24; let celestial = null;
-  for (let i = 0; i < 64000 && !celestial; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "celestial") celestial = e; }
+  for (let i = 0; i < 64000 && !celestial; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "celestial") celestial = e; else G.enemies.pop(); }
   if (!celestial || !celestial.armoured) throw new Error('celestial spawn missing');
   // omega unlocks at wave 120, flying
   G.wave = 120; G.spawnLeft = 24; let omega = null;
-  for (let i = 0; i < 128000 && !omega; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "omega") omega = e; }
+  for (let i = 0; i < 128000 && !omega; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "omega") omega = e; else G.enemies.pop(); }
   if (!omega || !omega.flying) throw new Error('omega spawn missing');
   // dreadnought unlocks at wave 130, armoured
   G.wave = 130; G.spawnLeft = 24; let dreadnought = null;
-  for (let i = 0; i < 512000 && !dreadnought; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "dreadnought") dreadnought = e; }
+  for (let i = 0; i < 512000 && !dreadnought; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "dreadnought") dreadnought = e; else G.enemies.pop(); }
   if (!dreadnought || !dreadnought.armoured) throw new Error('dreadnought spawn missing');
   // destroyer unlocks at wave 140, armoured
   G.wave = 140; G.spawnLeft = 24; let destroyer = null;
-  for (let i = 0; i < 512000 && !destroyer; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "destroyer") destroyer = e; }
+  for (let i = 0; i < 512000 && !destroyer; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "destroyer") destroyer = e; else G.enemies.pop(); }
   if (!destroyer || !destroyer.armoured) throw new Error('destroyer spawn missing');
   // supremeone unlocks at wave 150, flying
   G.wave = 150; G.spawnLeft = 24; let supremeone = null;
-  for (let i = 0; i < 2048000 && !supremeone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "supremeone") supremeone = e; }
+  for (let i = 0; i < 2048000 && !supremeone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "supremeone") supremeone = e; else G.enemies.pop(); }
   if (!supremeone || !supremeone.flying) throw new Error('supremeone spawn missing');
   // architect unlocks at wave 160, armoured
   G.wave = 160; G.spawnLeft = 24; let architect = null;
-  for (let i = 0; i < 2048000 && !architect; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "architect") architect = e; }
+  for (let i = 0; i < 2048000 && !architect; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "architect") architect = e; else G.enemies.pop(); }
   if (!architect || !architect.armoured) throw new Error('architect spawn missing');
   // ultimate unlocks at wave 170, flying
   G.wave = 170; G.spawnLeft = 24; let ultimate = null;
-  for (let i = 0; i < 8192000 && !ultimate; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "ultimate") ultimate = e; }
+  for (let i = 0; i < 8192000 && !ultimate; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "ultimate") ultimate = e; else G.enemies.pop(); }
   if (!ultimate || !ultimate.flying) throw new Error('ultimate spawn missing');
   // finalone unlocks at wave 180, armoured
   G.wave = 180; G.spawnLeft = 24; let finalone = null;
-  for (let i = 0; i < 8192000 && !finalone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finalone") finalone = e; }
+  for (let i = 0; i < 8192000 && !finalone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finalone") finalone = e; else G.enemies.pop(); }
   if (!finalone || !finalone.armoured) throw new Error('finalone spawn missing');
   // onetrue unlocks at wave 190, flying
   G.wave = 190; G.spawnLeft = 24; let onetrue = null;
-  for (let i = 0; i < 32768000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; }
+  for (let i = 0; i < 32768000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; else G.enemies.pop(); }
   if (!onetrue || !onetrue.flying) throw new Error('onetrue spawn missing');
   // absolute unlocks at wave 200, armoured
   G.wave = 200; G.spawnLeft = 24; let absolute = null;
-  for (let i = 0; i < 8192000 && !absolute; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "absolute") absolute = e; }
+  for (let i = 0; i < 8192000 && !absolute; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "absolute") absolute = e; else G.enemies.pop(); }
   if (!absolute || !absolute.armoured) throw new Error('absolute spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
