@@ -680,4 +680,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 136 — docs refresh:** README enemy list covers
   all sixteen types.
 - ✅ **v6.1** — docs refresh (sixteen enemy types). Tagged **v6.1**.
+- ✅ **Round 138 — 17th enemy type:** Celestial — endgame
+  armoured wall (HP 320, speed 30, dmg 34, 550 XP, ice
+  resist), unlocks at wave 110.
 - ⏳ **Next:** post-v6.1 polish only if requested.

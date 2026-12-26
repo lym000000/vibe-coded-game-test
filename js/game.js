@@ -113,7 +113,8 @@ function spawnEnemy(){
   else if (n >= 70 && roll >= 0.9975 && roll < 0.99875) type = "eternal";
   else if (n >= 80 && roll >= 0.99875 && roll < 0.999375) type = "godking";
   else if (n >= 90 && roll >= 0.999375 && roll < 0.9996875) type = "overlord";
-  else if (n >= 100 && roll >= 0.9996875) type = "voidemperor";
+  else if (n >= 100 && roll >= 0.9996875 && roll < 0.99984375) type = "voidemperor";
+  else if (n >= 110 && roll >= 0.99984375) type = "celestial";
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];
