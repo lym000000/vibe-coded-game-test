@@ -327,5 +327,9 @@ vm.runInContext(`
   G.wave = 240; G.spawnLeft = 24; let truefinal = null;
   for (let i = 0; i < 131072000 && !truefinal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "truefinal") truefinal = e; else G.enemies.pop(); }
   if (!truefinal || !truefinal.armoured) throw new Error('truefinal spawn missing');
+  // prime unlocks at wave 250, armoured
+  G.wave = 250; G.spawnLeft = 24; let prime = null;
+  for (let i = 0; i < 524288000 && !prime; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "prime") prime = e; else G.enemies.pop(); }
+  if (!prime || !prime.armoured) throw new Error('prime spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

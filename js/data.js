@@ -252,6 +252,7 @@ const ENEMIES = {
   endbringer:  { name:"Endbringer", hp:540, speed:19, dmg:56, xp:1100, color:"#5d5d5d", r:37, armoured:true, resist:"lightning" },
   finale:      { name:"Finale", hp:560, speed:18, dmg:58, xp:1150, color:"#ffd740", r:38, flying:true, resist:"ice" },
   truefinal:   { name:"True Final", hp:580, speed:17, dmg:60, xp:1200, color:"#f5f5f5", r:39, armoured:true, resist:"ice" },
+  prime:       { name:"Prime", hp:600, speed:16, dmg:62, xp:1300, color:"#00ff00", r:40, armoured:true, resist:"fire" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

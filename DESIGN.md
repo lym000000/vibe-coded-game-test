@@ -780,4 +780,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 192 — docs refresh:** README enemy list covers
   all thirty types.
 - ✅ **v9.1** — docs refresh (thirty enemy types). Tagged **v9.1**.
+- ✅ **Round 194 — 31st enemy type:** Prime — endgame
+  armoured wall (HP 600, speed 16, dmg 62, 1300 XP, fire
+  resist), unlocks at wave 250.
 - ⏳ **Next:** post-v9.1 polish only if requested.
