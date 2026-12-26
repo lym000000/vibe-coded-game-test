@@ -231,7 +231,7 @@ vm.runInContext(`
   if (!revenant) throw new Error('revenant spawn missing');
   // abyssal unlocks at wave 40
   G.wave = 40; G.spawnLeft = 24; let abyssal = null;
-  for (let i = 0; i < 200 && !abyssal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "abyssal") abyssal = e; }
+  for (let i = 0; i < 800 && !abyssal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "abyssal") abyssal = e; }
   if (!abyssal) throw new Error('abyssal spawn missing');
   // hub slot meta shows best streak
   save.characters[0].bestStreak = 42; renderHub();

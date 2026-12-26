@@ -676,4 +676,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 134 — 16th enemy type:** Void Emperor —
   endgame flying foe (HP 300, speed 32, dmg 32, 500 XP,
   lightning resist), unlocks at wave 100.
-- ⏳ **Next:** post-v5.9 polish only if requested.
+- ✅ **v6.0** — sixteen enemy types. Tagged **v6.0**.
+- ⏳ **Next:** post-v6.0 polish only if requested.
