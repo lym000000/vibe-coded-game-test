@@ -726,4 +726,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   flying foe (HP 440, speed 24, dmg 46, 850 XP, lightning
   resist), unlocks at wave 170.
 - ✅ **v7.6** — twenty-three enemy types. Tagged **v7.6**.
+- ✅ **Round 164 — docs refresh:** README enemy list covers
+  all twenty-three types; title bumped to v7.6.
 - ⏳ **Next:** post-v7.6 polish only if requested.
