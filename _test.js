@@ -309,7 +309,7 @@ vm.runInContext(`
   if (!onetrue || !onetrue.flying) throw new Error('onetrue spawn missing');
   // absolute unlocks at wave 200, armoured
   G.wave = 200; G.spawnLeft = 24; let absolute = null;
-  for (let i = 0; i < 8192000 && !absolute; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "absolute") absolute = e; else G.enemies.pop(); }
+  for (let i = 0; i < 32768000 && !absolute; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "absolute") absolute = e; else G.enemies.pop(); }
   if (!absolute || !absolute.armoured) throw new Error('absolute spawn missing');
   // infinity unlocks at wave 210, flying
   G.wave = 210; G.spawnLeft = 24; let infinity = null;
@@ -317,11 +317,15 @@ vm.runInContext(`
   if (!infinity || !infinity.flying) throw new Error('infinity spawn missing');
   // endbringer unlocks at wave 220, armoured
   G.wave = 220; G.spawnLeft = 24; let endbringer = null;
-  for (let i = 0; i < 32768000 && !endbringer; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "endbringer") endbringer = e; else G.enemies.pop(); }
+  for (let i = 0; i < 131072000 && !endbringer; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "endbringer") endbringer = e; else G.enemies.pop(); }
   if (!endbringer || !endbringer.armoured) throw new Error('endbringer spawn missing');
   // finale unlocks at wave 230, flying
   G.wave = 230; G.spawnLeft = 24; let finale = null;
   for (let i = 0; i < 32768000 && !finale; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finale") finale = e; else G.enemies.pop(); }
   if (!finale || !finale.flying) throw new Error('finale spawn missing');
+  // truefinal unlocks at wave 240, armoured
+  G.wave = 240; G.spawnLeft = 24; let truefinal = null;
+  for (let i = 0; i < 32768000 && !truefinal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "truefinal") truefinal = e; else G.enemies.pop(); }
+  if (!truefinal || !truefinal.armoured) throw new Error('truefinal spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

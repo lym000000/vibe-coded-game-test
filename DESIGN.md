@@ -773,4 +773,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 188 — docs refresh:** README enemy list covers
   all twenty-nine types; title bumped to v8.8.
 - ✅ **v8.9** — docs refresh (twenty-nine enemy types). Tagged **v8.9**.
+- ✅ **Round 190 — 30th enemy type:** True Final — endgame
+  armoured wall (HP 580, speed 17, dmg 60, 1200 XP, ice
+  resist), unlocks at wave 240.
 - ⏳ **Next:** post-v8.9 polish only if requested.
