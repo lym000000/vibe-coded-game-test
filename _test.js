@@ -255,5 +255,9 @@ vm.runInContext(`
   G.wave = 60; G.spawnLeft = 24; let cosmic = null;
   for (let i = 0; i < 2000 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; }
   if (!cosmic) throw new Error('cosmic spawn missing');
+  // eternal unlocks at wave 70, flying
+  G.wave = 70; G.spawnLeft = 24; let eternal = null;
+  for (let i = 0; i < 2000 && !eternal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "eternal") eternal = e; }
+  if (!eternal || !eternal.flying) throw new Error('eternal spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

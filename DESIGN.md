@@ -652,4 +652,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v5.2** — streak capstone XII (×1000). Tagged **v5.2**.
 - ✅ **Round 120 — docs refresh:** README title bumped to v5.2.
 - ✅ **v5.3** — docs refresh (README title v5.2). Tagged **v5.3**.
+- ✅ **Round 122 — 13th enemy type:** Eternal — endgame
+  flying foe (HP 220, speed 38, dmg 26, 350 XP, lightning
+  resist), unlocks at wave 70.
 - ⏳ **Next:** post-v5.3 polish only if requested.

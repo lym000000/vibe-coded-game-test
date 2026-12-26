@@ -234,6 +234,7 @@ const ENEMIES = {
   voidlord:{ name:"Voidlord", hp:150, speed:50, dmg:20, xp:200, color:"#e8e2d0", r:19, resist:"fire" },
   titan:    { name:"Titan", hp:200, speed:40, dmg:22, xp:250, color:"#ffd166", r:22, armoured:true, resist:"lightning" },
   cosmic:   { name:"Cosmic", hp:180, speed:45, dmg:24, xp:300, color:"#c9a227", r:20, resist:"ice" },
+  eternal:  { name:"Eternal", hp:220, speed:38, dmg:26, xp:350, color:"#7c5cff", r:21, flying:true, resist:"lightning" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },
