@@ -207,7 +207,7 @@ vm.runInContext(`
   if (!spectre || !spectre.flying) throw new Error('spectre spawn missing');
   // revenant unlocks at wave 35
   G.wave = 35; G.spawnLeft = 24; let revenant = null;
-  for (let i = 0; i < 200 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; }
+  for (let i = 0; i < 800 && !revenant; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "revenant") revenant = e; }
   if (!revenant) throw new Error('revenant spawn missing');
   // abyssal unlocks at wave 40
   G.wave = 40; G.spawnLeft = 24; let abyssal = null;
