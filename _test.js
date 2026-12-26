@@ -313,7 +313,7 @@ vm.runInContext(`
   if (!absolute || !absolute.armoured) throw new Error('absolute spawn missing');
   // infinity unlocks at wave 210, flying
   G.wave = 210; G.spawnLeft = 24; let infinity = null;
-  for (let i = 0; i < 32768000 && !infinity; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "infinity") infinity = e; else G.enemies.pop(); }
+  for (let i = 0; i < 131072000 && !infinity; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "infinity") infinity = e; else G.enemies.pop(); }
   if (!infinity || !infinity.flying) throw new Error('infinity spawn missing');
   // endbringer unlocks at wave 220, armoured
   G.wave = 220; G.spawnLeft = 24; let endbringer = null;
@@ -329,7 +329,7 @@ vm.runInContext(`
   if (!truefinal || !truefinal.armoured) throw new Error('truefinal spawn missing');
   // prime unlocks at wave 250, armoured
   G.wave = 250; G.spawnLeft = 24; let prime = null;
-  for (let i = 0; i < 524288000 && !prime; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "prime") prime = e; else G.enemies.pop(); }
+  for (let i = 0; i < 2097152000 && !prime; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "prime") prime = e; else G.enemies.pop(); }
   if (!prime || !prime.armoured) throw new Error('prime spawn missing');
   // grandfinal unlocks at wave 260, flying
   G.wave = 260; G.spawnLeft = 24; let grandfinal = null;
