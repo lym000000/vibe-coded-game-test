@@ -331,5 +331,9 @@ vm.runInContext(`
   G.wave = 250; G.spawnLeft = 24; let prime = null;
   for (let i = 0; i < 524288000 && !prime; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "prime") prime = e; else G.enemies.pop(); }
   if (!prime || !prime.armoured) throw new Error('prime spawn missing');
+  // grandfinal unlocks at wave 260, flying
+  G.wave = 260; G.spawnLeft = 24; let grandfinal = null;
+  for (let i = 0; i < 524288000 && !grandfinal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "grandfinal") grandfinal = e; else G.enemies.pop(); }
+  if (!grandfinal || !grandfinal.flying) throw new Error('grandfinal spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

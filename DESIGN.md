@@ -787,4 +787,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 196 — docs refresh:** README enemy list covers
   all thirty-one types; title bumped to v9.2.
 - ✅ **v9.3** — docs refresh (thirty-one enemy types). Tagged **v9.3**.
+- ✅ **Round 198 — 32nd enemy type:** Grand Final — endgame
+  flying foe (HP 620, speed 15, dmg 64, 1350 XP, fire
+  resist), unlocks at wave 260.
 - ⏳ **Next:** post-v9.3 polish only if requested.

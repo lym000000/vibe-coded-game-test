@@ -128,7 +128,8 @@ function spawnEnemy(){
   else if (n >= 220 && roll >= 0.99999988037109375 && roll < 0.9999999403271484375) type = "endbringer";
   else if (n >= 230 && roll >= 0.9999999403271484375 && roll < 0.999999969482421875) type = "finale";
   else if (n >= 240 && roll >= 0.999999969482421875 && roll < 0.9999999847412109375) type = "truefinal";
-  else if (n >= 250 && roll >= 0.9999999847412109375) type = "prime";
+  else if (n >= 250 && roll >= 0.9999999847412109375 && roll < 0.99999999237060546875) type = "prime";
+  else if (n >= 260 && roll >= 0.99999999237060546875) type = "grandfinal";
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];
