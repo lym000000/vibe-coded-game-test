@@ -683,4 +683,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 138 — 17th enemy type:** Celestial — endgame
   armoured wall (HP 320, speed 30, dmg 34, 550 XP, ice
   resist), unlocks at wave 110.
-- ⏳ **Next:** post-v6.1 polish only if requested.
+- ✅ **v6.2** — seventeen enemy types. Tagged **v6.2**.
+- ⏳ **Next:** post-v6.2 polish only if requested.
