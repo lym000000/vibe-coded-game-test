@@ -643,4 +643,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v4.9** — streak capstone IX (×700). Tagged **v4.9**.
 - ✅ **Round 114 — streak capstone X:** at ×800 streak,
   +800 score.
-- ⏳ **Next:** post-v4.9 polish only if requested.
+- ✅ **v5.0** — streak system extended to ×800. Tagged **v5.0**.
+- ⏳ **Next:** post-v5.0 polish only if requested.

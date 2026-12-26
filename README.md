@@ -1,4 +1,4 @@
-# Chain Defense — Fan Spin-off (v4.6)
+# Chain Defense — Fan Spin-off (v5.0)
 
 A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
