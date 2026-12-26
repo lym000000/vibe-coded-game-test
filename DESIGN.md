@@ -762,4 +762,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 182 — 28th enemy type:** Endbringer — endgame
   armoured wall (HP 540, speed 19, dmg 56, 1100 XP,
   lightning resist), unlocks at wave 220.
-- ⏳ **Next:** post-v8.5 polish only if requested.
+- ✅ **v8.6** — twenty-eight enemy types. Tagged **v8.6**.
+- ⏳ **Next:** post-v8.6 polish only if requested.
