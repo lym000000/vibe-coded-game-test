@@ -729,4 +729,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 164 — docs refresh:** README enemy list covers
   all twenty-three types; title bumped to v7.6.
 - ✅ **v7.7** — docs refresh (twenty-three enemy types). Tagged **v7.7**.
+- ✅ **Round 166 — 24th enemy type:** The Final One —
+  endgame armoured wall (HP 460, speed 23, dmg 48, 900 XP,
+  ice resist), unlocks at wave 180.
 - ⏳ **Next:** post-v7.7 polish only if requested.
