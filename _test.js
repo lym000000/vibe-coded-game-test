@@ -311,5 +311,9 @@ vm.runInContext(`
   G.wave = 200; G.spawnLeft = 24; let absolute = null;
   for (let i = 0; i < 8192000 && !absolute; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "absolute") absolute = e; else G.enemies.pop(); }
   if (!absolute || !absolute.armoured) throw new Error('absolute spawn missing');
+  // infinity unlocks at wave 210, flying
+  G.wave = 210; G.spawnLeft = 24; let infinity = null;
+  for (let i = 0; i < 8192000 && !infinity; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "infinity") infinity = e; else G.enemies.pop(); }
+  if (!infinity || !infinity.flying) throw new Error('infinity spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

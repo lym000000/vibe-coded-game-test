@@ -752,4 +752,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   test memory fix: non-target spawns are popped, so the
   32M-iteration loops no longer OOM.
 - ✅ **v8.3** — docs refresh (twenty-six enemy types). Tagged **v8.3**.
+- ✅ **Round 178 — 27th enemy type:** Infinity — endgame
+  flying foe (HP 520, speed 20, dmg 54, 1050 XP, lightning
+  resist), unlocks at wave 210.
 - ⏳ **Next:** post-v8.3 polish only if requested.
