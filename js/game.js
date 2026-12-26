@@ -282,6 +282,7 @@ function damage(e, amt){
     if (G.streak === 700){ G.hp = G.maxHp; G.charges = 10; G.score += 700; } // ×700 streak: full heal, BURST ready, +700 score
     if (G.streak === 800) G.score += 800; // ×800 streak: +800 score
     if (G.streak === 900){ G.hp = G.maxHp; G.charges = 10; G.score += 900; } // ×900 streak: full heal, BURST ready, +900 score
+    if (G.streak === 1000){ G.hp = G.maxHp; G.charges = 10; G.score += 1000; } // ×1000 streak: full heal, BURST ready, +1000 score
     if (G.derived.blood) G.hp = Math.min(G.maxHp, G.hp + 1); // Blood Pact node
     G.score += 10;
     const xp = Math.round(e.xp * (1 + (G.wave-1)/25) * (G.diffMul?.xpMul || 1));
