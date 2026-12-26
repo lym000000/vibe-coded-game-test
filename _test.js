@@ -315,5 +315,9 @@ vm.runInContext(`
   G.wave = 210; G.spawnLeft = 24; let infinity = null;
   for (let i = 0; i < 8192000 && !infinity; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "infinity") infinity = e; else G.enemies.pop(); }
   if (!infinity || !infinity.flying) throw new Error('infinity spawn missing');
+  // endbringer unlocks at wave 220, armoured
+  G.wave = 220; G.spawnLeft = 24; let endbringer = null;
+  for (let i = 0; i < 8192000 && !endbringer; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "endbringer") endbringer = e; else G.enemies.pop(); }
+  if (!endbringer || !endbringer.armoured) throw new Error('endbringer spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

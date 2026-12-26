@@ -759,4 +759,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 180 — docs refresh:** README enemy list covers
   all twenty-seven types; title bumped to v8.4.
 - ✅ **v8.5** — docs refresh (twenty-seven enemy types). Tagged **v8.5**.
+- ✅ **Round 182 — 28th enemy type:** Endbringer — endgame
+  armoured wall (HP 540, speed 19, dmg 56, 1100 XP,
+  lightning resist), unlocks at wave 220.
 - ⏳ **Next:** post-v8.5 polish only if requested.
