@@ -704,4 +704,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 150 — 20th enemy type:** The Destroyer —
   endgame armoured wall (HP 380, speed 27, dmg 40, 700 XP,
   lightning resist), unlocks at wave 140.
-- ⏳ **Next:** post-v6.7 polish only if requested.
+- ✅ **v7.0** — twenty enemy types. Tagged **v7.0**.
+- ⏳ **Next:** post-v7.0 polish only if requested.
