@@ -301,11 +301,15 @@ vm.runInContext(`
   if (!ultimate || !ultimate.flying) throw new Error('ultimate spawn missing');
   // finalone unlocks at wave 180, armoured
   G.wave = 180; G.spawnLeft = 24; let finalone = null;
-  for (let i = 0; i < 2048000 && !finalone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finalone") finalone = e; }
+  for (let i = 0; i < 8192000 && !finalone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finalone") finalone = e; }
   if (!finalone || !finalone.armoured) throw new Error('finalone spawn missing');
   // onetrue unlocks at wave 190, flying
   G.wave = 190; G.spawnLeft = 24; let onetrue = null;
   for (let i = 0; i < 8192000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; }
   if (!onetrue || !onetrue.flying) throw new Error('onetrue spawn missing');
+  // absolute unlocks at wave 200, armoured
+  G.wave = 200; G.spawnLeft = 24; let absolute = null;
+  for (let i = 0; i < 8192000 && !absolute; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "absolute") absolute = e; }
+  if (!absolute || !absolute.armoured) throw new Error('absolute spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

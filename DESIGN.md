@@ -743,4 +743,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 172 — docs refresh:** README enemy list covers
   all twenty-five types.
 - ✅ **v8.1** — docs refresh (twenty-five enemy types). Tagged **v8.1**.
+- ✅ **Round 174 — 26th enemy type:** Absolute — endgame
+  armoured wall (HP 500, speed 21, dmg 52, 1000 XP, ice
+  resist), unlocks at wave 200.
 - ⏳ **Next:** post-v8.1 polish only if requested.

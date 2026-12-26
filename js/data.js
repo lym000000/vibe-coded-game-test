@@ -247,6 +247,7 @@ const ENEMIES = {
   ultimate:    { name:"Ultimate", hp:440, speed:24, dmg:46, xp:850, color:"#00e5ff", r:32, flying:true, resist:"lightning" },
   finalone:    { name:"The Final One", hp:460, speed:23, dmg:48, xp:900, color:"#bdbdbd", r:33, armoured:true, resist:"ice" },
   onetrue:     { name:"The One True", hp:480, speed:22, dmg:50, xp:950, color:"#ffea00", r:34, flying:true, resist:"fire" },
+  absolute:    { name:"Absolute", hp:500, speed:21, dmg:52, xp:1000, color:"#eeeeee", r:35, armoured:true, resist:"ice" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },
