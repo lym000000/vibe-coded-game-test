@@ -765,4 +765,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v8.6** — twenty-eight enemy types. Tagged **v8.6**.
 - ✅ **Round 184 — docs refresh:** README enemy list covers
   all twenty-eight types; title bumped to v8.6.
-- ⏳ **Next:** post-v8.6 polish only if requested.
+- ✅ **v8.7** — docs refresh (twenty-eight enemy types). Tagged **v8.7**.
+- ⏳ **Next:** post-v8.7 polish only if requested.
