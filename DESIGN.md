@@ -641,4 +641,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 112 — streak capstone IX:** at ×700 streak,
   full heal, charges refilled to 10, +700 score.
 - ✅ **v4.9** — streak capstone IX (×700). Tagged **v4.9**.
+- ✅ **Round 114 — streak capstone X:** at ×800 streak,
+  +800 score.
 - ⏳ **Next:** post-v4.9 polish only if requested.
