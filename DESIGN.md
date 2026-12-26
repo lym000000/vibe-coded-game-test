@@ -718,4 +718,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 158 — 22nd enemy type:** Architect — endgame
   armoured wall (HP 420, speed 25, dmg 44, 800 XP, fire
   resist), unlocks at wave 160.
-- ⏳ **Next:** post-v7.3 polish only if requested.
+- ✅ **v7.4** — twenty-two enemy types. Tagged **v7.4**.
+- ⏳ **Next:** post-v7.4 polish only if requested.
