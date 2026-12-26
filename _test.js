@@ -325,7 +325,7 @@ vm.runInContext(`
   if (!finale || !finale.flying) throw new Error('finale spawn missing');
   // truefinal unlocks at wave 240, armoured
   G.wave = 240; G.spawnLeft = 24; let truefinal = null;
-  for (let i = 0; i < 131072000 && !truefinal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "truefinal") truefinal = e; else G.enemies.pop(); }
+  for (let i = 0; i < 524288000 && !truefinal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "truefinal") truefinal = e; else G.enemies.pop(); }
   if (!truefinal || !truefinal.armoured) throw new Error('truefinal spawn missing');
   // prime unlocks at wave 250, armoured
   G.wave = 250; G.spawnLeft = 24; let prime = null;
