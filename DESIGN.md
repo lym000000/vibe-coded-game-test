@@ -651,4 +651,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   full heal, charges refilled to 10, +1000 score.
 - ✅ **v5.2** — streak capstone XII (×1000). Tagged **v5.2**.
 - ✅ **Round 120 — docs refresh:** README title bumped to v5.2.
-- ⏳ **Next:** post-v5.2 polish only if requested.
+- ✅ **v5.3** — docs refresh (README title v5.2). Tagged **v5.3**.
+- ⏳ **Next:** post-v5.3 polish only if requested.
