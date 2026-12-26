@@ -708,4 +708,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 152 — docs refresh:** README enemy list covers
   all twenty types.
 - ✅ **v7.1** — docs refresh (twenty enemy types). Tagged **v7.1**.
+- ✅ **Round 154 — 21st enemy type:** Supreme One —
+  endgame flying foe (HP 400, speed 26, dmg 42, 750 XP,
+  ice resist), unlocks at wave 150.
 - ⏳ **Next:** post-v7.1 polish only if requested.
