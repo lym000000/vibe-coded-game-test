@@ -690,4 +690,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 142 — 18th enemy type:** Omega — endgame
   flying foe (HP 340, speed 30, dmg 36, 600 XP, fire
   resist), unlocks at wave 120.
-- ⏳ **Next:** post-v6.3 polish only if requested.
+- ✅ **v6.4** — eighteen enemy types. Tagged **v6.4**.
+- ⏳ **Next:** post-v6.4 polish only if requested.

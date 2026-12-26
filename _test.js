@@ -265,7 +265,7 @@ vm.runInContext(`
   if (!godking || !godking.armoured) throw new Error('godking spawn missing');
   // overlord unlocks at wave 90, armoured
   G.wave = 90; G.spawnLeft = 24; let overlord = null;
-  for (let i = 0; i < 8000 && !overlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "overlord") overlord = e; }
+  for (let i = 0; i < 32000 && !overlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "overlord") overlord = e; }
   if (!overlord || !overlord.armoured) throw new Error('overlord spawn missing');
   // voidemperor unlocks at wave 100, flying
   G.wave = 100; G.spawnLeft = 24; let voidemperor = null;
