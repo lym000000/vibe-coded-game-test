@@ -694,4 +694,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 144 — docs refresh:** README enemy list covers
   all eighteen types; title bumped to v6.4.
 - ✅ **v6.5** — docs refresh (eighteen enemy types). Tagged **v6.5**.
+- ✅ **Round 146 — 19th enemy type:** Dreadnought — endgame
+  armoured wall (HP 360, speed 28, dmg 38, 650 XP, fire
+  resist), unlocks at wave 130.
 - ⏳ **Next:** post-v6.5 polish only if requested.
