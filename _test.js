@@ -16,6 +16,7 @@ vm.runInContext(`renderHub(); save.characters[0] = newChar('warrior', 'Test Exil
 for (const id of ['#tUp', '#tDown', '#tLeft', '#tRight', '#tDodge', '#tSkill2', '#tBurst'])
   if (!window.document.querySelector(id)) throw new Error('touch button missing: ' + id);
 if (window.document.querySelector('#charHud').textContent.includes('\u00c3')) throw new Error('charHud mojibake');
+if (window.document.querySelector('#linkBar').textContent.includes('\u00c2')) throw new Error('linkBar mojibake');
 if (!window.document.querySelector('#panelsOverlay')) throw new Error('panels missing');
 if (!window.document.querySelector('#skillsPanel')) throw new Error('skills panel missing');
 // loot filter + batch salvage
@@ -220,7 +221,7 @@ vm.runInContext(`
   if (!rows[0].includes('Second Exile')) throw new Error('leaderboard tie-break missing');
   // voidlord unlocks at wave 45
   G.wave = 45; G.spawnLeft = 24; let voidlord = null;
-  for (let i = 0; i < 400 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
+  for (let i = 0; i < 800 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
   if (!voidlord) throw new Error('voidlord spawn missing');
   // titan unlocks at wave 50, armoured
   G.wave = 50; G.spawnLeft = 24; let titan = null;
@@ -228,7 +229,7 @@ vm.runInContext(`
   if (!titan || !titan.armoured) throw new Error('titan spawn missing');
   // cosmic unlocks at wave 60
   G.wave = 60; G.spawnLeft = 24; let cosmic = null;
-  for (let i = 0; i < 400 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; }
+  for (let i = 0; i < 800 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; }
   if (!cosmic) throw new Error('cosmic spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

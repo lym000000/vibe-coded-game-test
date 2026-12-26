@@ -623,4 +623,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   dock is a 7-button grid (◀ ▲ ▼ ▶ + Dodge/Skill 2/Burst,
   56px targets, pointercancel-safe holds); HUD mojibake
   separators fixed (·/⚠/🔊/🔇); orientation-change resize.
+- ✅ **Round 107 — landscape touch layout:** the in-flow HUD/dock
+  layout now also triggers on `(pointer:coarse) and
+  (max-height:560px)`, so 896×400 landscape no longer overlaps
+  the dock over the bottom bar. Full mojibake sweep of
+  `js/game.js` (link bar, panels, bench buttons, canvas text:
+  ·/—/✓/✕/✨/🎒/🌀/💠/↻/⬆). Flaky 0.5%-band spawn loops
+  (voidlord, cosmic) widened to 800.
 - ⏳ **Next:** post-v4.5 polish only if requested.

@@ -72,7 +72,7 @@ canvas{display:block;width:100%;height:100%;border-radius:0;background:#0a1020;t
 kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;font-size:.85em}
 .tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;width:100%}
 @media(pointer:coarse){#touchControls{display:flex!important}#touchControls .btn{padding:14px 20px;font-size:1.1rem;user-select:none;touch-action:none}}
-@media(max-width:720px){
+@media(max-width:720px),(pointer:coarse) and (max-height:560px){
  .slots{grid-template-columns:repeat(2,1fr)}
  .hud{grid-template-columns:repeat(2,1fr)}
  #panelsGrid{grid-template-columns:1fr!important}
