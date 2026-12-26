@@ -1,4 +1,4 @@
-# Chain Defense — Fan Spin-off (v6.0)
+# Chain Defense — Fan Spin-off (v6.2)
 
 A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
@@ -31,8 +31,8 @@ A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) p
   Hydra (wave 25), Spectre (wave 30), Revenant (wave 35),
   Abyssal (wave 40), Voidlord (wave 45), Titan (wave 50),
   Cosmic (wave 60), Eternal (wave 70), Godking (wave 80),
-  Overlord (wave 90), Void Emperor (wave 100).
-  Difficulty: Normal / Hard /
+  Overlord (wave 90), Void Emperor (wave 100),
+  Celestial (wave 110). Difficulty: Normal / Hard /
   Merciless per character. Kill streaks grant score, charges,
   damage, and heals at ×5 / ×10 / ×20 / ×25 / ×50 / ×100 / ×200.
 - **Panels:** `I` inventory (loot filter, batch salvage, stash tabs,
