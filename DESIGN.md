@@ -658,4 +658,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v5.4** — thirteen enemy types. Tagged **v5.4**.
 - ✅ **Round 124 — docs refresh:** README enemy list covers
   all thirteen types; title bumped to v5.4.
-- ⏳ **Next:** post-v5.4 polish only if requested.
+- ✅ **v5.5** — docs refresh (thirteen enemy types). Tagged **v5.5**.
+- ⏳ **Next:** post-v5.5 polish only if requested.
