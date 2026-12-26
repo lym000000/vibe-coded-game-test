@@ -630,4 +630,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   `js/game.js` (link bar, panels, bench buttons, canvas text:
   ·/—/✓/✕/✨/🎒/🌀/💠/↻/⬆). Flaky 0.5%-band spawn loops
   (voidlord, cosmic) widened to 800.
-- ⏳ **Next:** post-v4.5 polish only if requested.
+- ✅ **v4.6** — mobile + landscape optimization (in-flow HUD
+  grid, 7-button touch dock, mojibake sweep). Tagged **v4.6**.
+- ⏳ **Next:** post-v4.6 polish only if requested.
