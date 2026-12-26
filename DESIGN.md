@@ -794,4 +794,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 200 — docs refresh:** README enemy list covers
   all thirty-two types; title bumped to v9.4.
 - ✅ **v9.5** — docs refresh (thirty-two enemy types). Tagged **v9.5**.
+- ✅ **Round 202 — 33rd enemy type:** Omega Prime — endgame
+  flying foe (HP 640, speed 14, dmg 66, 1400 XP, fire
+  resist), unlocks at wave 270.
 - ⏳ **Next:** post-v9.5 polish only if requested.
