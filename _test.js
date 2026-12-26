@@ -319,5 +319,9 @@ vm.runInContext(`
   G.wave = 220; G.spawnLeft = 24; let endbringer = null;
   for (let i = 0; i < 32768000 && !endbringer; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "endbringer") endbringer = e; else G.enemies.pop(); }
   if (!endbringer || !endbringer.armoured) throw new Error('endbringer spawn missing');
+  // finale unlocks at wave 230, flying
+  G.wave = 230; G.spawnLeft = 24; let finale = null;
+  for (let i = 0; i < 32768000 && !finale; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finale") finale = e; else G.enemies.pop(); }
+  if (!finale || !finale.flying) throw new Error('finale spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

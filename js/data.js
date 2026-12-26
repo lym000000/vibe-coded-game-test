@@ -250,6 +250,7 @@ const ENEMIES = {
   absolute:    { name:"Absolute", hp:500, speed:21, dmg:52, xp:1000, color:"#eeeeee", r:35, armoured:true, resist:"ice" },
   infinity:    { name:"Infinity", hp:520, speed:20, dmg:54, xp:1050, color:"#ff6ec7", r:36, flying:true, resist:"lightning" },
   endbringer:  { name:"Endbringer", hp:540, speed:19, dmg:56, xp:1100, color:"#5d5d5d", r:37, armoured:true, resist:"lightning" },
+  finale:      { name:"Finale", hp:560, speed:18, dmg:58, xp:1150, color:"#ffd740", r:38, flying:true, resist:"ice" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },
