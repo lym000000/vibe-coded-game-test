@@ -1,4 +1,4 @@
-# Chain Defense — Fan Spin-off (v9.2)
+# Chain Defense — Fan Spin-off (v9.4)
 
 A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
@@ -39,7 +39,8 @@ A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) p
   The One True (wave 190), Absolute (wave 200),
   Infinity (wave 210), Endbringer (wave 220),
   Finale (wave 230), True Final (wave 240),
-  Prime (wave 250). Difficulty: Normal / Hard /
+  Prime (wave 250), Grand Final (wave 260).
+  Difficulty: Normal / Hard /
   Merciless per character. Kill streaks grant score, charges,
   damage, and heals at ×5 / ×10 / ×20 / ×25 / ×50 / ×100 / ×200.
 - **Panels:** `I` inventory (loot filter, batch salvage, stash tabs,
