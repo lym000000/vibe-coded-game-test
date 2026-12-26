@@ -770,4 +770,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   flying foe (HP 560, speed 18, dmg 58, 1150 XP, ice
   resist), unlocks at wave 230.
 - ✅ **v8.8** — twenty-nine enemy types. Tagged **v8.8**.
+- ✅ **Round 188 — docs refresh:** README enemy list covers
+  all twenty-nine types; title bumped to v8.8.
 - ⏳ **Next:** post-v8.8 polish only if requested.
