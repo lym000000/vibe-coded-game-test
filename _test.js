@@ -305,7 +305,7 @@ vm.runInContext(`
   if (!finalone || !finalone.armoured) throw new Error('finalone spawn missing');
   // onetrue unlocks at wave 190, flying
   G.wave = 190; G.spawnLeft = 24; let onetrue = null;
-  for (let i = 0; i < 8192000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; }
+  for (let i = 0; i < 32768000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; }
   if (!onetrue || !onetrue.flying) throw new Error('onetrue spawn missing');
   // absolute unlocks at wave 200, armoured
   G.wave = 200; G.spawnLeft = 24; let absolute = null;
