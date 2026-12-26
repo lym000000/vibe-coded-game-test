@@ -783,4 +783,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 194 — 31st enemy type:** Prime — endgame
   armoured wall (HP 600, speed 16, dmg 62, 1300 XP, fire
   resist), unlocks at wave 250.
-- ⏳ **Next:** post-v9.1 polish only if requested.
+- ✅ **v9.2** — thirty-one enemy types. Tagged **v9.2**.
+- ⏳ **Next:** post-v9.2 polish only if requested.
