@@ -739,4 +739,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 170 — 25th enemy type:** The One True —
   endgame flying foe (HP 480, speed 22, dmg 50, 950 XP,
   fire resist), unlocks at wave 190.
-- ⏳ **Next:** post-v7.9 polish only if requested.
+- ✅ **v8.0** — twenty-five enemy types. Tagged **v8.0**.
+- ⏳ **Next:** post-v8.0 polish only if requested.
