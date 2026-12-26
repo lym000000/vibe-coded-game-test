@@ -701,4 +701,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 148 — docs refresh:** README enemy list covers
   all nineteen types; title bumped to v6.6.
 - ✅ **v6.7** — docs refresh (nineteen enemy types). Tagged **v6.7**.
+- ✅ **Round 150 — 20th enemy type:** The Destroyer —
+  endgame armoured wall (HP 380, speed 27, dmg 40, 700 XP,
+  lightning resist), unlocks at wave 140.
 - ⏳ **Next:** post-v6.7 polish only if requested.

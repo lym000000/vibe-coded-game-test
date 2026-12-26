@@ -241,6 +241,7 @@ const ENEMIES = {
   celestial:   { name:"Celestial", hp:320, speed:30, dmg:34, xp:550, color:"#fff3b0", r:26, armoured:true, resist:"ice" },
   omega:       { name:"Omega", hp:340, speed:30, dmg:36, xp:600, color:"#ff9ff3", r:27, flying:true, resist:"fire" },
   dreadnought: { name:"Dreadnought", hp:360, speed:28, dmg:38, xp:650, color:"#9e9e9e", r:28, armoured:true, resist:"fire" },
+  destroyer:   { name:"The Destroyer", hp:380, speed:27, dmg:40, xp:700, color:"#ff1744", r:29, armoured:true, resist:"lightning" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

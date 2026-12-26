@@ -277,11 +277,15 @@ vm.runInContext(`
   if (!celestial || !celestial.armoured) throw new Error('celestial spawn missing');
   // omega unlocks at wave 120, flying
   G.wave = 120; G.spawnLeft = 24; let omega = null;
-  for (let i = 0; i < 32000 && !omega; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "omega") omega = e; }
+  for (let i = 0; i < 128000 && !omega; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "omega") omega = e; }
   if (!omega || !omega.flying) throw new Error('omega spawn missing');
   // dreadnought unlocks at wave 130, armoured
   G.wave = 130; G.spawnLeft = 24; let dreadnought = null;
   for (let i = 0; i < 128000 && !dreadnought; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "dreadnought") dreadnought = e; }
   if (!dreadnought || !dreadnought.armoured) throw new Error('dreadnought spawn missing');
+  // destroyer unlocks at wave 140, armoured
+  G.wave = 140; G.spawnLeft = 24; let destroyer = null;
+  for (let i = 0; i < 128000 && !destroyer; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "destroyer") destroyer = e; }
+  if (!destroyer || !destroyer.armoured) throw new Error('destroyer spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
