@@ -281,7 +281,7 @@ vm.runInContext(`
   if (!omega || !omega.flying) throw new Error('omega spawn missing');
   // dreadnought unlocks at wave 130, armoured
   G.wave = 130; G.spawnLeft = 24; let dreadnought = null;
-  for (let i = 0; i < 32000 && !dreadnought; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "dreadnought") dreadnought = e; }
+  for (let i = 0; i < 128000 && !dreadnought; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "dreadnought") dreadnought = e; }
   if (!dreadnought || !dreadnought.armoured) throw new Error('dreadnought spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

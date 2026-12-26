@@ -697,4 +697,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 146 — 19th enemy type:** Dreadnought — endgame
   armoured wall (HP 360, speed 28, dmg 38, 650 XP, fire
   resist), unlocks at wave 130.
-- ⏳ **Next:** post-v6.5 polish only if requested.
+- ✅ **v6.6** — nineteen enemy types. Tagged **v6.6**.
+- ⏳ **Next:** post-v6.6 polish only if requested.
