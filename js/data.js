@@ -236,6 +236,7 @@ const ENEMIES = {
   cosmic:   { name:"Cosmic", hp:180, speed:45, dmg:24, xp:300, color:"#c9a227", r:20, resist:"ice" },
   eternal:  { name:"Eternal", hp:220, speed:38, dmg:26, xp:350, color:"#7c5cff", r:21, flying:true, resist:"lightning" },
   godking:  { name:"Godking", hp:260, speed:35, dmg:28, xp:400, color:"#ffd700", r:23, armoured:true, resist:"fire" },
+  overlord: { name:"Overlord", hp:280, speed:33, dmg:30, xp:450, color:"#8d6fff", r:24, armoured:true, resist:"ice" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

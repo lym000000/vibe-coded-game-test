@@ -666,4 +666,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 128 — docs refresh:** README enemy list covers
   all fourteen types; title bumped to v5.6.
 - ✅ **v5.7** — docs refresh (fourteen enemy types). Tagged **v5.7**.
+- ✅ **Round 130 — 15th enemy type:** Overlord — endgame
+  armoured wall (HP 280, speed 33, dmg 30, 450 XP, ice
+  resist), unlocks at wave 90.
 - ⏳ **Next:** post-v5.7 polish only if requested.
