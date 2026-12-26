@@ -705,4 +705,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   endgame armoured wall (HP 380, speed 27, dmg 40, 700 XP,
   lightning resist), unlocks at wave 140.
 - ✅ **v7.0** — twenty enemy types. Tagged **v7.0**.
+- ✅ **Round 152 — docs refresh:** README enemy list covers
+  all twenty types.
 - ⏳ **Next:** post-v7.0 polish only if requested.
