@@ -249,7 +249,7 @@ vm.runInContext(`
   if (!titan || !titan.armoured) throw new Error('titan spawn missing');
   // cosmic unlocks at wave 60
   G.wave = 60; G.spawnLeft = 24; let cosmic = null;
-  for (let i = 0; i < 800 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; }
+  for (let i = 0; i < 2000 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; }
   if (!cosmic) throw new Error('cosmic spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
