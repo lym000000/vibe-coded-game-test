@@ -673,4 +673,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 132 — docs refresh:** README enemy list covers
   all fifteen types; title bumped to v5.8.
 - ✅ **v5.9** — docs refresh (fifteen enemy types). Tagged **v5.9**.
+- ✅ **Round 134 — 16th enemy type:** Void Emperor —
+  endgame flying foe (HP 300, speed 32, dmg 32, 500 XP,
+  lightning resist), unlocks at wave 100.
 - ⏳ **Next:** post-v5.9 polish only if requested.

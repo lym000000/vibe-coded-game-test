@@ -237,6 +237,7 @@ const ENEMIES = {
   eternal:  { name:"Eternal", hp:220, speed:38, dmg:26, xp:350, color:"#7c5cff", r:21, flying:true, resist:"lightning" },
   godking:  { name:"Godking", hp:260, speed:35, dmg:28, xp:400, color:"#ffd700", r:23, armoured:true, resist:"fire" },
   overlord: { name:"Overlord", hp:280, speed:33, dmg:30, xp:450, color:"#8d6fff", r:24, armoured:true, resist:"ice" },
+  voidemperor: { name:"Void Emperor", hp:300, speed:32, dmg:32, xp:500, color:"#a8f0ff", r:25, flying:true, resist:"lightning" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

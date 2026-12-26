@@ -267,5 +267,9 @@ vm.runInContext(`
   G.wave = 90; G.spawnLeft = 24; let overlord = null;
   for (let i = 0; i < 8000 && !overlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "overlord") overlord = e; }
   if (!overlord || !overlord.armoured) throw new Error('overlord spawn missing');
+  // voidemperor unlocks at wave 100, flying
+  G.wave = 100; G.spawnLeft = 24; let voidemperor = null;
+  for (let i = 0; i < 8000 && !voidemperor; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidemperor") voidemperor = e; }
+  if (!voidemperor || !voidemperor.flying) throw new Error('voidemperor spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
