@@ -725,4 +725,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 162 — 23rd enemy type:** Ultimate — endgame
   flying foe (HP 440, speed 24, dmg 46, 850 XP, lightning
   resist), unlocks at wave 170.
-- ⏳ **Next:** post-v7.5 polish only if requested.
+- ✅ **v7.6** — twenty-three enemy types. Tagged **v7.6**.
+- ⏳ **Next:** post-v7.6 polish only if requested.
