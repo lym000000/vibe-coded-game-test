@@ -751,4 +751,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   all twenty-six types; title bumped to v8.2. Spawn-loop
   test memory fix: non-target spawns are popped, so the
   32M-iteration loops no longer OOM.
-- ⏳ **Next:** post-v8.2 polish only if requested.
+- ✅ **v8.3** — docs refresh (twenty-six enemy types). Tagged **v8.3**.
+- ⏳ **Next:** post-v8.3 polish only if requested.
