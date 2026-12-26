@@ -755,4 +755,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 178 — 27th enemy type:** Infinity — endgame
   flying foe (HP 520, speed 20, dmg 54, 1050 XP, lightning
   resist), unlocks at wave 210.
-- ⏳ **Next:** post-v8.3 polish only if requested.
+- ✅ **v8.4** — twenty-seven enemy types. Tagged **v8.4**.
+- ⏳ **Next:** post-v8.4 polish only if requested.
