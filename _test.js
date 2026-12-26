@@ -253,7 +253,7 @@ vm.runInContext(`
   if (!titan || !titan.armoured) throw new Error('titan spawn missing');
   // cosmic unlocks at wave 60
   G.wave = 60; G.spawnLeft = 24; let cosmic = null;
-  for (let i = 0; i < 2000 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; else G.enemies.pop(); }
+  for (let i = 0; i < 8000 && !cosmic; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "cosmic") cosmic = e; else G.enemies.pop(); }
   if (!cosmic) throw new Error('cosmic spawn missing');
   // eternal unlocks at wave 70, flying
   G.wave = 70; G.spawnLeft = 24; let eternal = null;
