@@ -204,6 +204,10 @@ vm.runInContext(`
   G.streak = 799; G.score = 0;
   damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
   if (G.score < 800) throw new Error('streak 800 score missing');
+  // ×900 streak: full heal + charges + score
+  G.streak = 899; G.hp = 1; G.charges = 0; G.score = 0;
+  damage({ type: "goblin", x: 100, y: 100, hp: 1, shock: 0, color: "#ff5c5c", r: 13, xp: ENEMIES.goblin.xp }, 10);
+  if (G.hp !== G.maxHp || G.charges !== 10 || G.score < 900) throw new Error('streak 900 capstone missing');
   // ×20 streak: +10% hit damage
   G.streak = 20;
   const streakEnemy = { x: 100, y: 100, hp: 100, shock: 0, color: "#fff", r: 10, xp: 30, type: "goblin" };
@@ -237,7 +241,7 @@ vm.runInContext(`
   if (!rows[0].includes('Second Exile')) throw new Error('leaderboard tie-break missing');
   // voidlord unlocks at wave 45
   G.wave = 45; G.spawnLeft = 24; let voidlord = null;
-  for (let i = 0; i < 800 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
+  for (let i = 0; i < 2000 && !voidlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "voidlord") voidlord = e; }
   if (!voidlord) throw new Error('voidlord spawn missing');
   // titan unlocks at wave 50, armoured
   G.wave = 50; G.spawnLeft = 24; let titan = null;
