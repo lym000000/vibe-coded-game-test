@@ -1,4 +1,4 @@
-# Chain Defense — Fan Spin-off (v7.0)
+# Chain Defense — Fan Spin-off (v7.2)
 
 A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) plus plain global scripts in [`js/`](js/) (`data.js`, `save.js`, `hub.js`, `game.js`) — no build step, no CDN.
 
@@ -33,8 +33,8 @@ A zero-dependency HTML5 canvas game: [`index.html`](index.html) (markup + CSS) p
   Cosmic (wave 60), Eternal (wave 70), Godking (wave 80),
   Overlord (wave 90), Void Emperor (wave 100),
   Celestial (wave 110), Omega (wave 120),
-  Dreadnought (wave 130), The Destroyer (wave 140).
-  Difficulty: Normal / Hard /
+  Dreadnought (wave 130), The Destroyer (wave 140),
+  Supreme One (wave 150). Difficulty: Normal / Hard /
   Merciless per character. Kill streaks grant score, charges,
   damage, and heals at ×5 / ×10 / ×20 / ×25 / ×50 / ×100 / ×200.
 - **Panels:** `I` inventory (loot filter, batch salvage, stash tabs,

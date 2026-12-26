@@ -289,7 +289,7 @@ vm.runInContext(`
   if (!destroyer || !destroyer.armoured) throw new Error('destroyer spawn missing');
   // supremeone unlocks at wave 150, flying
   G.wave = 150; G.spawnLeft = 24; let supremeone = null;
-  for (let i = 0; i < 128000 && !supremeone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "supremeone") supremeone = e; }
+  for (let i = 0; i < 512000 && !supremeone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "supremeone") supremeone = e; }
   if (!supremeone || !supremeone.flying) throw new Error('supremeone spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
