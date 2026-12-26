@@ -721,4 +721,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v7.4** — twenty-two enemy types. Tagged **v7.4**.
 - ✅ **Round 160 — docs refresh:** README enemy list covers
   all twenty-two types; title bumped to v7.4.
-- ⏳ **Next:** post-v7.4 polish only if requested.
+- ✅ **v7.5** — docs refresh (twenty-two enemy types). Tagged **v7.5**.
+- ⏳ **Next:** post-v7.5 polish only if requested.
