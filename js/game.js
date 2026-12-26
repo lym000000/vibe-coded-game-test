@@ -121,7 +121,8 @@ function spawnEnemy(){
   else if (n >= 150 && roll >= 0.999990234375 && roll < 0.9999951171875) type = "supremeone";
   else if (n >= 160 && roll >= 0.9999951171875 && roll < 0.99999755859375) type = "architect";
   else if (n >= 170 && roll >= 0.99999755859375 && roll < 0.999998779296875) type = "ultimate";
-  else if (n >= 180 && roll >= 0.999998779296875) type = "finalone";
+  else if (n >= 180 && roll >= 0.999998779296875 && roll < 0.9999993896484375) type = "finalone";
+  else if (n >= 190 && roll >= 0.9999993896484375) type = "onetrue";
   else if (n >= 4 && roll < 0.30) type = "bat";
   else if (n >= 2 && roll < 0.45) type = "slime";
   const base = ENEMIES[type];

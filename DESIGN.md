@@ -736,4 +736,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 168 — docs refresh:** README enemy list covers
   all twenty-four types; title bumped to v7.8.
 - ✅ **v7.9** — docs refresh (twenty-four enemy types). Tagged **v7.9**.
+- ✅ **Round 170 — 25th enemy type:** The One True —
+  endgame flying foe (HP 480, speed 22, dmg 50, 950 XP,
+  fire resist), unlocks at wave 190.
 - ⏳ **Next:** post-v7.9 polish only if requested.

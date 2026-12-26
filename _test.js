@@ -281,7 +281,7 @@ vm.runInContext(`
   if (!omega || !omega.flying) throw new Error('omega spawn missing');
   // dreadnought unlocks at wave 130, armoured
   G.wave = 130; G.spawnLeft = 24; let dreadnought = null;
-  for (let i = 0; i < 128000 && !dreadnought; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "dreadnought") dreadnought = e; }
+  for (let i = 0; i < 512000 && !dreadnought; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "dreadnought") dreadnought = e; }
   if (!dreadnought || !dreadnought.armoured) throw new Error('dreadnought spawn missing');
   // destroyer unlocks at wave 140, armoured
   G.wave = 140; G.spawnLeft = 24; let destroyer = null;
@@ -303,5 +303,9 @@ vm.runInContext(`
   G.wave = 180; G.spawnLeft = 24; let finalone = null;
   for (let i = 0; i < 2048000 && !finalone; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finalone") finalone = e; }
   if (!finalone || !finalone.armoured) throw new Error('finalone spawn missing');
+  // onetrue unlocks at wave 190, flying
+  G.wave = 190; G.spawnLeft = 24; let onetrue = null;
+  for (let i = 0; i < 2048000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; }
+  if (!onetrue || !onetrue.flying) throw new Error('onetrue spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

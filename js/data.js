@@ -246,6 +246,7 @@ const ENEMIES = {
   architect:   { name:"Architect", hp:420, speed:25, dmg:44, xp:800, color:"#6d4c93", r:31, armoured:true, resist:"fire" },
   ultimate:    { name:"Ultimate", hp:440, speed:24, dmg:46, xp:850, color:"#00e5ff", r:32, flying:true, resist:"lightning" },
   finalone:    { name:"The Final One", hp:460, speed:23, dmg:48, xp:900, color:"#bdbdbd", r:33, armoured:true, resist:"ice" },
+  onetrue:     { name:"The One True", hp:480, speed:22, dmg:50, xp:950, color:"#ffea00", r:34, flying:true, resist:"fire" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },
