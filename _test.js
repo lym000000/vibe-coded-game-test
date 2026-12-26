@@ -257,7 +257,11 @@ vm.runInContext(`
   if (!cosmic) throw new Error('cosmic spawn missing');
   // eternal unlocks at wave 70, flying
   G.wave = 70; G.spawnLeft = 24; let eternal = null;
-  for (let i = 0; i < 2000 && !eternal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "eternal") eternal = e; }
+  for (let i = 0; i < 8000 && !eternal; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "eternal") eternal = e; }
   if (!eternal || !eternal.flying) throw new Error('eternal spawn missing');
+  // godking unlocks at wave 80, armoured
+  G.wave = 80; G.spawnLeft = 24; let godking = null;
+  for (let i = 0; i < 2000 && !godking; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "godking") godking = e; }
+  if (!godking || !godking.armoured) throw new Error('godking spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

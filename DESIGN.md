@@ -659,4 +659,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 124 — docs refresh:** README enemy list covers
   all thirteen types; title bumped to v5.4.
 - ✅ **v5.5** — docs refresh (thirteen enemy types). Tagged **v5.5**.
+- ✅ **Round 126 — 14th enemy type:** Godking — endgame
+  armoured wall (HP 260, speed 35, dmg 28, 400 XP, fire
+  resist), unlocks at wave 80.
 - ⏳ **Next:** post-v5.5 polish only if requested.
