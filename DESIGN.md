@@ -635,4 +635,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 108 — streak capstone VII:** at ×500 streak,
   full heal, charges refilled to 10, +500 score.
 - ✅ **v4.7** — streak capstone VII (×500). Tagged **v4.7**.
+- ✅ **Round 110 — streak capstone VIII:** at ×600 streak,
+  +600 score.
 - ⏳ **Next:** post-v4.7 polish only if requested.
