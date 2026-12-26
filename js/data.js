@@ -255,6 +255,7 @@ const ENEMIES = {
   prime:       { name:"Prime", hp:600, speed:16, dmg:62, xp:1300, color:"#00ff00", r:40, armoured:true, resist:"fire" },
   grandfinal:  { name:"Grand Final", hp:620, speed:15, dmg:64, xp:1350, color:"#ffd700", r:41, flying:true, resist:"fire" },
   omegaprime:  { name:"Omega Prime", hp:640, speed:14, dmg:66, xp:1400, color:"#ff1744", r:42, flying:true, resist:"fire" },
+  finalboss:   { name:"Final Boss", hp:660, speed:13, dmg:68, xp:1450, color:"#ffff00", r:43, flying:true, resist:"fire" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

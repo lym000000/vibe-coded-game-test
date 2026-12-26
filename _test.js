@@ -339,5 +339,9 @@ vm.runInContext(`
   G.wave = 270; G.spawnLeft = 24; let omegaprime = null;
   for (let i = 0; i < 2097152000 && !omegaprime; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "omegaprime") omegaprime = e; else G.enemies.pop(); }
   if (!omegaprime || !omegaprime.flying) throw new Error('omegaprime spawn missing');
+  // finalboss unlocks at wave 280, flying
+  G.wave = 280; G.spawnLeft = 24; let finalboss = null;
+  for (let i = 0; i < 2097152000 && !finalboss; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finalboss") finalboss = e; else G.enemies.pop(); }
+  if (!finalboss || !finalboss.flying) throw new Error('finalboss spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

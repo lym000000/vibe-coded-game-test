@@ -801,4 +801,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 204 — docs refresh:** README enemy list covers
   all thirty-three types; title bumped to v9.6.
 - ✅ **v9.7** — docs refresh (thirty-three enemy types). Tagged **v9.7**.
+- ✅ **Round 206 — 34th enemy type:** Final Boss — endgame
+  flying foe (HP 660, speed 13, dmg 68, 1450 XP, fire
+  resist), unlocks at wave 280.
 - ⏳ **Next:** post-v9.7 polish only if requested.
