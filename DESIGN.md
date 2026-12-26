@@ -769,4 +769,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 186 — 29th enemy type:** Finale — endgame
   flying foe (HP 560, speed 18, dmg 58, 1150 XP, ice
   resist), unlocks at wave 230.
-- ⏳ **Next:** post-v8.7 polish only if requested.
+- ✅ **v8.8** — twenty-nine enemy types. Tagged **v8.8**.
+- ⏳ **Next:** post-v8.8 polish only if requested.
