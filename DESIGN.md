@@ -797,4 +797,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 202 — 33rd enemy type:** Omega Prime — endgame
   flying foe (HP 640, speed 14, dmg 66, 1400 XP, fire
   resist), unlocks at wave 270.
-- ⏳ **Next:** post-v9.5 polish only if requested.
+- ✅ **v9.6** — thirty-three enemy types. Tagged **v9.6**.
+- ⏳ **Next:** post-v9.6 polish only if requested.

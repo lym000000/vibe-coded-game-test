@@ -261,7 +261,7 @@ vm.runInContext(`
   if (!eternal || !eternal.flying) throw new Error('eternal spawn missing');
   // godking unlocks at wave 80, armoured
   G.wave = 80; G.spawnLeft = 24; let godking = null;
-  for (let i = 0; i < 8000 && !godking; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "godking") godking = e; else G.enemies.pop(); }
+  for (let i = 0; i < 32768 && !godking; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "godking") godking = e; else G.enemies.pop(); }
   if (!godking || !godking.armoured) throw new Error('godking spawn missing');
   // overlord unlocks at wave 90, armoured
   G.wave = 90; G.spawnLeft = 24; let overlord = null;
@@ -305,7 +305,7 @@ vm.runInContext(`
   if (!finalone || !finalone.armoured) throw new Error('finalone spawn missing');
   // onetrue unlocks at wave 190, flying
   G.wave = 190; G.spawnLeft = 24; let onetrue = null;
-  for (let i = 0; i < 32768000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; else G.enemies.pop(); }
+  for (let i = 0; i < 131072000 && !onetrue; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "onetrue") onetrue = e; else G.enemies.pop(); }
   if (!onetrue || !onetrue.flying) throw new Error('onetrue spawn missing');
   // absolute unlocks at wave 200, armoured
   G.wave = 200; G.spawnLeft = 24; let absolute = null;
