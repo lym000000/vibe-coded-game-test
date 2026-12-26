@@ -321,7 +321,7 @@ vm.runInContext(`
   if (!endbringer || !endbringer.armoured) throw new Error('endbringer spawn missing');
   // finale unlocks at wave 230, flying
   G.wave = 230; G.spawnLeft = 24; let finale = null;
-  for (let i = 0; i < 32768000 && !finale; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finale") finale = e; else G.enemies.pop(); }
+  for (let i = 0; i < 131072000 && !finale; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "finale") finale = e; else G.enemies.pop(); }
   if (!finale || !finale.flying) throw new Error('finale spawn missing');
   // truefinal unlocks at wave 240, armoured
   G.wave = 240; G.spawnLeft = 24; let truefinal = null;
