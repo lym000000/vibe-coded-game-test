@@ -239,6 +239,7 @@ const ENEMIES = {
   overlord: { name:"Overlord", hp:280, speed:33, dmg:30, xp:450, color:"#8d6fff", r:24, armoured:true, resist:"ice" },
   voidemperor: { name:"Void Emperor", hp:300, speed:32, dmg:32, xp:500, color:"#a8f0ff", r:25, flying:true, resist:"lightning" },
   celestial:   { name:"Celestial", hp:320, speed:30, dmg:34, xp:550, color:"#fff3b0", r:26, armoured:true, resist:"ice" },
+  omega:       { name:"Omega", hp:340, speed:30, dmg:36, xp:600, color:"#ff9ff3", r:27, flying:true, resist:"fire" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },

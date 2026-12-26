@@ -273,7 +273,11 @@ vm.runInContext(`
   if (!voidemperor || !voidemperor.flying) throw new Error('voidemperor spawn missing');
   // celestial unlocks at wave 110, armoured
   G.wave = 110; G.spawnLeft = 24; let celestial = null;
-  for (let i = 0; i < 8000 && !celestial; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "celestial") celestial = e; }
+  for (let i = 0; i < 64000 && !celestial; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "celestial") celestial = e; }
   if (!celestial || !celestial.armoured) throw new Error('celestial spawn missing');
+  // omega unlocks at wave 120, flying
+  G.wave = 120; G.spawnLeft = 24; let omega = null;
+  for (let i = 0; i < 32000 && !omega; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "omega") omega = e; }
+  if (!omega || !omega.flying) throw new Error('omega spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');

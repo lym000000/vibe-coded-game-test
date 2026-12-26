@@ -687,4 +687,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 140 — docs refresh:** README enemy list covers
   all seventeen types; title bumped to v6.2.
 - ✅ **v6.3** — docs refresh (seventeen enemy types). Tagged **v6.3**.
+- ✅ **Round 142 — 18th enemy type:** Omega — endgame
+  flying foe (HP 340, speed 30, dmg 36, 600 XP, fire
+  resist), unlocks at wave 120.
 - ⏳ **Next:** post-v6.3 polish only if requested.
