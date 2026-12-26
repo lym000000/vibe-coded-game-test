@@ -655,4 +655,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 122 — 13th enemy type:** Eternal — endgame
   flying foe (HP 220, speed 38, dmg 26, 350 XP, lightning
   resist), unlocks at wave 70.
-- ⏳ **Next:** post-v5.3 polish only if requested.
+- ✅ **v5.4** — thirteen enemy types. Tagged **v5.4**.
+- ⏳ **Next:** post-v5.4 polish only if requested.
