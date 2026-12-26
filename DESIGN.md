@@ -722,4 +722,7 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 160 — docs refresh:** README enemy list covers
   all twenty-two types; title bumped to v7.4.
 - ✅ **v7.5** — docs refresh (twenty-two enemy types). Tagged **v7.5**.
+- ✅ **Round 162 — 23rd enemy type:** Ultimate — endgame
+  flying foe (HP 440, speed 24, dmg 46, 850 XP, lightning
+  resist), unlocks at wave 170.
 - ⏳ **Next:** post-v7.5 polish only if requested.

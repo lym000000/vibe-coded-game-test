@@ -244,6 +244,7 @@ const ENEMIES = {
   destroyer:   { name:"The Destroyer", hp:380, speed:27, dmg:40, xp:700, color:"#ff1744", r:29, armoured:true, resist:"lightning" },
   supremeone:  { name:"Supreme One", hp:400, speed:26, dmg:42, xp:750, color:"#ffffff", r:30, flying:true, resist:"ice" },
   architect:   { name:"Architect", hp:420, speed:25, dmg:44, xp:800, color:"#6d4c93", r:31, armoured:true, resist:"fire" },
+  ultimate:    { name:"Ultimate", hp:440, speed:24, dmg:46, xp:850, color:"#00e5ff", r:32, flying:true, resist:"lightning" },
 };
 const DIFFICULTIES = {
   normal: { label: "Normal", hpMul: 1, dmgMul: 1, xpMul: 1 },
