@@ -670,4 +670,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   armoured wall (HP 280, speed 33, dmg 30, 450 XP, ice
   resist), unlocks at wave 90.
 - ✅ **v5.8** — fifteen enemy types. Tagged **v5.8**.
+- ✅ **Round 132 — docs refresh:** README enemy list covers
+  all fifteen types; title bumped to v5.8.
 - ⏳ **Next:** post-v5.8 polish only if requested.

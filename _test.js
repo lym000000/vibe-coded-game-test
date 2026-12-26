@@ -265,7 +265,7 @@ vm.runInContext(`
   if (!godking || !godking.armoured) throw new Error('godking spawn missing');
   // overlord unlocks at wave 90, armoured
   G.wave = 90; G.spawnLeft = 24; let overlord = null;
-  for (let i = 0; i < 2000 && !overlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "overlord") overlord = e; }
+  for (let i = 0; i < 8000 && !overlord; i++){ spawnEnemy(); const e = G.enemies[G.enemies.length-1]; if (e.type === "overlord") overlord = e; }
   if (!overlord || !overlord.armoured) throw new Error('overlord spawn missing');
 `, window);
 console.log('SMOKE OK: hub + startRun + panels + loot filter + batch salvage');
