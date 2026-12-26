@@ -637,4 +637,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **v4.7** — streak capstone VII (×500). Tagged **v4.7**.
 - ✅ **Round 110 — streak capstone VIII:** at ×600 streak,
   +600 score.
-- ⏳ **Next:** post-v4.7 polish only if requested.
+- ✅ **v4.8** — streak capstone VIII (×600 score). Tagged **v4.8**.
+- ⏳ **Next:** post-v4.8 polish only if requested.
