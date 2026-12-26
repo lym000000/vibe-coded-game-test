@@ -662,4 +662,5 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
 - ✅ **Round 126 — 14th enemy type:** Godking — endgame
   armoured wall (HP 260, speed 35, dmg 28, 400 XP, fire
   resist), unlocks at wave 80.
-- ⏳ **Next:** post-v5.5 polish only if requested.
+- ✅ **v5.6** — fourteen enemy types. Tagged **v5.6**.
+- ⏳ **Next:** post-v5.6 polish only if requested.
