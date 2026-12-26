@@ -12,6 +12,10 @@ const all = ['js/data.js', 'js/save.js', 'js/hub.js', 'js/game.js'].map(f => fs.
 vm.runInContext(all, window, { filename: 'bundle.js' });
 // simulate: hub renders, create a warrior, start a run, open panels
 vm.runInContext(`renderHub(); save.characters[0] = newChar('warrior', 'Test Exile'); saveSave(save); startRun(save.characters[0]); openPanels(); renderLinkPool(); renderInventory();`, window);
+// mobile: touch dock has up/down holds, HUD separators are clean
+for (const id of ['#tUp', '#tDown', '#tLeft', '#tRight', '#tDodge', '#tSkill2', '#tBurst'])
+  if (!window.document.querySelector(id)) throw new Error('touch button missing: ' + id);
+if (window.document.querySelector('#charHud').textContent.includes('\u00c3')) throw new Error('charHud mojibake');
 if (!window.document.querySelector('#panelsOverlay')) throw new Error('panels missing');
 if (!window.document.querySelector('#skillsPanel')) throw new Error('skills panel missing');
 // loot filter + batch salvage

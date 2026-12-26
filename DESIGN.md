@@ -616,4 +616,11 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   +400 score.
 - ✅ **v4.5** — streak capstone VI (×400 score). Tagged
   **v4.5**.
+- ✅ **Round 106 — mobile optimization:** ≤720px layout is
+  in-flow (no absolute HUD/dock overlap): compact HUD is a
+  3-row grid (identity+BURST / HP+Mana+charges / XP+skill 2),
+  link chips hidden, keyboard chips/keys hint hidden; touch
+  dock is a 7-button grid (◀ ▲ ▼ ▶ + Dodge/Skill 2/Burst,
+  56px targets, pointercancel-safe holds); HUD mojibake
+  separators fixed (·/⚠/🔊/🔇); orientation-change resize.
 - ⏳ **Next:** post-v4.5 polish only if requested.

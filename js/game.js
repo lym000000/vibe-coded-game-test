@@ -10,6 +10,7 @@ function resizeCanvas(){
   if (G && G.player){ G.player.y = Math.max(STRIP_TOP, Math.min(H-120, G.player.y)); G.player.ty = G.player.y; }
 }
 addEventListener("resize", resizeCanvas);
+addEventListener("orientationchange", () => setTimeout(resizeCanvas, 100));
 let state = "hub", raf = 0, lastT = 0, G = null;
 function derived(ch){
   const d = { hp: CLASSES[ch.class].hp, dmgMul: 1, rangeMul: 1, manaRegen: 1, castMul: 1, dodgeCd: 1 };
@@ -78,7 +79,7 @@ function startRun(ch, daily){
   };
   hubEl.classList.add("hidden"); createEl.classList.add("hidden"); treeEl.classList.add("hidden");
   gameArea.classList.remove("hidden");
-  $("charHud").textContent = `${ch.name} Ã‚Â· ${cls.name} Lv ${ch.level} Ã‚Â· ${G.diffMul.label}`;
+  $("charHud").textContent = `${ch.name} · ${cls.name} Lv ${ch.level} · ${G.diffMul.label}`;
   $("overOverlay").classList.add("hidden"); $("pauseOverlay").classList.add("hidden");
   resizeCanvas();
   updateLinkBar(); nextWave(); state = "running"; lastT = performance.now();
@@ -93,7 +94,7 @@ function nextWave(){
     let s = (G.seed || 1) + n * 7919; s = (s * 1103515245 + 12345) >>> 0;
     G.waveMod = ["Fast", "Armoured", "Fire Resist", "Cold Resist", "Lightning Resist"][s % 5];
   } else G.waveMod = null;
-  $("waveHud").textContent = String(n) + (n >= 100 ? " · ANCIENT" : n % 10 === 0 ? " · BOSS" : "") + (G.waveMod ? " Ã¢Å¡Â¡" + G.waveMod : "");
+  $("waveHud").textContent = String(n) + (n >= 100 ? " · ANCIENT" : n % 10 === 0 ? " · BOSS" : "") + (G.waveMod ? " ⚠" + G.waveMod : "");
 }
 function spawnEnemy(){
   const n = G.wave; let type = "goblin";
@@ -370,13 +371,13 @@ function showAscendancy(){
 }
 function updateLinkBar(){
   const bar = $("linkBar"); if (!G) return;
-  let html = `<div class="gemslot base">${G.cls.base} Ã‚Â· ${G.cls.name}</div>`;
+  let html = `<div class="gemslot base">${G.cls.base} · ${G.cls.name}</div>`;
   for (const l of G.links){
     const d = l.kind === "skill" ? SKILLS[l.id] : SUPPORTS[l.id];
     html += `<div class="gemslot">${d.name}${l.kind==="support" ? " (support)" : ""}</div>`;
   }
   // empty sockets intentionally omitted â€” only filled links + count shown
-  html += `<span style="color:var(--muted);font-size:.85rem">Links: ${G.links.length}/5 Ã‚Â· Score ${G.score} Ã‚Â· Kills ${G.kills}</span>`;
+  html += `<span style="color:var(--muted);font-size:.85rem">Links: ${G.links.length}/5 · Score ${G.score} · Kills ${G.kills}</span>`;
   bar.innerHTML = html;
 }
 function itemTooltip(it){
@@ -390,7 +391,7 @@ function renderInventory(){
   const ch = G.char;
   const sel = G.selItem || null;
   let html = `<h3 style="margin-top:0">Ã°Å¸Å½â€™ INVENTORY</h3>
-    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Chaos ${ch.orbs.chaos||0} Ã‚Â· Exalted ${ch.orbs.exalted||0} Ã‚Â· Divine ${ch.orbs.divine||0} Ã‚Â· Gold ${ch.gold||0} <button class="btn primary" style="padding:4px 10px;margin-left:8px" id="gambleBtn" ${(ch.gold||0)<40 ? "disabled" : ""}>Gamble 40g</button></p>`;
+    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Chaos ${ch.orbs.chaos||0} · Exalted ${ch.orbs.exalted||0} · Divine ${ch.orbs.divine||0} · Gold ${ch.gold||0} <button class="btn primary" style="padding:4px 10px;margin-left:8px" id="gambleBtn" ${(ch.gold||0)<40 ? "disabled" : ""}>Gamble 40g</button></p>`;
   normalizeChar(ch);
   const lf = ch.lootFilter || { minRarity: "normal", minIlvl: 0 };
   html += `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#101c3d">`
@@ -528,7 +529,7 @@ function renderLinkPool(){
       <div class="card" style="padding:8px 4px"><small>CHAOS</small><br><b>${res.chaos}%</b></div>
     </div>
     <h3 style="margin:10px 0">SKILLS</h3>
-    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5</p>`;html += `<div class="card pick"><b>${G.cls.base}</b> <small>Lv ${G.char.level} Ã‚Â· DPS ~${Math.round(G.cls.dmg * G.derived.dmgMul * 10)}</small><br><small>${G.cls.secondary} (skill 2)</small><br><small style="color:var(--gold)">Spirit Gem: ${SPIRIT_GEMS[G.char.class].name} - ${SPIRIT_GEMS[G.char.class].desc}</small><br><span style="margin-top:6px;display:block">${sockets}</span></div>`;
+    <p style="color:var(--muted);font-size:.8rem;margin:0 0 10px">Support Gem Capacity: ${G.links.length}/5</p>`;html += `<div class="card pick"><b>${G.cls.base}</b> <small>Lv ${G.char.level} · DPS ~${Math.round(G.cls.dmg * G.derived.dmgMul * 10)}</small><br><small>${G.cls.secondary} (skill 2)</small><br><small style="color:var(--gold)">Spirit Gem: ${SPIRIT_GEMS[G.char.class].name} - ${SPIRIT_GEMS[G.char.class].desc}</small><br><span style="margin-top:6px;display:block">${sockets}</span></div>`;
   html += `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">`;
   const all = [...Object.entries(SKILLS).map(([id,s]) => ({id, ...s, kind:"skill"})),
                ...Object.entries(SUPPORTS).map(([id,s]) => ({id, ...s, kind:"support"}))];
@@ -675,7 +676,7 @@ function update(dt){
   $("chargeHud").textContent = `${G.charges} / 10`;
   $("burstBtn").disabled = G.charges < 10;
   if (performance.now() < G.burstUntil) $("chargeHud").textContent = "BURST!";
-  $("secHud").textContent = `Ã¢Å¡Â¡ 2: ${G.cls.secondary} ${G.secTimer > 0 ? Math.ceil(G.secTimer) + "s" : "ready"}`;
+  $("secHud").textContent = `⚠ 2: ${G.cls.secondary} ${G.secTimer > 0 ? Math.ceil(G.secTimer) + "s" : "ready"}`;
 }
 function endRun(){
   if (G.over) return; G.over = true; state = "over"; cancelAnimationFrame(raf);
@@ -683,9 +684,9 @@ function endRun(){
   if (G.char.bestWave < G.wave) G.char.bestWave = G.wave;
   saveSave(save);
   $("overText").innerHTML = `<b style="color:var(--pink)">WAVE ${G.wave}</b>${isRecord ? " Ã¢Ëœâ€¦ NEW BEST!" : ""}<br>` +
-    `${G.kills} kills Ã‚Â· ${G.score} score Ã‚Â· ${G.runXp} XP earned<br>` +
-    `Gold: ${G.char.gold||0} Ã‚Â· Inventory: ${G.char.inventory.length} items<br>` +
-    `Character Lv ${G.char.level} Ã‚Â· Best wave ${G.char.bestWave} Ã‚Â· Best streak ×${G.char.bestStreak || 0}`;
+    `${G.kills} kills · ${G.score} score · ${G.runXp} XP earned<br>` +
+    `Gold: ${G.char.gold||0} · Inventory: ${G.char.inventory.length} items<br>` +
+    `Character Lv ${G.char.level} · Best wave ${G.char.bestWave} · Best streak ×${G.char.bestStreak || 0}`;
   $("overOverlay").classList.remove("hidden");
 }
 function draw(){
@@ -755,7 +756,7 @@ function draw(){
   if (G.hp < G.maxHp * 0.3){ ctx.fillStyle = "rgba(255,56,96,.12)"; ctx.fillRect(0,0,W,H); ctx.fillStyle = "#ff3860"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText("⚠ LOW HP", W/2, 32); }
   if ((G.streak || 0) >= 5){ ctx.fillStyle = "#ffd166"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`×${G.streak} STREAK`, W/2, 52); }
   ctx.fillStyle = "#93a7cf"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " Ã‚Â· Ã¢Å¡Â¡" + G.waveMod : ""} Ã‚Â· ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} Ã‚Â· HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, H-100);
+  ctx.fillText(`WAVE ${G.wave}${G.waveMod ? " · ⚠" + G.waveMod : ""} · ${G.waveActive ? G.enemies.length + " enemies" : "wave cleared"} · HP ${Math.max(0,Math.round(G.hp))}/${G.maxHp}`, 12, H-100);
 }
 // input
 const keys = new Set();
@@ -815,9 +816,9 @@ $("burstBtn").onclick = activateBurst;
 $("invBtn").onclick = openPanels;
 $("linkBtn").onclick = openPanels;
 $("closePanels").onclick = closePanels;
-$("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "Ã°Å¸â€Å  Sound: On" : "Ã°Å¸â€â€¡ Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
-function touchHold(el, key){ el.addEventListener("pointerdown", e => { e.preventDefault(); keys.add(key); }); el.addEventListener("pointerup", () => keys.delete(key)); el.addEventListener("pointerleave", () => keys.delete(key)); }
-touchHold($("tLeft"), "arrowleft"); touchHold($("tRight"), "arrowright");
+$("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off"; $("soundBtn").setAttribute("aria-pressed", String(soundOn)); };
+function touchHold(el, key){ el.addEventListener("pointerdown", e => { e.preventDefault(); keys.add(key); }); const release = () => keys.delete(key); el.addEventListener("pointerup", release); el.addEventListener("pointerleave", release); el.addEventListener("pointercancel", release); el.addEventListener("contextmenu", e => e.preventDefault()); }
+touchHold($("tLeft"), "arrowleft"); touchHold($("tRight"), "arrowright"); touchHold($("tUp"), "arrowup"); touchHold($("tDown"), "arrowdown");
 $("tDodge").addEventListener("click", () => { if (G && state === "running") dodge(); });
 $("tSkill2").addEventListener("click", () => { if (G && state === "running") useSecondary(); });
 $("tBurst").addEventListener("click", () => { if (G && state === "running") activateBurst(); });

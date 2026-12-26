@@ -71,8 +71,33 @@ canvas{display:block;width:100%;height:100%;border-radius:0;background:#0a1020;t
 .keys{color:var(--muted);font-size:.88rem;text-align:center}
 kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;font-size:.85em}
 .tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;width:100%}
-@media(pointer:coarse){#touchControls{display:flex!important}#touchControls .btn{padding:14px 20px;font-size:1.1rem}}
-@media(max-width:720px){.slots{grid-template-columns:repeat(2,1fr)}.hud{grid-template-columns:repeat(2,1fr)}#panelsGrid{grid-template-columns:1fr!important}}
+@media(pointer:coarse){#touchControls{display:flex!important}#touchControls .btn{padding:14px 20px;font-size:1.1rem;user-select:none;touch-action:none}}
+@media(max-width:720px){
+ .slots{grid-template-columns:repeat(2,1fr)}
+ .hud{grid-template-columns:repeat(2,1fr)}
+ #panelsGrid{grid-template-columns:1fr!important}
+ .classcard{width:min(230px,100%)}
+ /* in-flow layout: no absolute HUD/dock overlapping the play area */
+ #gameArea{gap:6px}
+ #gameArea .shell{order:1;flex:1 1 auto;min-height:0}
+ #gameArea .compactHud{position:relative;inset:auto;left:auto;right:auto;display:grid;grid-template-columns:1fr 1fr auto;grid-template-areas:"id id burst" "hp mana charge" "xp xp sec";gap:6px 8px;padding:6px 8px;font-size:.78rem}
+ #gameArea .compactHud :nth-child(2) .bar,#gameArea .compactHud :nth-child(3) .bar,#gameArea .compactHud :nth-child(4) .bar{flex:1 1 auto!important;width:auto}
+ #gameArea .compactHud :nth-child(1){grid-area:id;min-width:0;flex-wrap:wrap}
+ #gameArea .compactHud :nth-child(1) #charHud{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #gameArea .compactHud :nth-child(2){grid-area:hp;min-width:0!important;max-width:none!important;flex:1 1 0!important}
+ #gameArea .compactHud :nth-child(3){grid-area:mana;min-width:0!important;max-width:none!important;flex:1 1 0!important}
+ #gameArea .compactHud :nth-child(4){grid-area:xp;min-width:0!important;max-width:none!important;flex:1 1 0!important}
+ #gameArea .compactHud :nth-child(5){grid-area:sec;white-space:nowrap}
+ #gameArea .compactHud :nth-child(6){grid-area:charge;white-space:nowrap}
+ #gameArea .compactHud :nth-child(7){grid-area:burst;padding:6px 12px!important}
+ #gameArea .compactHud :nth-child(8),#gameArea .compactHud :nth-child(9){display:none}
+ #gameArea #touchControls{order:2;position:relative;bottom:auto;left:auto;transform:none;display:grid!important;grid-template-columns:repeat(4,44px) repeat(3,minmax(0,1fr));gap:6px;padding:6px 8px 0;width:100%}
+ #gameArea #touchControls .btn{height:56px;min-height:56px;padding:10px 4px;font-size:.9rem;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+ #gameArea .btn-row{order:3;position:relative;bottom:auto;padding:8px;gap:6px;background:none}
+ #gameArea .btn-row>span:first-child,#gameArea .btn-row .keys{display:none!important}
+ #gameArea .btn-row .btn{flex:1 1 140px;padding:12px 8px;font-size:.9rem}
+ #gameArea .keys{position:relative;bottom:auto;left:auto;transform:none}
+}
 </style>
 </head>
 <body>
@@ -177,6 +202,8 @@ kbd{background:#16264f;border:1px solid var(--line);border-bottom-width:3px;bord
     </div>
     <div id="touchControls" style="display:none;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn" id="tLeft">◀</button>
+      <button class="btn" id="tUp">▲</button>
+      <button class="btn" id="tDown">▼</button>
       <button class="btn" id="tRight">▶</button>
       <button class="btn" id="tDodge">↪ Dodge</button>
       <button class="btn primary" id="tSkill2">⚡ Skill 2</button>
