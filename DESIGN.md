@@ -632,4 +632,6 @@ ascendancy paths, ads (SCD's main complaint), multiplayer.
   (voidlord, cosmic) widened to 800.
 - ✅ **v4.6** — mobile + landscape optimization (in-flow HUD
   grid, 7-button touch dock, mojibake sweep). Tagged **v4.6**.
+- ✅ **Round 108 — streak capstone VII:** at ×500 streak,
+  full heal, charges refilled to 10, +500 score.
 - ⏳ **Next:** post-v4.6 polish only if requested.
